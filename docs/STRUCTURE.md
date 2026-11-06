@@ -1,0 +1,46 @@
+# Structure
+
+## Folders
+```
+public/                 favicons, robots.txt, og-default.png, store badges (svg)
+src/
+  assets/               images processed by astro:assets (products, team, blog, hero, logo)
+  components/
+    layout/             Navbar.astro, MobileMenu.astro, Footer.astro, SEO.astro
+    ui/                 Button.astro, SectionHeading.astro, StoreBadges.astro, SocialLinks.astro,
+                        Counter.astro (count-up), Modal.astro
+    forms/              LeadForm.astro (shared by Let's Talk popup + Contact section/page),
+                        PhoneInput.astro (intl-tel-input, lazy)
+    home/               Hero.astro, HeroSlide.astro, StatsBand.astro, WhatWeDo.astro,
+                        FeaturedApps.astro, AppCard.astro, HowWeWork.astro, WhyUs.astro,
+                        Ratings.astro, LatestPosts.astro, JoinTeam.astro, ContactSection.astro
+  content/              content collections (see CONTENT.md)
+    products/  jobs/  blog/  team/
+  content.config.ts     collection schemas (zod)
+  data/site.ts          nav, contact, socials, stats, store links, booking url
+  layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
+  pages/                index, products/[platform], products/[slug], services, about, team,
+                        blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
+  scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts, counter.ts
+  styles/global.css     Tailwind import + @theme tokens (see DESIGN.md)
+docs/                   project docs (this folder)
+```
+
+## Routes / sitemap
+| Route | Page | Spec |
+|---|---|---|
+| `/` | Home | docs/pages/home.md |
+| `/products` + `/products/android` `/ios` `/web` | Products (filtered) | docs/pages/products.md |
+| `/products/[slug]` | App detail | docs/pages/products.md |
+| `/services` | Services | docs/pages/services.md |
+| `/about` | About (team section inside) | docs/pages/about.md |
+| `/blog`, `/blog/[slug]` | Blog | docs/pages/blog.md |
+| `/careers`, `/careers/[slug]` | Careers + job detail | docs/pages/careers.md |
+| `/contact` | Contact | docs/pages/contact.md |
+| `/privacy-policy` | Privacy Policy | docs/pages/privacy-policy.md |
+| `/404` | Not found | — |
+
+## Global pieces
+- **Navbar** — logo left; Home · Products ▾ (Android, iOS, Web) · Services · About ▾ (Team) · Blog · Careers · Contact · [Schedule a Call] button. Spec in docs/pages/home.md → "Navbar".
+- **Footer** — 3 columns + bottom bar. Spec in docs/pages/home.md → "Footer".
+- **Let's Talk modal** — one instance in BaseLayout; opened by any element with `data-open-lets-talk` (navbar CTA, hero buttons).
