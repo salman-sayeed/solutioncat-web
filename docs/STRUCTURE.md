@@ -2,7 +2,7 @@
 
 ## Folders
 ```
-public/                 favicons, robots.txt, og-default.png, badges/ (store badges, placeholder svgs)
+public/                 favicons, robots.txt, og-default.png, badges/ (official store badges: app-store.svg, google-play.png — don't modify)
 src/
   assets/               images processed by astro:assets (products, team, blog, hero, logo)
   assets/placeholders/  placeholder SVGs (app-icon, app-cover, avatar, blog-cover) used by seed content

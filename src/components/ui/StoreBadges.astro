@@ -1,5 +1,5 @@
 ---
-// Store badges. Pass URLs to show only the stores an app is on; defaults to the developer pages.
+// Official store badges (public/badges/, unmodified artwork — Apple SVG, Google PNG trimmed of padding). Pass URLs to show only the stores an app is on; defaults to the developer pages.
 import { site } from '../../data/site';
 
 interface Props {
@@ -19,7 +19,7 @@ const { playStore = site.stores.playStore, appStore = site.stores.appStore, clas
         rel="noopener noreferrer"
         class="rounded-[10px] transition-transform duration-300 hover:-translate-y-0.5"
       >
-        <img src="/badges/google-play.svg" alt="Get it on Google Play" width="150" height="45" loading="lazy" />
+        <img src="/badges/google-play.png" alt="Get it on Google Play" width="148" height="44" class="block h-11 w-auto" loading="lazy" decoding="async" />
       </a>
     )
   }
@@ -31,7 +31,7 @@ const { playStore = site.stores.playStore, appStore = site.stores.appStore, clas
         rel="noopener noreferrer"
         class="rounded-[10px] transition-transform duration-300 hover:-translate-y-0.5"
       >
-        <img src="/badges/app-store.svg" alt="Download on the App Store" width="150" height="45" loading="lazy" />
+        <img src="/badges/app-store.svg" alt="Download on the App Store" width="132" height="44" class="block h-11 w-auto" loading="lazy" decoding="async" />
       </a>
     )
   }

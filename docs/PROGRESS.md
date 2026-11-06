@@ -17,7 +17,6 @@ Update this file at the end of every session (what you did, what's next, any dec
 - Real "Why choose us" points; final copy approval
 - Web3Forms key tied to their business email
 - App ratings: App Store via iTunes Lookup API at build time; Play Store ratings entered manually
-- Official store badge SVGs → replace placeholders in `public/badges/`
 - Verify `site.contact.mapUrl` points at the right pin
 
 ## Notes for next session
@@ -43,3 +42,4 @@ Update this file at the end of every session (what you did, what's next, any dec
 - 2026-11-06 — Project docs created.
 - 2026-11-06 — Steps 1–3: Astro scaffold + deps, tokens/site data/collections, BaseLayout/SEO/Navbar/MobileMenu/Footer. Verified in browser at 1440/768/360 (dropdowns, scrolled state, hide/show on scroll, mobile menu open/expand/Esc, no horizontal overflow).
 - 2026-11-06 — Replaced the temporary logo with the client's logo: geometric SVG mark + traced wordmark; regenerated favicons and OG image.
+- 2026-11-06 — Swapped placeholder store badges for the official ones: App Store SVG (developer.apple.com) and Google Play PNG (play.google.com, transparent padding trimmed, 120px tall). Both shown at 44px.
