@@ -7,16 +7,18 @@ interface Props {
   id: string;
   align?: 'left' | 'center';
   reveal?: boolean;
+  /** Section sits on a tinted bg (surface-2 / brand-soft): brand red is below 4.5:1 there, use brand-dark. */
+  tinted?: boolean;
   class?: string;
 }
-const { eyebrow, title, intro, id, align = 'left', reveal = true, class: className } = Astro.props;
+const { eyebrow, title, intro, id, align = 'left', reveal = true, tinted = false, class: className } = Astro.props;
 ---
 
 <div
   class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center', className]}
   data-reveal={reveal ? '' : undefined}
 >
-  <p class="text-small font-semibold tracking-wider text-brand uppercase">{eyebrow}</p>
+  <p class:list={['text-small font-semibold tracking-wider uppercase', tinted ? 'text-brand-dark' : 'text-brand']}>{eyebrow}</p>
   <h2 id={id} class="mt-3 text-h2">{title}</h2>
   {intro && <p class="mt-4">{intro}</p>}
   <slot />

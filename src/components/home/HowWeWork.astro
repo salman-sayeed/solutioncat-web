@@ -29,7 +29,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
               </span>
             </span>
             <div class="step__text pt-1 lg:mt-6 lg:pt-0">
-              <p class="text-small font-semibold text-brand">Step {String(i + 1).padStart(2, '0')}</p>
+              <p class="text-small font-semibold text-brand-dark">Step {String(i + 1).padStart(2, '0')}</p>
               <h3 class="mt-1 text-h3">{step.title}</h3>
               <p class="mt-2 text-small text-body sm:text-[0.9375rem]">{step.text}</p>
             </div>
@@ -77,18 +77,11 @@ import SectionHeading from '../ui/SectionHeading.astro';
       opacity 400ms var(--ease-out-expo),
       transform 500ms var(--ease-out-expo);
   }
-  .step__text {
-    transition: opacity 500ms var(--ease-out-expo);
-  }
-
   /* Animated state only once scripts/process.ts has taken over (data-anim). Default = all lit. */
   .process[data-anim] .step:not([data-active]) .marker__on {
     opacity: 0;
     transform: scale(0.6);
-  }
-  .process[data-anim] .step:not([data-active]) .step__text {
-    opacity: 0.5;
-  }
+  }  /* Step text stays full contrast (a11y); only the marker + connector carry the lit state. */
 </style>
 
 <script>

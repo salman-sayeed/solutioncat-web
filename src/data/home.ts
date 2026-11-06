@@ -7,6 +7,7 @@ import heroCompany from '../assets/hero/hero-company.svg';
 import heroAndroid from '../assets/hero/hero-android.svg';
 import heroIos from '../assets/hero/hero-ios.svg';
 import heroWeb from '../assets/hero/hero-web.svg';
+import teamPhoto from '../assets/placeholders/team-photo.svg';
 
 export type HeroCta = {
   label: string;
@@ -199,4 +200,43 @@ export const whyUs: {
     { icon: 'list-check', title: 'Clear process', text: 'Regular updates and realistic timelines you can plan around.' },
     { icon: 'trending-up', title: 'Long-term thinking', text: 'Clean, documented code built to grow and be maintained.' },
   ],
+};
+
+export const ratings = {
+  eyebrow: 'Ratings',
+  title: 'Loved by millions of users',
+  intro: 'Star ratings from real users on the app stores, refreshed every time the site is built.',
+  /** Max rating cards shown. */
+  limit: 4,
+  storeLabel: { appStore: 'App Store rating', playStore: 'Google Play rating' },
+};
+
+export const latestPosts = {
+  eyebrow: 'Blog',
+  title: 'Latest from the blog',
+  intro: 'Notes on building, launching and growing apps.',
+  cta: { label: 'View all posts', href: '/blog' },
+};
+
+export const joinTeam: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: HeroCta;
+  /** Placeholder — swap for a real team photo with the same 4:3 ratio (1200×900). */
+  image: ImageMetadata;
+  imageAlt: string;
+} = {
+  eyebrow: 'Careers',
+  title: 'Join a fast-growing team',
+  text: 'Work on apps used by millions of people, alongside a small team that ships every week. We hire Android, iOS and web developers, designers and testers in Dhaka.',
+  cta: { label: 'Visit careers', href: '/careers' },
+  image: teamPhoto,
+  imageAlt: 'The Solution Cat team at work',
+};
+
+export const contactSection = {
+  eyebrow: 'Contact',
+  title: 'Have a project in mind?',
+  text: 'Tell us what you want to build. We reply within one business day, and the first call is free.',
 };

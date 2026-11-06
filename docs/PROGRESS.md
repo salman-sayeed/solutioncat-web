@@ -8,11 +8,11 @@ Update this file at the end of every session (what you did, what's next, any dec
 - [x] 2. global.css tokens from DESIGN.md; `src/data/site.ts` from CONTENT.md; content collections + schemas
 - [x] 3. BaseLayout + SEO + Navbar (desktop + mobile menu) + Footer
 - [x] 4. Let's Talk modal + LeadForm (Web3Forms, intl-tel-input, Turnstile, success/error states)
-- [ ] 5. Home sections (see docs/pages/home.md), in order
+- [x] 5. Home sections (see docs/pages/home.md), in order
   - [x] 5a. Hero carousel, Stats band, What We Do
   - [x] 5b. Featured Apps, How We Work, Why Solution Cat
-  - [ ] 5c. Ratings, Latest from the blog, Join Our Team, Contact section  ← **next**
-- [ ] 6. Deploy preview to Vercel
+  - [x] 5c. Ratings, Latest from the blog, Join Our Team, Contact section
+- [ ] 6. Deploy preview to Vercel  ← **next**
 - [ ] 7. Remaining pages (specs to be written in docs/pages/*.md before building)
 
 ## Open items / waiting on client
@@ -26,6 +26,9 @@ Update this file at the end of every session (what you did, what's next, any dec
 - `featuredApps` / `howWeWork` / `whyUs` copy in `src/data/home.ts` is DRAFT (Why points = spec's draft list)
 - App cards link to `/products/<id>` — those detail pages don't exist yet (step 7)
 - Turnstile: needs a site key, and Web3Forms must be set up to verify the token server-side (check their Turnstile docs / plan) — until then the widget is client-side only
+- Play Store ratings: none entered yet, so the Ratings section shows only App Store apps. Add `rating` + `ratingCount` to the Android product files to include them.
+- `ratings` / `latestPosts` / `joinTeam` / `contactSection` copy in `src/data/home.ts` is DRAFT; Join Our Team image is a placeholder (`assets/placeholders/team-photo.svg`, 4:3 1200×900).
+- Blog section and the "N open positions" pill are hidden right now (only a draft post / a closed job exist) — both verified with temporary content.
 - Do one real end-to-end Web3Forms submission once the key is tied to the business email (all testing so far used a mocked fetch)
 
 ## Notes for next session
@@ -39,7 +42,11 @@ Update this file at the end of every session (what you did, what's next, any dec
 - **Button:** `ui/Button.astro` (`href`, `variant` primary|secondary, `icon`, `letsTalk`). Use it for 5c CTAs ("View all posts", "Visit careers").
 - **GSAP:** `scripts/animations.ts` → `loadGsap()` (cached dynamic import of gsap + ScrollTrigger, registers the plugin) and `whenNear(el, cb, margin)` (IO, fires once within `margin` px or when already scrolled past). Only `HowWeWork` uses it so far; GSAP chunks are not requested until that section is ~400px away.
 - **AppCard** (`components/home/AppCard.astro`, takes a products entry + optional `sizes`) is reusable for /products. Tilt = `scripts/tilt.ts` (`[data-tilt]` wrapper + `[data-tilt-target]` child; fine pointer + hover + motion allowed only). Rating row shows only when `rating` is set in content — 5c's iTunes lookup could feed it too.
-- **Ratings (5c):** cards should reuse the product icon/name and `StoreBadges` (pass `null` for a store to hide it).
+- **Ratings:** `lib/app-ratings.ts` → `getAppRatings(products)` does ONE batched iTunes lookup per build (memoised, 8s timeout) and falls back to content `rating`/`ratingCount` (last-known App Store values are now in the 4 iOS product files, dated 2026-11-06). Pass the full product list (the memo is keyed on the first call). AppCard still reads content values only — could switch to `getAppRatings` for live numbers.
+- **Reading time:** `lib/reading-time.ts` (`readingTime(post.body)`, 220 wpm). Reuse on /blog.
+- **Contact anchor:** home Contact section is `/#contact` (LeadForm id `contact`, field ids `contact-*`).
+- **Eyebrows on tinted bgs:** brand red (#E31E24) is only ~4.4:1 on `surface-2` and ~4.1:1 on `brand-soft` → use `text-brand-dark` there (`SectionHeading tinted`). Lighthouse doesn't catch this for content hidden by reveals, so check by hand.
+- **Lighthouse locally:** `CHROME_PATH="/Applications/Google Chrome Dev.app/Contents/MacOS/Google Chrome Dev" npx -y lighthouse@12 <url> --form-factor=mobile --chrome-flags="--headless=new"` against the built preview.
 - Verifying while another session's `astro dev` holds the folder: `.claude/launch.json` → `astro-preview` (serves `dist/`, run `npm run build` first; it moves to a free port if 4322 is taken).
 - Type-checking: `astro check` isn't set up (would need `@astrojs/check` + `typescript` as devDeps — ask before adding). `astro build` passes.
 
@@ -63,6 +70,14 @@ Update this file at the end of every session (what you did, what's next, any dec
 - **How We Work:** each step except the last owns the connector segment to the next marker (pure CSS positions, exact without JS); `scripts/process.ts` maps one scrubbed progress value (0→1, `top 75%` → `bottom 40%`, scrub .6) to per-segment `scaleX` (lg) / `scaleY` (below) and `data-active` on steps. Lit marker = a brand circle layer fading/scaling in (opacity/transform only). No JS / reduced motion / GSAP load failure = fully drawn, all lit.
 - **Why Us:** lg `5fr/7fr` grid, left column `sticky` at nav-h + 3rem with a Let's Talk button; points as cards with icon + faint index number; md 2-col, mobile 1-col.
 - New icons: search, pen, code, rocket, layers, trending-up, list-check.
+- **Ratings section:** products with any rating (live or content), by `order`, max 4 (`ratings.limit`); hidden if none. Card = icon, name, store label, big average + partial-fill stars (static width, no animation), compact count, store icon for the store it was rated on. 4 cols lg / 2 sm / 1 mobile. Only real numbers, no reviews (spec: real reviews only — none collected).
+- **Latest posts:** 3 newest non-draft; 3 cols lg, 2 md (3rd hidden at md so no orphan), 1 mobile. Whole card links (stretched title link, focus ring on card). "View all posts" top-right ≥md, centred below on mobile.
+- **Join Our Team:** brand-soft rounded panel, text left / image right (md+), stacked on mobile; open-position pill with pulsing dot (static under reduced motion).
+- **Contact section:** `5fr/7fr` like Why Us; contact detail cards (email, phone, office → map, new tab) + socials left, LeadForm in a card right; detail cards 2-col on sm–md.
+- **How We Work:** unlit steps no longer dim their text (was 50% opacity → failed contrast); only marker + connector show progress. Step label → `text-brand-dark`.
+- **Stats band:** `<dl>` → `<ul>/<li>` + `<p>` (the icon `<span>` + wrapper `<div>` inside `<dl>` was invalid; flagged by Lighthouse).
+- New icons: briefcase, clock.
+- **Store links on cards:** `ui/StoreIcons.astro` (44px round icon links, gray glyph → store colors fade in on hover / focus-visible via an opacity layer; Apple → black, Google Play → 4-color mark). Used by AppCard ("Available on" + icons in a bordered footer row) and Ratings cards (single icon at the right of the rating row). Official badges (`StoreBadges`) stay in the footer only. Pass only the stores an app is on — one or two icons in the same slot both read fine (checked with a temp 2-store app).
 - `site.stats[].icon` added (Icon names). New icons: arrow-left, grid, users, download, trophy, globe, headset, star, android, apple.
 
 ## Session log
@@ -74,3 +89,5 @@ Update this file at the end of every session (what you did, what's next, any dec
 - 2026-11-06 — Swapped placeholder store badges for the official ones: App Store SVG (developer.apple.com) and Google Play PNG (play.google.com, transparent padding trimmed, 120px tall). Both shown at 44px.
 - 2026-11-06 — Split step 5 into 5a/5b/5c. Built 5a: Hero carousel, Stats band, What We Do (+ Button, Counter, reveal/counter scripts, `data/home.ts`, hero placeholder SVGs). Verified on the production build at 1440×900, 768×1024, 360×740 and 360×640: arrows, dots, swipe, 6s autoplay with dot progress, hover pause, hero Let's Talk opens the modal, counters count up once, reveals fire (incl. when jumping past), no horizontal overflow, no console errors. Fixed during verify: slide decor bleeding into the next slide (slides now clip), reveal/counter stuck when scrolled past in one jump. Not checked in a real browser with reduced motion on.
 - 2026-11-06 — Step 5b: `FeaturedApps` + `AppCard` (+ `scripts/tilt.ts`), `HowWeWork` (+ `scripts/process.ts`, `scripts/animations.ts` lazy GSAP), `WhyUs`, `ui/SectionHeading` (WhatWeDo now uses it), copy in `data/home.ts`, 7 icons. Verified on the production build at 1440×900, 768×1024, 360×740: card tilt (~±6°)/zoom/glow on hover, 4→2→swipe-row layouts with snap, timeline draws horizontally (lg) and vertically (below) and steps light in order, GSAP only fetched near the section, Why Us heading stays sticky on lg, no horizontal overflow, no console errors. Note: when the browser pane is hidden rAF/IO stall, so reveals look stuck — not a site bug. Not checked with reduced motion on in a real browser; keyboard focus ring on the stretched card link not visually checked.
+- 2026-11-06 — Step 5c: `Ratings` (+ `lib/app-ratings.ts`, build-time iTunes lookup with content fallback), `LatestPosts` (+ `lib/reading-time.ts`), `JoinTeam`, `ContactSection` (reuses `LeadForm id="contact"`); copy in `data/home.ts`; team placeholder image; icons briefcase/clock; fallback ratings added to iOS products. Verified on the production build at 1440×900, 768×1024, 360×740: layouts, no horizontal overflow, no console errors, no duplicate ids with both forms on the page, contact form's intl-tel-input loads and empty submit shows all 4 errors (no real submission sent). Blog + open-positions branches checked by temporarily un-drafting the post / opening the job (reverted). Lighthouse mobile (home, built): Perf 99 / A11y 100 / BP 100 / SEO 100, LCP 1.9s, CLS 0, TBT 0. First run had A11y 90 from 5a/5b issues (stats `<dl>` markup, How We Work dimmed text contrast) — fixed; also pre-emptively fixed brand-red eyebrows on tinted 5c backgrounds. Not checked: reduced motion in a real browser, keyboard walk-through of the new sections.
+- 2026-11-06 — Card store badges → `StoreIcons` (gray icons, brand colors on hover) in AppCard + Ratings; footer keeps the official badges. Verified at 1440 + 360 (1- and 2-store cards, hover colors, names no longer truncated in 4-col Ratings). Gray uses full `text-muted` (≥3:1 for icons). Lighthouse mobile still 99/100/100/100.

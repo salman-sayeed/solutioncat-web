@@ -21,7 +21,7 @@ src/
   content.config.ts     collection schemas (zod)
   data/site.ts          nav, contact, socials, stats, store links, booking url, letsTalk + leadForm copy
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
-  lib/                  small pure helpers (nav.ts: isActive)
+  lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts)
   pages/                index, products/[platform], products/[slug], services, about, team,
                         blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
   scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts

@@ -1,0 +1,98 @@
+---
+// Ratings (docs/pages/home.md §7). Copy: data/home.ts → ratings. Numbers: lib/app-ratings.ts
+// (App Store via build-time iTunes lookup, Play Store manual; falls back to content values). Hidden if nothing is rated.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ratings as copy } from '../../data/home';
+import { getAppRatings } from '../../lib/app-ratings';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import StoreIcons from '../ui/StoreIcons.astro';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const rated = await getAppRatings(products);
+const cards = products
+  .filter((p) => rated.has(p.id))
+  .slice(0, copy.limit)
+  .map((p) => ({ app: p, ...rated.get(p.id)! }));
+
+const fmt = new Intl.NumberFormat('en');
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+---
+
+{
+  cards.length > 0 && (
+    <section aria-labelledby="ratings-title" class="section-y bg-surface-2">
+      <div class="container-site">
+        <SectionHeading id="ratings-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} align="center" tinted />
+
+        <ul class:list={['mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:gap-5', cards.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+          {cards.map(({ app, rating, ratingCount, source }, i) => {
+            const d = app.data;
+            // Live lookup = App Store. Manual content values = Play Store when the app is on Play, else App Store (lookup fallback).
+            const store = source === 'appStore' || !d.playStoreUrl ? 'appStore' : 'playStore';
+            return (
+              <li data-reveal style={`--reveal-delay: ${(i % 4) * 90}ms`}>
+                <article class="flex h-full flex-col rounded-card border border-line bg-surface p-6 sm:p-7">
+                  <div class="flex items-center gap-4">
+                    <Image
+                      src={d.icon}
+                      alt=""
+                      width={56}
+                      height={56}
+                      densities={[1, 2]}
+                      class="size-14 shrink-0 rounded-[14px] shadow-[0_6px_16px_-8px_rgb(17_17_17/0.3)]"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <h3 class="truncate text-lg font-bold text-ink">{d.name}</h3>
+                      <p class="text-small text-muted">{copy.storeLabel[store]}</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 flex items-end gap-3">
+                    <p class="text-[2.75rem] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                      {rating.toFixed(1)}
+                      <span class="sr-only"> out of 5 stars</span>
+                    </p>
+                    <div class="pb-1">
+                      <span class="stars relative block text-line" style={`--fill: ${(rating / 5) * 100}%`} aria-hidden="true">
+                        <span class="flex gap-0.5">
+                          {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} />)}
+                        </span>
+                        <span class="stars__fill absolute inset-0 flex gap-0.5 overflow-hidden text-[#f5a524]">
+                          {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} class="shrink-0" />)}
+                        </span>
+                      </span>
+                      {ratingCount !== undefined && (
+                        <p class="mt-1 text-small text-muted" title={`${fmt.format(ratingCount)} ratings`}>
+                          {compact.format(ratingCount)} ratings
+                        </p>
+                      )}
+                    </div>
+                    <StoreIcons
+                      appName={d.name}
+                      appStore={store === 'appStore' ? d.appStoreUrl : null}
+                      playStore={store === 'playStore' ? d.playStoreUrl : null}
+                      class="ml-auto pb-1"
+                    />
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .stars__fill {
+    width: var(--fill);
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>
