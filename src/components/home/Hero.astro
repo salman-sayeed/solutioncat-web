@@ -1,0 +1,92 @@
+---
+// Home hero carousel (docs/pages/home.md §1). Copy + images: src/data/home.ts → hero.
+// Embla (loop, swipe) + autoplay with dot progress; behaviour in src/scripts/hero.ts.
+// Without JS the first slide shows as a static hero.
+import { hero } from '../../data/home';
+import Icon from '../ui/Icon.astro';
+import HeroSlide from './HeroSlide.astro';
+
+const count = hero.slides.length;
+---
+
+<section
+  data-hero
+  class="hero group/hero relative isolate overflow-hidden"
+  aria-roledescription="carousel"
+  aria-label={hero.label}
+  style={`--hero-delay: ${hero.autoplayMs}ms`}
+>
+  <div data-hero-viewport class="overflow-hidden" aria-live="off">
+    <div data-hero-container class="flex touch-pan-y touch-pinch-zoom">
+      {hero.slides.map((slide, i) => <HeroSlide slide={slide} index={i} count={count} />)}
+    </div>
+  </div>
+
+  <!-- Controls: hidden until the script is ready (useless without JS). -->
+  <div class="pointer-events-none invisible absolute inset-0 group-data-ready/hero:visible">
+    <button
+      type="button"
+      data-hero-prev
+      aria-label="Previous slide"
+      class="pointer-events-auto absolute top-1/2 left-3 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-ink/6 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink/12 lg:grid xl:left-6"
+    >
+      <Icon name="arrow-left" size={20} />
+    </button>
+    <button
+      type="button"
+      data-hero-next
+      aria-label="Next slide"
+      class="pointer-events-auto absolute top-1/2 right-3 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-ink/6 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink/12 lg:grid xl:right-6"
+    >
+      <Icon name="arrow-right" size={20} />
+    </button>
+
+    <div class="pointer-events-auto absolute inset-x-0 bottom-5 flex justify-center gap-1 sm:bottom-8">
+      {
+        hero.slides.map((slide, i) => (
+          <button
+            type="button"
+            data-hero-dot
+            aria-label={`Go to slide ${i + 1}: ${slide.eyebrow}`}
+            aria-current={i === 0 ? 'true' : 'false'}
+            class="hero-dot group/dot grid h-8 place-items-center px-1"
+          >
+            <span class="relative block h-1.5 w-7 overflow-hidden rounded-full bg-ink/15 transition-colors duration-300 group-hover/dot:bg-ink/30 group-aria-[current=true]/dot:bg-ink/25 sm:w-9">
+              <span class="hero-dot-fill absolute inset-0 rounded-full bg-ink" />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Dot progress: active dot is full; while autoplay runs it fills over --hero-delay. */
+  .hero-dot-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero-dot[aria-current='true'] .hero-dot-fill {
+    transform: scaleX(1);
+  }
+  .hero-dot[data-playing] .hero-dot-fill {
+    animation: hero-progress var(--hero-delay) linear forwards;
+  }
+  .hero-dot[data-paused] .hero-dot-fill {
+    animation-play-state: paused;
+  }
+  @keyframes hero-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  import { initHero } from '../../scripts/hero';
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach(initHero);
+</script>

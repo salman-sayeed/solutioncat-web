@@ -35,11 +35,12 @@ export const site = {
     appStore: 'https://apps.apple.com/us/developer/solution-cat-limited/id987143880',
     playStore: 'https://play.google.com/store/apps/developer?id=Solution%20Cat%20Ltd',
   },
+  // `icon` = name from components/ui/Icon.astro
   stats: [
-    { value: 20, suffix: '+', label: 'Apps' },
-    { value: 20, suffix: 'M+', label: 'Users' },
-    { value: 30, suffix: 'M+', label: 'Downloads' },
-    { value: 8, suffix: '', label: 'Top-Chart Apps' },
+    { value: 20, suffix: '+', label: 'Apps', icon: 'grid' },
+    { value: 20, suffix: 'M+', label: 'Users', icon: 'users' },
+    { value: 30, suffix: 'M+', label: 'Downloads', icon: 'download' },
+    { value: 8, suffix: '', label: 'Top-Chart Apps', icon: 'trophy' },
   ],
   bookingUrl: (import.meta.env.PUBLIC_BOOKING_URL as string | undefined) || '', // optional
   credit: { label: '</ Salman >', url: 'https://salmansayeed.dev' },

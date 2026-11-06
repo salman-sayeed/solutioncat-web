@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import Hero from '../components/home/Hero.astro';
+import StatsBand from '../components/home/StatsBand.astro';
+import WhatWeDo from '../components/home/WhatWeDo.astro';
 ---
 
 <BaseLayout>
-  <!-- Temporary placeholder until the home sections (step 5) are built. -->
-  <section class="container-site pt-[calc(var(--nav-h)+4rem)] pb-24">
-    <p class="text-small font-semibold tracking-wider text-brand uppercase">Software development company</p>
-    <h1 class="mt-3 max-w-3xl text-display">We build apps people love to use</h1>
-    <p class="mt-6 max-w-2xl">{site.description}</p>
-  </section>
-  <div class="h-[150vh] bg-surface-2" aria-hidden="true"></div>
+  <Hero />
+  <StatsBand />
+  <WhatWeDo />
+  <!-- 5b: FeaturedApps, HowWeWork, WhyUs · 5c: Ratings, LatestPosts, JoinTeam, ContactSection -->
 </BaseLayout>
