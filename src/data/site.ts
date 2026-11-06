@@ -44,6 +44,28 @@ export const site = {
   bookingUrl: (import.meta.env.PUBLIC_BOOKING_URL as string | undefined) || '', // optional
   credit: { label: '</ Salman >', url: 'https://salmansayeed.dev' },
 
+  // Let's Talk modal + LeadForm copy (DRAFT — replace with approved copy).
+  letsTalk: {
+    heading: "Let's build something great",
+    mobileHeading: "Let's talk",
+    text: 'Tell us a little about your project. We reply within one business day — then we can jump on a call.',
+    bullets: [
+      'Apps used by 20M+ people worldwide',
+      '8 of our apps reached the top charts',
+      'Android, iOS and web — end to end',
+    ],
+  },
+  leadForm: {
+    needs: ['Android app', 'iOS app', 'Web app', 'Other'],
+    defaultCountry: 'bd',
+    submitLabel: 'Submit & schedule a meeting',
+    successTitle: 'Thanks — message received!',
+    successText: "We'll get back to you within 1 business day.",
+    bookingLabel: 'Pick a time for a call',
+    errorTitle: "Sorry, that didn't go through",
+    errorText: 'Please try again, or email us directly at',
+  },
+
   nav: [
     { label: 'Home', href: '/' },
     {

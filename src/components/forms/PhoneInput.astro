@@ -1,0 +1,26 @@
+---
+// Plain tel input; intl-tel-input (flags, country search, per-country validation) is attached lazily
+// by scripts/lead-form.ts when the form scrolls into view, is focused, or the modal opens.
+interface Props {
+  id: string;
+  name?: string;
+  class?: string;
+  describedBy?: string;
+}
+const { id, name = 'phone', class: className, describedBy } = Astro.props;
+---
+
+<input
+  id={id}
+  name={name}
+  type="tel"
+  inputmode="tel"
+  autocomplete="tel"
+  required
+  aria-required="true"
+  aria-describedby={describedBy}
+  placeholder="Mobile number"
+  data-phone-input
+  data-field
+  class:list={['lead-input pl-[52px]', className]}
+/>

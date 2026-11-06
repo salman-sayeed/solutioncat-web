@@ -1,0 +1,113 @@
+---
+// Global Let's Talk modal — mounted once in BaseLayout, opened by any [data-open-lets-talk].
+// Native <dialog> (top layer, inert background) + scripts/modal.ts for animation, focus trap, scroll lock.
+import { site } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import LeadForm from '../forms/LeadForm.astro';
+
+const copy = site.letsTalk;
+const highlights = site.stats.filter((s) => s.label === 'Users' || s.label === 'Top-Chart Apps');
+---
+
+<dialog
+  id="lets-talk"
+  aria-labelledby="lets-talk-title"
+  data-lets-talk
+  class="group/lt fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-transparent p-0 text-body backdrop:bg-transparent"
+>
+  <div
+    class="absolute inset-0 bg-ink/55 opacity-0 transition-opacity duration-300 group-data-open/lt:opacity-100"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative flex h-full flex-col overflow-y-auto overscroll-contain lg:p-8" data-lt-scroll>
+    <div
+      class="relative flex min-h-full w-full shrink-0 flex-col bg-surface opacity-0 transition-[opacity,translate,scale] duration-300 ease-(--ease-out-expo) max-lg:translate-y-6 group-data-open/lt:translate-y-0 group-data-open/lt:opacity-100 lg:m-auto lg:grid lg:min-h-0 lg:max-w-[1080px] lg:scale-96 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:overflow-hidden lg:rounded-[28px] lg:shadow-2xl lg:group-data-open/lt:scale-100"
+      data-lt-panel
+    >
+      <!-- Mobile: sticky sheet header with a short heading + close. -->
+      <div
+        class="sticky top-0 z-10 flex h-(--nav-h) shrink-0 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur lg:hidden"
+      >
+        <p class="text-lg font-bold text-ink" aria-hidden="true">{copy.mobileHeading}</p>
+        <button
+          type="button"
+          class="-mr-2 grid size-11 place-items-center rounded-full text-ink"
+          aria-label="Close"
+          data-lt-close
+        >
+          <Icon name="close" size={24} />
+        </button>
+      </div>
+
+      <!-- Desktop close -->
+      <button
+        type="button"
+        class="absolute top-4 right-4 z-10 hidden size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2 lg:grid"
+        aria-label="Close"
+        data-lt-close
+      >
+        <Icon name="close" size={24} />
+      </button>
+
+      <!-- Left column (desktop only) -->
+      <aside class="relative hidden overflow-hidden bg-brand-soft p-10 lg:flex lg:flex-col">
+        <!-- Decorative shapes -->
+        <div class="pointer-events-none absolute -right-20 -bottom-24 size-72 rounded-full bg-brand/10" aria-hidden="true">
+        </div>
+        <div class="pointer-events-none absolute right-16 bottom-28 size-24 rounded-full border-2 border-brand/20" aria-hidden="true">
+        </div>
+        <div
+          class="pointer-events-none absolute top-10 -right-6 size-20 rotate-12 rounded-3xl bg-surface/70"
+          aria-hidden="true"
+        >
+        </div>
+
+        <h2 class="relative text-h2 text-ink">{copy.heading}</h2>
+        <p class="relative mt-4 text-body">{copy.text}</p>
+
+        <ul class="relative mt-8 space-y-3">
+          {
+            copy.bullets.map((b) => (
+              <li class="flex items-start gap-3 font-medium text-ink">
+                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white">
+                  <Icon name="check" size={14} />
+                </span>
+                {b}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="relative mt-10 grid grid-cols-2 gap-3">
+          {
+            highlights.map((s) => (
+              <div class="rounded-2xl bg-surface p-4 shadow-sm">
+                <p class="text-2xl font-extrabold tracking-tight text-ink">
+                  {s.value}
+                  <span class="text-brand">{s.suffix}</span>
+                </p>
+                <p class="text-small text-muted">{s.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </aside>
+
+      <!-- Form column -->
+      <div class="flex-1 px-4 pt-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 lg:px-10 lg:pt-12 lg:pb-10">
+        <h2 id="lets-talk-title" class="sr-only lg:not-sr-only lg:mb-6 lg:text-h3 lg:text-ink">
+          <span class="lg:hidden">{copy.mobileHeading}</span><span class="max-lg:hidden">Tell us about your project</span>
+        </h2>
+        <p class="mb-6 text-small text-muted lg:hidden">{copy.text}</p>
+        <LeadForm id="lt" source="Let's Talk modal" />
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initLetsTalk } from '../../scripts/modal';
+  initLetsTalk();
+</script>
