@@ -1,30 +1,12 @@
 ---
-// TEMPORARY logo recreation (aperture mark + live-text wordmark).
-// Replace with the approved SVG at src/assets/logo.svg once the client signs off.
+// Brand logo (mark + wordmark), inlined as SVG. Source: src/assets/logo.svg
+// (built from docs/brand/* by docs/brand/build-logo.cjs). The parent link carries the accessible name.
+import LogoSvg from '../../assets/logo.svg';
+
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
-const blades = [0, 60, 120, 180, 240, 300];
 ---
 
-<span class:list={['inline-flex items-center gap-2 select-none', className]}>
-  <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    {
-      blades.map((deg, i) => (
-        <path
-          d="M20 2a18 18 0 0 1 15.6 9L20 20Z"
-          transform={`rotate(${deg} 20 20)`}
-          fill={i % 2 === 0 ? '#E31E24' : '#111111'}
-          stroke="#fff"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        />
-      ))
-    }
-    <circle cx="20" cy="20" r="5" fill="#fff" />
-  </svg>
-  <span class="text-[1.15rem] leading-none font-extrabold tracking-tight">
-    <span class="text-ink">SOLUTION</span><span class="text-brand">CAT</span>
-  </span>
-</span>
+<LogoSvg class:list={['block h-10 w-auto lg:h-11', className]} aria-hidden="true" focusable="false" />

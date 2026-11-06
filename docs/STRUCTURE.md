@@ -8,7 +8,7 @@ src/
   assets/placeholders/  placeholder SVGs (app-icon, app-cover, avatar, blog-cover) used by seed content
   components/
     layout/             Navbar.astro, NavLink.astro (text-roll link), MobileMenu.astro, Footer.astro, SEO.astro
-    ui/                 Logo.astro (temp), Icon.astro (inline icon set), Button.astro, SectionHeading.astro,
+    ui/                 Logo.astro (inlines assets/logo.svg), Icon.astro (inline icon set), Button.astro, SectionHeading.astro,
                         StoreBadges.astro, SocialLinks.astro, Counter.astro (count-up), Modal.astro
     forms/              LeadForm.astro (shared by Let's Talk popup + Contact section/page),
                         PhoneInput.astro (intl-tel-input, lazy)

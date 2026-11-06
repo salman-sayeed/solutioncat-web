@@ -1,11 +1,11 @@
 # Design system
 
 ## Brand
-- Logo: red + black. "SOLUTION" black, "CAT" red, red/black aperture icon. Current file is low-res → recreate as SVG (`src/assets/logo.svg`), get client approval.
+- Logo: red + black. "SOLUTION" black, "CAT" red, red/black wedge mark. SVGs: `src/assets/logo.svg` (full), `src/assets/logo-mark.svg` (mark only). Built from the client's files in `docs/brand/` by `docs/brand/build-logo.cjs` (mark = exact geometry, wordmark = traced). Logo colors: red #EC2A27, black #221F1F.
 - Light theme only for now. Hero slides are all light (navbar text is dark over them).
 
 ## Color tokens (Tailwind `@theme` in global.css)
-Sample exact red from the logo; start with:
+The logo red is #EC2A27; UI keeps the slightly deeper #E31E24 because it passes AA contrast for small text on white (#EC2A27 doesn't).
 - `--color-brand` #E31E24 (accent: active nav, links, CTAs, highlights)
 - `--color-brand-dark` #B9151B (hover/pressed)
 - `--color-brand-soft` #FDECEC (tinted backgrounds, chips)

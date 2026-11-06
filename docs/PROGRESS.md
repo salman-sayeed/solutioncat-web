@@ -13,7 +13,6 @@ Update this file at the end of every session (what you did, what's next, any dec
 - [ ] 7. Remaining pages (specs to be written in docs/pages/*.md before building)
 
 ## Open items / waiting on client
-- Logo as SVG (recreate + approval) — temporary recreation lives in `src/components/ui/Logo.astro` (+ `public/favicon.svg`, `public/og-default.png`)
 - Current app screenshots, team photos (current ones outdated) → placeholders for now
 - Real "Why choose us" points; final copy approval
 - Web3Forms key tied to their business email
@@ -22,6 +21,7 @@ Update this file at the end of every session (what you did, what's next, any dec
 - Verify `site.contact.mapUrl` points at the right pin
 
 ## Notes for next session
+- Brand logo is in: `src/assets/logo.svg` (inlined by `Logo.astro`), favicons (`favicon.svg`, `favicon.ico` 16/32/48, `apple-touch-icon.png`) and `og-default.png` regenerated from it.
 - **Step 4 hook-up:** every "Schedule a Call" CTA is `<a href="/contact" data-open-lets-talk>` (navbar + mobile menu). The modal script should `preventDefault()` on those and open the modal; without JS they fall back to /contact. Mount the modal where the comment is in `BaseLayout.astro`. If opened from the mobile menu, the menu already closes itself on click.
 - Hero (step 5) must have `data-hero` — navbar uses it to decide when hide-on-scroll starts (falls back to 400px). Hero pads its own top for the fixed navbar (`--nav-h` = 72px); `main` has no top padding.
 - `src/pages/index.astro` is a temporary placeholder (heading + tall spacer to test scroll behaviour) — replace in step 5.
@@ -42,3 +42,4 @@ Update this file at the end of every session (what you did, what's next, any dec
 ## Session log
 - 2026-11-06 — Project docs created.
 - 2026-11-06 — Steps 1–3: Astro scaffold + deps, tokens/site data/collections, BaseLayout/SEO/Navbar/MobileMenu/Footer. Verified in browser at 1440/768/360 (dropdowns, scrolled state, hide/show on scroll, mobile menu open/expand/Esc, no horizontal overflow).
+- 2026-11-06 — Replaced the temporary logo with the client's logo: geometric SVG mark + traced wordmark; regenerated favicons and OG image.

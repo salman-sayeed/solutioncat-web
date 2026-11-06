@@ -22,7 +22,7 @@ const orgJsonLd = {
   '@type': 'Organization',
   name: site.name,
   url: Astro.site?.toString(),
-  logo: new URL('/favicon.svg', Astro.site).toString(),
+  logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
   email: site.contact.email,
   telephone: site.contact.phone,
   foundingDate: String(site.foundedYear),
