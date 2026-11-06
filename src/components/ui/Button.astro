@@ -1,0 +1,39 @@
+---
+// Pill link-button. `letsTalk` opens the Let's Talk modal (href stays as the no-JS / cmd-click fallback).
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  icon?: IconName;
+  letsTalk?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', icon, letsTalk = false, class: className, ...rest } = Astro.props;
+---
+
+<a
+  href={href}
+  data-open-lets-talk={letsTalk ? '' : undefined}
+  class:list={[
+    'group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-small font-bold whitespace-nowrap transition-colors duration-300 sm:text-[0.9375rem]',
+    variant === 'primary'
+      ? 'bg-brand text-white hover:bg-brand-dark'
+      : 'border border-ink/15 bg-surface text-ink hover:border-ink/40',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {
+    icon && (
+      <Icon
+        name={icon}
+        size={18}
+        class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover/btn:translate-x-0.5"
+      />
+    )
+  }
+</a>

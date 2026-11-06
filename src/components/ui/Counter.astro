@@ -1,0 +1,19 @@
+---
+// Count-up number (src/scripts/counter.ts). The animated digits are aria-hidden; screen readers get the final text.
+interface Props {
+  value: number;
+  suffix?: string;
+  class?: string;
+}
+const { value, suffix = '', class: className } = Astro.props;
+---
+
+<span class:list={['tabular-nums', className]}>
+  <span aria-hidden="true"><span data-counter data-value={value}>{value}</span>{suffix}</span>
+  <span class="sr-only">{value}{suffix}</span>
+</span>
+
+<script>
+  import { initCounters } from '../../scripts/counter';
+  initCounters();
+</script>

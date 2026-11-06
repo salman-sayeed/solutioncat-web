@@ -1,0 +1,116 @@
+---
+// What We Do bento (docs/pages/home.md §3). Copy: src/data/home.ts → whatWeDo. Every tile links to /services.
+import { Image } from 'astro:assets';
+import { whatWeDo } from '../../data/home';
+import Icon from '../ui/Icon.astro';
+
+const span = {
+  large: 'md:col-span-2 lg:col-span-2 lg:row-span-2',
+  medium: '',
+  wide: 'md:col-span-2 lg:col-span-3',
+} as const;
+---
+
+<section aria-labelledby="what-we-do-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-small font-semibold tracking-wider text-brand uppercase">{whatWeDo.eyebrow}</p>
+      <h2 id="what-we-do-title" class="mt-3 text-h2">{whatWeDo.title}</h2>
+      <p class="mt-4">{whatWeDo.intro}</p>
+    </div>
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+      {
+        whatWeDo.tiles.map((tile, i) => {
+          const large = tile.size === 'large';
+          const wide = tile.size === 'wide';
+          return (
+            <li class:list={['flex', span[tile.size]]} data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+              <a
+                href="/services"
+                class:list={[
+                  'tile group relative isolate flex w-full flex-col rounded-card border border-line bg-surface p-6 transition-[translate,border-color] duration-300 ease-(--ease-out-expo) hover:-translate-y-1 hover:border-ink/15 sm:p-8',
+                  large && 'lg:min-h-[26rem] lg:p-10',
+                  wide && 'md:flex-row md:items-center md:gap-8',
+                ]}
+              >
+                {large && (
+                  <span aria-hidden="true" class="absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+                    <span class="absolute -right-24 -bottom-24 size-72 rounded-full bg-brand-soft opacity-80 transition-[scale] duration-700 ease-(--ease-out-expo) group-hover:scale-110 lg:size-96" />
+                    {tile.image && (
+                      <Image
+                        src={tile.image}
+                        alt=""
+                        widths={[600, 900]}
+                        sizes="30vw"
+                        class="absolute top-[2%] right-[-8%] hidden w-[58%] transition-[translate] duration-700 ease-(--ease-out-expo) group-hover:-translate-y-2 lg:block"
+                      />
+                    )}
+                  </span>
+                )}
+                <span
+                  class:list={[
+                    'grid shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand transition-[rotate,scale] duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-110',
+                    large ? 'size-16' : 'size-14',
+                  ]}
+                >
+                  <Icon name={tile.icon} size={large ? 32 : 26} />
+                </span>
+                <div class:list={[wide ? 'mt-6 md:mt-0 md:flex-1' : 'mt-6', large && 'lg:mt-auto']}>
+                  <h3 class:list={['text-h3', large && 'lg:text-[1.875rem] lg:leading-tight']}>{tile.title}</h3>
+                  <p class:list={['mt-2 text-body', large && 'max-w-md']}>{tile.text}</p>
+                  {tile.tags && (
+                    <div class="mt-5 flex flex-wrap gap-2">
+                      {tile.tags.map((tag) => (
+                        <span class="rounded-full border border-line bg-surface px-3 py-1 text-small font-semibold text-ink">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <span
+                  class:list={[
+                    'inline-flex items-center gap-1.5 text-small font-bold text-brand',
+                    wide ? 'mt-5 md:mt-0' : 'mt-5',
+                  ]}
+                >
+                  {whatWeDo.linkLabel}
+                  <span class="sr-only">about {tile.title.toLowerCase()}</span>
+                  <Icon
+                    name="arrow-right"
+                    size={16}
+                    class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover:translate-x-1"
+                  />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Lift shadow: separate layer so only its opacity animates. */
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -20;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px -24px rgb(17 17 17 / 0.22);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .tile:hover::after {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>
