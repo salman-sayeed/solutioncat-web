@@ -1,0 +1,56 @@
+---
+// Featured apps (docs/pages/home.md §4). Products with `featured: true`, sorted by `order`, max 4.
+// Grid: 4 cols lg, 2 md, horizontal scroll-snap row on mobile.
+import { getCollection } from 'astro:content';
+import { featuredApps } from '../../data/home';
+import AppCard from './AppCard.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const apps = (await getCollection('products', ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+
+{
+  apps.length > 0 && (
+    <section aria-labelledby="featured-apps-title" class="section-y overflow-hidden bg-surface">
+      <div class="container-site">
+        <SectionHeading
+          id="featured-apps-title"
+          eyebrow={featuredApps.eyebrow}
+          title={featuredApps.title}
+          intro={featuredApps.intro}
+        />
+
+        <ul class="app-row -mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pt-2 pb-6 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:mt-14 lg:grid-cols-4">
+          {apps.map((app, i) => (
+            <li class="w-[78%] max-w-80 shrink-0 snap-start md:w-auto md:max-w-none" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+              <AppCard app={app} />
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-4 flex justify-center md:mt-12">
+          <Button href={featuredApps.cta.href} variant="secondary" icon="arrow-right">
+            {featuredApps.cta.label}
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .app-row {
+    scrollbar-width: none;
+  }
+  .app-row::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

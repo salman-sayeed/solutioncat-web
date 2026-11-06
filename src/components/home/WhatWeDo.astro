@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { whatWeDo } from '../../data/home';
 import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
 
 const span = {
   large: 'md:col-span-2 lg:col-span-2 lg:row-span-2',
@@ -13,11 +14,7 @@ const span = {
 
 <section aria-labelledby="what-we-do-title" class="section-y bg-surface-2">
   <div class="container-site">
-    <div class="max-w-2xl" data-reveal>
-      <p class="text-small font-semibold tracking-wider text-brand uppercase">{whatWeDo.eyebrow}</p>
-      <h2 id="what-we-do-title" class="mt-3 text-h2">{whatWeDo.title}</h2>
-      <p class="mt-4">{whatWeDo.intro}</p>
-    </div>
+    <SectionHeading id="what-we-do-title" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title} intro={whatWeDo.intro} />
 
     <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
       {

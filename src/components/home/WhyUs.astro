@@ -1,0 +1,46 @@
+---
+// Why Solution Cat (docs/pages/home.md §6). Copy: src/data/home.ts → whyUs (DRAFT points).
+// lg: sticky heading left, points scroll by on the right. Below lg: stacked.
+import { whyUs } from '../../data/home';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section aria-labelledby="why-us-title" class="section-y bg-surface">
+  <div class="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16 xl:gap-24">
+    <div class="lg:sticky lg:top-[calc(var(--nav-h)+3rem)] lg:self-start">
+      <SectionHeading id="why-us-title" eyebrow={whyUs.eyebrow} title={whyUs.title} intro={whyUs.intro}>
+        <div class="mt-8">
+          <Button href={whyUs.cta.href} letsTalk={whyUs.cta.letsTalk} icon="arrow-right">{whyUs.cta.label}</Button>
+        </div>
+      </SectionHeading>
+    </div>
+
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-1 lg:gap-5">
+      {
+        whyUs.points.map((point, i) => (
+          <li data-reveal style={`--reveal-delay: ${(i % 2) * 90}ms`}>
+            <div class="point group flex h-full gap-5 rounded-card border border-line bg-surface p-6 transition-colors duration-300 hover:border-ink/15 sm:p-7 lg:items-center lg:gap-6 lg:p-8">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand transition-[rotate,scale] duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-110 lg:size-14">
+                <Icon name={point.icon} size={24} />
+              </span>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-h3">{point.title}</h3>
+                <p class="mt-1.5 text-body">{point.text}</p>
+              </div>
+              <span aria-hidden="true" class="hidden self-start text-[2.5rem] leading-none font-extrabold tracking-[-0.03em] text-ink/[0.07] sm:block lg:self-center">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>
