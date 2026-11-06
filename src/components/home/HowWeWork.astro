@@ -1,0 +1,97 @@
+---
+// How We Work (docs/pages/home.md §5). Copy: src/data/home.ts → howWeWork. Animation: scripts/process.ts.
+// Each step (except the last) owns the connector segment to the next marker, so lines are exact without JS.
+import { howWeWork } from '../../data/home';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section aria-labelledby="how-we-work-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <SectionHeading id="how-we-work-title" eyebrow={howWeWork.eyebrow} title={howWeWork.title} intro={howWeWork.intro} align="center" />
+
+    <ol class="process mx-auto mt-12 grid max-w-xl gap-8 lg:mt-16 lg:max-w-none lg:grid-cols-5 lg:gap-6" data-process>
+      {
+        howWeWork.steps.map((step, i) => (
+          <li
+            class="step relative grid grid-cols-[3.5rem_1fr] gap-x-5 lg:flex lg:flex-col lg:items-center lg:text-center"
+            data-process-step
+          >
+            {i < howWeWork.steps.length - 1 && (
+              <span aria-hidden="true" class="connector">
+                <span class="connector__fill" data-process-fill />
+              </span>
+            )}
+            <span aria-hidden="true" class="marker relative grid size-14 place-items-center rounded-full border border-line bg-surface text-muted">
+              <Icon name={step.icon} size={24} />
+              <span class="marker__on absolute -inset-px grid place-items-center rounded-full bg-brand text-white shadow-[0_10px_24px_-10px_rgb(227_30_36/0.7)]">
+                <Icon name={step.icon} size={24} />
+              </span>
+            </span>
+            <div class="step__text pt-1 lg:mt-6 lg:pt-0">
+              <p class="text-small font-semibold text-brand">Step {String(i + 1).padStart(2, '0')}</p>
+              <h3 class="mt-1 text-h3">{step.title}</h3>
+              <p class="mt-2 text-small text-body sm:text-[0.9375rem]">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Connector: from below this marker to the top of the next one (vertical), or marker-to-marker (lg). */
+  .connector {
+    position: absolute;
+    left: calc(1.75rem - 1px);
+    top: calc(3.5rem + 8px);
+    bottom: calc(-2rem + 8px); /* into the 2rem gap, stopping 8px before the next marker */
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .connector__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-brand);
+    transform-origin: top;
+  }
+  @media (width >= 64rem) {
+    .connector {
+      top: calc(1.75rem - 1px);
+      left: calc(50% + 1.75rem + 10px);
+      right: auto;
+      bottom: auto;
+      width: calc(100% + 1.5rem - 3.5rem - 20px); /* column + gap − marker − spacing */
+      height: 2px;
+    }
+    .connector__fill {
+      transform-origin: left;
+    }
+  }
+
+  .marker__on {
+    transition:
+      opacity 400ms var(--ease-out-expo),
+      transform 500ms var(--ease-out-expo);
+  }
+  .step__text {
+    transition: opacity 500ms var(--ease-out-expo);
+  }
+
+  /* Animated state only once scripts/process.ts has taken over (data-anim). Default = all lit. */
+  .process[data-anim] .step:not([data-active]) .marker__on {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .process[data-anim] .step:not([data-active]) .step__text {
+    opacity: 0.5;
+  }
+</style>
+
+<script>
+  import { initProcess } from '../../scripts/process';
+  document.querySelectorAll<HTMLElement>('[data-process]').forEach(initProcess);
+</script>

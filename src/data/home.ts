@@ -154,3 +154,49 @@ export const whatWeDo: { eyebrow: string; title: string; intro: string; linkLabe
     },
   ],
 };
+
+export const featuredApps = {
+  eyebrow: 'Our products',
+  title: 'Featured apps',
+  intro: 'Apps we design, build and run ourselves — used by millions of people on the App Store and Google Play.',
+  cta: { label: 'View all apps', href: '/products' },
+};
+
+export type ProcessStep = { icon: IconName; title: string; text: string };
+
+export const howWeWork: { eyebrow: string; title: string; intro: string; steps: ProcessStep[] } = {
+  eyebrow: 'How we work',
+  title: 'From first idea to a live app',
+  intro: 'The same process we use for our own apps — clear steps, regular check-ins, no surprises.',
+  steps: [
+    { icon: 'search', title: 'Discover', text: 'We learn your goals, users and market, then agree on scope and timeline.' },
+    { icon: 'pen', title: 'Design', text: 'Wireframes and polished UI you can click through before any code is written.' },
+    { icon: 'code', title: 'Develop', text: 'Native or web builds in short sprints, with a test build you can try every week.' },
+    { icon: 'rocket', title: 'Launch', text: 'Store listings, review submission and release — handled for you.' },
+    { icon: 'headset', title: 'Support', text: 'Updates, fixes and monitoring so your app keeps running smoothly.' },
+  ],
+};
+
+export type WhyPoint = { icon: IconName; title: string; text: string };
+
+export const whyUs: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  cta: HeroCta;
+  points: WhyPoint[];
+} = {
+  eyebrow: 'Why Solution Cat',
+  title: 'A team that ships apps people actually use',
+  intro:
+    "We don't just build apps for clients — we run our own. Everything we learn growing them goes into the products we build for you.",
+  cta: letsTalk,
+  points: [
+    { icon: 'users', title: 'Proven at scale', text: 'Our apps are used by 20M+ people worldwide.' },
+    { icon: 'trophy', title: 'Store-ready expertise', text: '8 of our apps have reached the top charts.' },
+    { icon: 'layers', title: 'End to end', text: 'Strategy, design, development and publishing — one team.' },
+    { icon: 'headset', title: 'Support after launch', text: 'Updates, fixes and monitoring long after release day.' },
+    { icon: 'list-check', title: 'Clear process', text: 'Regular updates and realistic timelines you can plan around.' },
+    { icon: 'trending-up', title: 'Long-term thinking', text: 'Clean, documented code built to grow and be maintained.' },
+  ],
+};
