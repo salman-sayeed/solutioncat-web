@@ -1,0 +1,38 @@
+---
+// Store badges. Pass URLs to show only the stores an app is on; defaults to the developer pages.
+import { site } from '../../data/site';
+
+interface Props {
+  playStore?: string | null;
+  appStore?: string | null;
+  class?: string;
+}
+const { playStore = site.stores.playStore, appStore = site.stores.appStore, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap gap-3', className]}>
+  {
+    playStore && (
+      <a
+        href={playStore}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-[10px] transition-transform duration-300 hover:-translate-y-0.5"
+      >
+        <img src="/badges/google-play.svg" alt="Get it on Google Play" width="150" height="45" loading="lazy" />
+      </a>
+    )
+  }
+  {
+    appStore && (
+      <a
+        href={appStore}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-[10px] transition-transform duration-300 hover:-translate-y-0.5"
+      >
+        <img src="/badges/app-store.svg" alt="Download on the App Store" width="150" height="45" loading="lazy" />
+      </a>
+    )
+  }
+</div>

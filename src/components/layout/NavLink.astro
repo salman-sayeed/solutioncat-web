@@ -1,0 +1,22 @@
+---
+// Link with the text-roll hover effect (DESIGN.md). Active = brand color.
+interface Props {
+  href: string;
+  label: string;
+  active?: boolean;
+  class?: string;
+}
+const { href, label, active = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'roll-trigger inline-flex items-center rounded-md py-2 font-semibold transition-colors duration-300',
+    active ? 'text-brand' : 'text-ink hover:text-brand',
+    className,
+  ]}
+  aria-current={active ? 'page' : undefined}
+>
+  <span class="text-roll"><span data-text={label}>{label}</span></span>
+</a>

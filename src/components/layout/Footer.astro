@@ -1,0 +1,111 @@
+---
+import { site } from '../../data/site';
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import StoreBadges from '../ui/StoreBadges.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface-2">
+  <div class="container-site grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-16 lg:py-20">
+    <!-- Left: brand + contact -->
+    <div class="md:col-span-2 lg:col-span-1">
+      <a href="/" class="inline-block rounded-md" aria-label={`${site.name} — home`}>
+        <Logo />
+      </a>
+      <p class="mt-4 max-w-sm text-small text-muted">{site.description}</p>
+
+      <ul class="mt-6 max-w-md space-y-3 text-small">
+        <li>
+          <a
+            href={site.contact.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex gap-3 text-body transition-colors hover:text-brand"
+          >
+            <Icon name="map-pin" class="mt-0.5 shrink-0 text-muted group-hover:text-brand" />
+            <span>
+              {site.contact.address}
+              <span class="sr-only"> (opens Google Maps in a new tab)</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={`mailto:${site.contact.email}`}
+            class="group flex items-center gap-3 text-body transition-colors hover:text-brand"
+          >
+            <Icon name="mail" class="shrink-0 text-muted group-hover:text-brand" />
+            {site.contact.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={`tel:${site.contact.phone}`}
+            class="group flex items-center gap-3 text-body transition-colors hover:text-brand"
+          >
+            <Icon name="phone" class="shrink-0 text-muted group-hover:text-brand" />
+            {site.contact.phoneDisplay}
+          </a>
+        </li>
+      </ul>
+
+      <SocialLinks class="mt-6" />
+    </div>
+
+    <!-- Middle: quick links -->
+    <nav aria-label="Footer">
+      <h2 class="text-small font-bold tracking-wider text-ink uppercase">Quick links</h2>
+      <div class="mt-5 grid grid-cols-2 gap-6">
+        {
+          site.footerLinks.map((group) => (
+            <div>
+              <h3 class="text-small font-semibold text-muted">{group.title}</h3>
+              <ul class="mt-3 space-y-2.5 text-small">
+                {group.links.map((l) => (
+                  <li>
+                    <a href={l.href} class="text-body transition-colors hover:text-brand">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </nav>
+
+    <!-- Right: apps -->
+    <div>
+      <h2 class="text-small font-bold tracking-wider text-ink uppercase">Get our apps</h2>
+      <p class="mt-5 max-w-xs text-small text-muted">
+        Free tools used by millions, on Android and iOS.
+      </p>
+      <StoreBadges class="mt-5" />
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div
+      class="container-site flex flex-col gap-3 py-6 text-small text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        © {year} {site.name} All rights reserved.
+        <span aria-hidden="true" class="mx-1.5">·</span>
+        <a href="/privacy-policy" class="transition-colors hover:text-brand">Privacy Policy</a>
+      </p>
+      <p>
+        Handcrafted by{' '}
+        <a
+          href={site.credit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-ink transition-colors hover:text-brand">{site.credit.label}</a
+        >
+      </p>
+    </div>
+  </div>
+</footer>

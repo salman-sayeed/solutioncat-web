@@ -1,0 +1,153 @@
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import 'tailwindcss';
+
+/* ---------- Design tokens (docs/DESIGN.md) ---------- */
+@theme {
+  /* Colors */
+  --color-brand: #e31e24;
+  --color-brand-dark: #b9151b;
+  --color-brand-soft: #fdecec;
+  --color-ink: #111111;
+  --color-body: #3f3f46;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f7f8;
+
+  /* Type */
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --text-display: clamp(3rem, 2.2rem + 3.4vw, 4.5rem); /* 48–72px */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-h2: clamp(2rem, 1.65rem + 1.5vw, 2.75rem); /* 32–44px */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 750;
+
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20–24px */
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 700;
+
+  --text-copy: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16–18px */
+  --text-copy--line-height: 1.65;
+
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.5;
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-btn: 12px;
+  --radius-input: 12px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 300ms;
+
+  /* Layout */
+  --container-site: 1280px;
+  --nav-h: 72px;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+  }
+
+  body {
+    @apply bg-surface font-sans text-copy text-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+}
+
+/* ---------- Layout utilities ---------- */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 48rem) {
+    padding-inline: 24px;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 32px;
+  }
+}
+
+@utility section-y {
+  padding-block: 56px;
+  @media (width >= 48rem) {
+    padding-block: 72px;
+  }
+  @media (width >= 64rem) {
+    padding-block: 104px;
+  }
+}
+
+/* ---------- Text roll (nav hover, DESIGN.md) ----------
+   <span class="text-roll"><span data-text="Label">Label</span></span>
+   The duplicate is rendered via ::after from data-text, so it stays out of the a11y tree. */
+@utility text-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+
+  & > span {
+    display: block;
+    transition: transform var(--duration-ui) var(--ease-out-expo);
+  }
+  & > span::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    white-space: nowrap;
+  }
+}
+
+@media (hover: hover) {
+  .roll-trigger:hover .text-roll > span,
+  .roll-trigger:focus-visible .text-roll > span {
+    transform: translateY(-100%);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .text-roll > span {
+    transform: none !important;
+  }
+}

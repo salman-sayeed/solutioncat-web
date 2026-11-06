@@ -1,0 +1,121 @@
+---
+import { site } from '../../data/site';
+import { isActive } from '../../lib/nav';
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+
+const path = Astro.url.pathname;
+let i = 0; // stagger index
+---
+
+<div
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  hidden
+  data-mobile-menu
+  class="group/mm fixed inset-0 z-60 flex flex-col overflow-y-auto bg-surface opacity-0 transition-opacity duration-300 data-open:opacity-100 lg:hidden"
+>
+  <div class="container-site flex h-(--nav-h) shrink-0 items-center justify-between">
+    <a href="/" class="rounded-md" aria-label={`${site.name} — home`} data-mobile-menu-link>
+      <Logo />
+    </a>
+    <button
+      type="button"
+      class="-mr-2 grid size-11 place-items-center rounded-full text-ink"
+      aria-label="Close menu"
+      data-mobile-menu-close
+    >
+      <Icon name="close" size={24} />
+    </button>
+  </div>
+
+  <nav aria-label="Mobile" class="container-site flex-1 pt-4 pb-8">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        site.nav.map((item) => {
+          const active = isActive(item.href, path);
+          const idx = i++;
+          const subId = `mm-${item.label.toLowerCase()}`;
+          return (
+            <li
+              class="translate-y-4 opacity-0 transition-[opacity,translate] duration-500 ease-(--ease-out-expo) group-data-open/mm:translate-y-0 group-data-open/mm:opacity-100"
+              style={`transition-delay: ${80 + idx * 45}ms`}
+            >
+              <div class="flex items-center justify-between">
+                <a
+                  href={item.href}
+                  class:list={['block flex-1 py-4 text-2xl font-bold tracking-tight', active ? 'text-brand' : 'text-ink']}
+                  aria-current={active ? 'page' : undefined}
+                  data-mobile-menu-link
+                >
+                  {item.label}
+                </a>
+                {'children' in item && item.children && (
+                  <button
+                    type="button"
+                    class="group/sub grid size-11 place-items-center rounded-full text-ink"
+                    aria-expanded="false"
+                    aria-controls={subId}
+                    aria-label={`Show ${item.label} links`}
+                    data-submenu-toggle
+                  >
+                    <Icon
+                      name="chevron-down"
+                      size={22}
+                      class="transition-transform duration-300 group-aria-expanded/sub:rotate-180"
+                    />
+                  </button>
+                )}
+              </div>
+              {'children' in item && item.children && (
+                <ul id={subId} hidden class="pb-4 pl-4">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={[
+                          'block py-2 text-lg font-semibold',
+                          isActive(child.href, path) ? 'text-brand' : 'text-body',
+                        ]}
+                        data-mobile-menu-link
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div
+      class="mt-8 translate-y-4 space-y-5 opacity-0 transition-[opacity,translate] duration-500 ease-(--ease-out-expo) group-data-open/mm:translate-y-0 group-data-open/mm:opacity-100"
+      style={`transition-delay: ${80 + i * 45}ms`}
+    >
+      <a
+        href="/contact"
+        data-open-lets-talk
+        data-mobile-menu-link
+        class="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 font-bold text-white transition-colors hover:bg-brand-dark"
+      >
+        <Icon name="calendar" size={18} />
+        Schedule a Call
+      </a>
+      <div class="space-y-1 text-small">
+        <a href={`mailto:${site.contact.email}`} class="flex items-center gap-2 py-1 text-body hover:text-brand">
+          <Icon name="mail" size={18} class="text-muted" />
+          {site.contact.email}
+        </a>
+        <a href={`tel:${site.contact.phone}`} class="flex items-center gap-2 py-1 text-body hover:text-brand">
+          <Icon name="phone" size={18} class="text-muted" />
+          {site.contact.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>

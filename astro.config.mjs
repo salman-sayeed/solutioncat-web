@@ -1,0 +1,20 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
+
+const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+
+// https://astro.build/config
+export default defineConfig({
+  site: PUBLIC_SITE_URL || 'https://solutioncat.com',
+  output: 'static',
+  trailingSlash: 'ignore',
+  integrations: [mdx(), sitemap()],
+  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

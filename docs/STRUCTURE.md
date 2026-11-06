@@ -2,13 +2,14 @@
 
 ## Folders
 ```
-public/                 favicons, robots.txt, og-default.png, store badges (svg)
+public/                 favicons, robots.txt, og-default.png, badges/ (store badges, placeholder svgs)
 src/
   assets/               images processed by astro:assets (products, team, blog, hero, logo)
+  assets/placeholders/  placeholder SVGs (app-icon, app-cover, avatar, blog-cover) used by seed content
   components/
-    layout/             Navbar.astro, MobileMenu.astro, Footer.astro, SEO.astro
-    ui/                 Button.astro, SectionHeading.astro, StoreBadges.astro, SocialLinks.astro,
-                        Counter.astro (count-up), Modal.astro
+    layout/             Navbar.astro, NavLink.astro (text-roll link), MobileMenu.astro, Footer.astro, SEO.astro
+    ui/                 Logo.astro (temp), Icon.astro (inline icon set), Button.astro, SectionHeading.astro,
+                        StoreBadges.astro, SocialLinks.astro, Counter.astro (count-up), Modal.astro
     forms/              LeadForm.astro (shared by Let's Talk popup + Contact section/page),
                         PhoneInput.astro (intl-tel-input, lazy)
     home/               Hero.astro, HeroSlide.astro, StatsBand.astro, WhatWeDo.astro,
@@ -19,6 +20,7 @@ src/
   content.config.ts     collection schemas (zod)
   data/site.ts          nav, contact, socials, stats, store links, booking url
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
+  lib/                  small pure helpers (nav.ts: isActive)
   pages/                index, products/[platform], products/[slug], services, about, team,
                         blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
   scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts, counter.ts

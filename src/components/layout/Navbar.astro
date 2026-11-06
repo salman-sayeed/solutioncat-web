@@ -1,0 +1,119 @@
+---
+import { site } from '../../data/site';
+import { isActive } from '../../lib/nav';
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import NavLink from './NavLink.astro';
+import MobileMenu from './MobileMenu.astro';
+
+const path = Astro.url.pathname;
+---
+
+<header
+  data-site-header
+  class="group/header fixed inset-x-0 top-0 z-50 h-(--nav-h) transition-transform duration-300 ease-(--ease-out-expo) lg:data-hidden:-translate-y-full"
+>
+  <!-- Background layer: fades in after scroll (opacity only, no bg-color animation) -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 border-b border-line bg-surface/95 opacity-0 shadow-[0_6px_24px_-12px_rgb(0_0_0/0.12)] backdrop-blur-md transition-opacity duration-300 group-data-scrolled/header:opacity-100"
+  >
+  </div>
+
+  <div class="relative container-site flex h-full items-center justify-between gap-4">
+    <a href="/" class="shrink-0 rounded-md" aria-label={`${site.name} — home`}>
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-3">
+        {
+          site.nav.map((item) => {
+            const active = isActive(item.href, path) || (item.children?.some((c) => isActive(c.href, path)) ?? false);
+            if (!('children' in item) || !item.children) {
+              return (
+                <li>
+                  <NavLink href={item.href} label={item.label} active={active} class="px-2.5" />
+                </li>
+              );
+            }
+            const id = `dd-${item.label.toLowerCase()}`;
+            return (
+              <li class="group/dd relative" data-dropdown>
+                <div class="flex items-center">
+                  <NavLink href={item.href} label={item.label} active={active} class="pl-2.5" />
+                  <button
+                    type="button"
+                    class:list={[
+                      'grid size-7 place-items-center rounded-md transition-colors hover:text-brand',
+                      active ? 'text-brand' : 'text-ink',
+                    ]}
+                    aria-expanded="false"
+                    aria-controls={id}
+                    aria-label={`${item.label} submenu`}
+                    data-dropdown-toggle
+                  >
+                    <Icon
+                      name="chevron-down"
+                      size={16}
+                      class="transition-transform duration-300 group-data-open/dd:rotate-180"
+                    />
+                  </button>
+                </div>
+                <ul
+                  id={id}
+                  class="invisible absolute top-full left-0 min-w-48 translate-y-2 rounded-2xl border border-line bg-surface p-2 opacity-0 shadow-xl shadow-black/5 transition-[opacity,translate,visibility] duration-200 group-data-open/dd:visible group-data-open/dd:translate-y-0 group-data-open/dd:opacity-100"
+                >
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={[
+                          'block rounded-xl px-3.5 py-2.5 text-small font-semibold transition-colors hover:bg-brand-soft hover:text-brand',
+                          isActive(child.href, path) ? 'text-brand' : 'text-ink',
+                        ]}
+                        aria-current={isActive(child.href, path) ? 'page' : undefined}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- Falls back to /contact without JS; the Let's Talk modal script intercepts [data-open-lets-talk]. -->
+      <a
+        href="/contact"
+        data-open-lets-talk
+        class="inline-flex size-10 items-center justify-center gap-2 rounded-full bg-brand text-small font-bold whitespace-nowrap text-white transition-colors duration-300 hover:bg-brand-dark min-[420px]:size-auto min-[420px]:px-3.5 min-[420px]:py-2 sm:px-5 sm:py-2.5"
+      >
+        <!-- < 420px: icon-only (compact); 420–639px: text only; ≥ 640px: icon + text -->
+        <Icon name="calendar" size={18} class="min-[420px]:max-sm:hidden" />
+        <span class="sr-only min-[420px]:not-sr-only">Schedule a Call</span>
+      </a>
+      <button
+        type="button"
+        class="-mr-2 grid size-11 place-items-center rounded-full text-ink lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-mobile-menu-open
+      >
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu />
+
+<script>
+  import { initNavbar } from '../../scripts/navbar';
+  initNavbar();
+</script>

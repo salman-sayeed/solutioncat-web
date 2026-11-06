@@ -1,0 +1,35 @@
+---
+import { site, type SocialName } from '../../data/site';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const iconFor: Record<SocialName, IconName> = {
+  Facebook: 'facebook',
+  LinkedIn: 'linkedin',
+  Instagram: 'instagram',
+  X: 'x',
+};
+---
+
+<ul class:list={['flex flex-wrap gap-2.5', className]}>
+  {
+    site.socials.map((s) => (
+      <li>
+        <a
+          href={s.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${site.shortName} on ${s.name} (opens in a new tab)`}
+          style={`--social: ${s.color}`}
+          class="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors duration-300 hover:border-(--social) hover:bg-(--social) hover:text-white focus-visible:border-(--social) focus-visible:bg-(--social) focus-visible:text-white"
+        >
+          <Icon name={iconFor[s.name]} size={18} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
