@@ -1,8 +1,8 @@
 ---
-name: Coloring Book
+name: "Coloring Book"
 platforms: [ios]
-shortDescription: Relaxing mandala and art coloring pages for all ages.
-icon: ../../assets/placeholders/app-icon.svg
+shortDescription: "Relax with hundreds of mandala and art pages you color with a tap."
+icon: ../../assets/products/icons/coloring-book.png
 cover: ../../assets/placeholders/app-cover.svg
 appStoreUrl: "https://apps.apple.com/us/app/coloring-book-recolor-mandala/id1259167189"
 featured: true

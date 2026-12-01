@@ -1,0 +1,25 @@
+---
+// Empty state for a tab with 0 apps (today: Web). Never fill it with fake apps — test entries use `draft: true`.
+import { productsPage } from '../../data/products';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const copy = productsPage.empty;
+---
+
+<div
+  class="mx-auto flex max-w-xl flex-col items-center rounded-[28px] border border-dashed border-line bg-surface-2 px-6 py-14 text-center sm:px-12 sm:py-16"
+  transition:name="products-empty"
+>
+  <div class="relative grid size-24 place-items-center" aria-hidden="true">
+    <span class="absolute inset-0 rounded-full bg-brand/8"></span>
+    <span class="absolute inset-3 rounded-full bg-brand/12"></span>
+    <span class="relative grid size-14 place-items-center rounded-2xl bg-surface text-brand shadow-[0_10px_24px_-12px_rgb(17_17_17/0.35)]">
+      <Icon name="globe" size={28} />
+    </span>
+  </div>
+  <h2 class="mt-6 text-h3">{copy.title}</h2>
+  <p class="mt-3">{copy.text}</p>
+  <p class="mt-6 font-semibold text-ink">{copy.lead}</p>
+  <Button href="/contact" letsTalk icon="arrow-right" class="mt-4">{copy.cta}</Button>
+</div>

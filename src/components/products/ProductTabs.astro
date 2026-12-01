@@ -1,0 +1,69 @@
+---
+// Platform tabs for /products. Real links (each tab is its own static page); ClientRouter animates between them.
+// The brand underline has a shared `transition:name`, so it slides from the old tab to the new one.
+// Sticky under the navbar below lg (the navbar never hides there); static on desktop, where the navbar hides on scroll.
+import { productsPage, type ProductsTab } from '../../data/products';
+
+interface Props {
+  active: ProductsTab;
+  counts: Record<ProductsTab, number>;
+}
+const { active, counts } = Astro.props;
+---
+
+<nav
+  aria-label={productsPage.tabsLabel}
+  class="z-30 border-b border-line bg-surface/95 backdrop-blur-md max-lg:sticky max-lg:top-(--nav-h)"
+  data-product-tabs
+  transition:name="products-tabs"
+  transition:animate="none"
+>
+  <div class="container-site">
+    <ul class="tabs-scroll -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:gap-2 sm:px-0">
+      {
+        productsPage.tabs.map((tab) => {
+          const current = tab.id === active;
+          return (
+            <li class="shrink-0">
+              <a
+                href={tab.href}
+                aria-current={current ? 'page' : undefined}
+                data-tab-current={current ? '' : undefined}
+                class:list={[
+                  'group/tab relative inline-flex h-14 items-center gap-2 px-3 text-small font-bold whitespace-nowrap transition-colors duration-300 sm:px-4 sm:text-[0.9375rem]',
+                  current ? 'text-ink' : 'text-muted hover:text-ink',
+                ]}
+              >
+                {tab.label}
+                <span
+                  class:list={[
+                    'grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold tabular-nums transition-colors duration-300',
+                    current ? 'bg-brand text-white' : 'bg-surface-2 text-ink group-hover/tab:bg-line',
+                  ]}
+                >
+                  <span class="sr-only">(</span>{counts[tab.id]}<span class="sr-only"> apps)</span>
+                </span>
+                {current && (
+                  <span
+                    class="absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-brand sm:inset-x-4"
+                    aria-hidden="true"
+                    transition:name="products-tab-indicator"
+                  />
+                )}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .tabs-scroll {
+    scrollbar-width: none;
+  }
+  .tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+</style>

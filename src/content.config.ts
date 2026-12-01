@@ -23,6 +23,8 @@ const products = defineCollection({
       /** Manual / last-known rating (Play Store, or fallback if lookup fails). */
       rating: z.number().min(0).max(5).optional(),
       ratingCount: z.number().int().nonnegative().optional(),
+      /** Layout-test entry: shown in `astro dev` only, never in production builds. */
+      draft: z.boolean().default(false),
     }),
 });
 

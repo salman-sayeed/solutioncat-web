@@ -1,15 +1,13 @@
 ---
 // Featured apps (docs/pages/home.md §4). Products with `featured: true`, sorted by `order`, max 4.
 // Grid: 4 cols lg, 2 md, horizontal scroll-snap row on mobile.
-import { getCollection } from 'astro:content';
+import { getProducts } from '../../lib/products';
 import { featuredApps } from '../../data/home';
 import AppCard from './AppCard.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-const apps = (await getCollection('products', ({ data }) => data.featured))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
+const apps = (await getProducts((p) => p.data.featured)).slice(0, 4);
 ---
 
 {

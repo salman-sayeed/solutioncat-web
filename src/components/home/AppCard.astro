@@ -1,6 +1,7 @@
 ---
 // Product card (home Featured apps; reusable on /products). Data: products collection entry.
-// Hover (fine pointer only): cursor tilt via scripts/tilt.ts, cover zoom, brand glow.
+// Hover (fine pointer only): cursor tilt via scripts/tilt.ts, cover zoom, brand glow (.tilt-card in global.css).
+// Not a link: there are no app detail pages (the store listing is the detail page) — only the store icons are interactive.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon, { type IconName } from '../ui/Icon.astro';
@@ -21,12 +22,11 @@ const platformMeta: Record<string, { label: string; icon: IconName }> = {
   web: { label: 'Web', icon: 'globe' },
 };
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-const href = `/products/${app.id}`;
 ---
 
-<article class="app-card group relative h-full" data-tilt>
+<article class="tilt-card group relative h-full" data-tilt>
   <div
-    class="app-card__inner relative flex h-full flex-col rounded-card border border-line bg-surface transition-[transform,border-color] duration-500 ease-(--ease-out-expo)"
+    class="tilt-card__inner relative flex h-full flex-col rounded-card border border-line bg-surface transition-[transform,border-color] duration-500 ease-(--ease-out-expo)"
     data-tilt-target
   >
     <div class="aspect-[16/10] overflow-hidden rounded-t-[inherit] bg-surface-2">
@@ -66,11 +66,7 @@ const href = `/products/${app.id}`;
         }
       </div>
 
-      <h3 class="mt-4 text-h3">
-        <a href={href} class="after:absolute after:inset-0 after:z-0 after:rounded-card focus-visible:outline-none">
-          {d.name}
-        </a>
-      </h3>
+      <h3 class="mt-4 text-h3">{d.name}</h3>
       <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Platforms">
         {
           d.platforms.map((p) => (
@@ -83,7 +79,7 @@ const href = `/products/${app.id}`;
       </ul>
       <p class="mt-3 mb-5 text-small text-body sm:text-[0.9375rem]">{d.shortDescription}</p>
 
-      <div class="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      <div class="relative mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <StoreIcons appName={d.name} appStore={d.appStoreUrl} playStore={d.playStoreUrl} label="Available on" />
         {
           d.webUrl && (
@@ -102,38 +98,6 @@ const href = `/products/${app.id}`;
     </div>
   </div>
 </article>
-
-<style>
-  /* Glow: own layer so only opacity animates. */
-  .app-card__inner::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    box-shadow:
-      0 0 0 1px rgb(227 30 36 / 0.35),
-      0 24px 48px -20px rgb(227 30 36 / 0.32);
-    opacity: 0;
-    transition: opacity 400ms var(--ease-out-expo);
-    pointer-events: none;
-  }
-  .app-card:hover .app-card__inner::after,
-  .app-card:focus-within .app-card__inner::after {
-    opacity: 1;
-  }
-  .app-card:focus-within .app-card__inner {
-    border-color: transparent;
-  }
-  /* Card link focus ring sits on the whole card (the link's ::after covers it). */
-  .app-card :global(h3 a:focus-visible::after) {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
-  }
-  /* While the pointer moves, follow it closely; the slower base duration eases back on leave. */
-  .app-card[data-tilting] .app-card__inner {
-    transition-duration: 150ms;
-  }
-</style>
 
 <script>
   import { initTilt } from '../../scripts/tilt';

@@ -16,13 +16,16 @@ src/
     home/               Hero.astro, HeroSlide.astro, StatsBand.astro, WhatWeDo.astro,
                         FeaturedApps.astro, AppCard.astro, HowWeWork.astro, WhyUs.astro,
                         Ratings.astro, LatestPosts.astro, JoinTeam.astro, ContactSection.astro
+    products/           ProductsPage.astro (shared by all 4 routes), ProductTabs, ProductCard, ProductsEmpty, ProductsCta
   content/              content collections (see CONTENT.md)
     products/  jobs/  blog/  team/
   content.config.ts     collection schemas (zod)
   data/site.ts          nav, contact, socials, stats, store links, booking url, letsTalk + leadForm copy
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
-  lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts)
-  pages/                index, products/[platform], products/[slug], services, about, team,
+  lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts;
+                        products.ts: getProducts (drafts + order); store-glyphs.ts)
+  data/products.ts      /products page copy (header, tabs, per-route SEO, empty state, CTA)
+  pages/                index, products/index, products/[platform], services, about, team,
                         blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
   scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts
   styles/global.css     Tailwind import + @theme tokens (see DESIGN.md)
@@ -34,7 +37,6 @@ docs/                   project docs (this folder)
 |---|---|---|
 | `/` | Home | docs/pages/home.md |
 | `/products` + `/products/android` `/ios` `/web` | Products (filtered) | docs/pages/products.md |
-| `/products/[slug]` | App detail | docs/pages/products.md |
 | `/services` | Services | docs/pages/services.md |
 | `/about` | About (team section inside) | docs/pages/about.md |
 | `/blog`, `/blog/[slug]` | Blog | docs/pages/blog.md |
