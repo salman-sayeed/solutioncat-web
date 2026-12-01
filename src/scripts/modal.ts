@@ -98,11 +98,17 @@ export function initLetsTalk() {
   });
 
   // Openers. Plain links to /contact without JS; modifier-clicks still open /contact in a new tab.
-  document.addEventListener('click', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-open-lets-talk]');
-    if (!el || e.defaultPrevented) return;
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    open(el);
-  });
+  // Capture phase: runs before Astro's ClientRouter link handler (products pages), which then sees
+  // `defaultPrevented` and leaves the link alone instead of navigating to /contact.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-open-lets-talk]');
+      if (!el || e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(el);
+    },
+    { capture: true },
+  );
 }

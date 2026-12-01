@@ -1,7 +1,7 @@
 ---
 // Ratings (docs/pages/home.md §7). Copy: data/home.ts → ratings. Numbers: lib/app-ratings.ts
 // (App Store via build-time iTunes lookup, Play Store manual; falls back to content values). Hidden if nothing is rated.
-import { getCollection } from 'astro:content';
+import { getProducts } from '../../lib/products';
 import { Image } from 'astro:assets';
 import { ratings as copy } from '../../data/home';
 import { getAppRatings } from '../../lib/app-ratings';
@@ -9,7 +9,7 @@ import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import StoreIcons from '../ui/StoreIcons.astro';
 
-const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const products = await getProducts();
 const rated = await getAppRatings(products);
 const cards = products
   .filter((p) => rated.has(p.id))

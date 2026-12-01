@@ -1,0 +1,26 @@
+---
+// Bottom CTA band on /products. Brand-soft panel with soft decorative shapes (same family as home Join Our Team).
+import { productsPage } from '../../data/products';
+import Button from '../ui/Button.astro';
+
+const copy = productsPage.cta;
+---
+
+<section aria-labelledby="products-cta-title" class="pb-16 sm:pb-20 lg:pb-28" transition:name="products-cta">
+  <div class="container-site">
+    <div class="relative isolate overflow-hidden rounded-[28px] bg-brand-soft px-6 py-12 text-center sm:px-12 sm:py-16 lg:py-20">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <span class="absolute -top-16 -left-16 size-56 rounded-full bg-brand/8"></span>
+        <span class="absolute -right-10 -bottom-20 size-64 rounded-full bg-brand/10"></span>
+        <span class="absolute top-10 right-[12%] size-14 rotate-12 rounded-2xl bg-brand/12 max-sm:hidden"></span>
+        <span class="absolute bottom-10 left-[10%] size-9 -rotate-12 rounded-xl bg-brand/12 max-sm:hidden"></span>
+      </div>
+      <h2 id="products-cta-title" class="mx-auto max-w-2xl text-h2">{copy.title}</h2>
+      <p class="mx-auto mt-4 max-w-xl">{copy.text}</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Button href={copy.primary.href} letsTalk icon="arrow-right">{copy.primary.label}</Button>
+        <Button href={copy.secondary.href} variant="secondary">{copy.secondary.label}</Button>
+      </div>
+    </div>
+  </div>
+</section>

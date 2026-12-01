@@ -11,6 +11,7 @@ const path = Astro.url.pathname;
 
 <header
   data-site-header
+  transition:persist="site-header"
   class="group/header fixed inset-x-0 top-0 z-50 h-(--nav-h) transition-transform duration-300 ease-(--ease-out-expo) lg:data-hidden:-translate-y-full"
 >
   <!-- Background layer: fades in after scroll (opacity only, no bg-color animation) -->

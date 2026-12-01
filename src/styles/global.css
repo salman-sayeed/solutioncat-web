@@ -151,6 +151,32 @@
   }
 }
 
+/* ---------- Tilt cards (AppCard, ProductCard; tilt = scripts/tilt.ts) ----------
+   Glow is its own layer so only opacity animates. */
+.tilt-card__inner::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px rgb(227 30 36 / 0.35),
+    0 24px 48px -20px rgb(227 30 36 / 0.32);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out-expo);
+  pointer-events: none;
+}
+.tilt-card:hover .tilt-card__inner::after,
+.tilt-card:focus-within .tilt-card__inner::after {
+  opacity: 1;
+}
+.tilt-card:focus-within .tilt-card__inner {
+  border-color: transparent;
+}
+/* While the pointer moves, follow it closely; the slower base duration eases back on leave. */
+.tilt-card[data-tilting] .tilt-card__inner {
+  transition-duration: 150ms;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -163,5 +189,11 @@
   }
   .text-roll > span {
     transform: none !important;
+  }
+  /* View transitions (products tabs): swap instantly. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

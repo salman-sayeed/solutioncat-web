@@ -1,10 +1,11 @@
 ---
-name: Photo Blur
-platforms: [ios]
-shortDescription: Blur photo backgrounds in a tap for a pro portrait look.
-icon: ../../assets/placeholders/app-icon.svg
+name: "Photo Blur"
+platforms: [android, ios]
+shortDescription: "Blur the background behind any subject for a soft, DSLR-style look."
+icon: ../../assets/products/icons/photo-blur.png
 cover: ../../assets/placeholders/app-cover.svg
 appStoreUrl: "https://apps.apple.com/us/app/photo-blur-background-effect/id1532687552"
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.bluefishapp.blureffect"
 featured: true
 order: 1
 appStoreId: "1532687552"

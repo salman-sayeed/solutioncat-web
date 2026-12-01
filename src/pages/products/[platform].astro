@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProductsPage from '../../components/products/ProductsPage.astro';
+import type { Platform } from '../../lib/products';
+
+export const getStaticPaths = (() =>
+  (['android', 'ios', 'web'] as const).map((platform) => ({ params: { platform }, props: { platform } }))) satisfies GetStaticPaths;
+
+const { platform } = Astro.props as { platform: Platform };
+---
+
+<ProductsPage tab={platform} />
