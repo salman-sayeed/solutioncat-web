@@ -1,0 +1,37 @@
+---
+// /about header (docs/pages/about.md §1). Light, not full-viewport, subtle abstract shapes.
+import { aboutPage } from '../../data/about';
+
+const { header } = aboutPage;
+---
+
+<header class="relative isolate overflow-hidden pt-[calc(var(--nav-h)+3rem)] pb-14 text-center sm:pb-16 lg:pt-[calc(var(--nav-h)+5rem)] lg:pb-24">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-40 left-1/2 h-96 w-[56rem] max-w-[160%] -translate-x-1/2 rounded-full bg-brand-soft opacity-70 blur-3xl"></div>
+    <span class="shape absolute top-[34%] left-[6%] size-40 rounded-full border-[22px] border-brand/6 max-lg:hidden"></span>
+    <span class="shape absolute top-[22%] right-[9%] size-16 rotate-12 rounded-2xl bg-brand/8 max-lg:hidden" style="animation-delay: -3s"></span>
+    <span class="shape absolute right-[16%] bottom-[14%] size-6 rounded-full bg-brand/15 max-lg:hidden" style="animation-delay: -5s"></span>
+    <span class="shape absolute bottom-[18%] left-[20%] size-9 -rotate-12 rounded-xl bg-ink/5 max-lg:hidden" style="animation-delay: -1.5s"></span>
+  </div>
+
+  <div class="container-site">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-small font-semibold tracking-wider text-brand-dark uppercase">{header.eyebrow}</p>
+      <h1 class="mt-3 text-display">{header.title}</h1>
+      <p class="mx-auto mt-5 max-w-xl">{header.text}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .shape {
+      animation: drift 9s ease-in-out infinite;
+    }
+  }
+  @keyframes drift {
+    50% {
+      translate: 0 -12px;
+    }
+  }
+</style>

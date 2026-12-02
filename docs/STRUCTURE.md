@@ -18,6 +18,7 @@ src/
                         Ratings.astro, LatestPosts.astro, JoinTeam.astro, ContactSection.astro
     products/           ProductsPage.astro (shared by all 4 routes), ProductTabs, ProductCard, ProductsEmpty, ProductsCta
     services/           ServicesHeader, ServicesOverview, ServiceDetails, ProofBand, TechStack, Engagement, Faq
+    about/              AboutHeader, OurStory + StoryIllustration (inline SVG), Mission, Values, Journey, Team, TeamCard
   content/              content collections (see CONTENT.md)
     products/  jobs/  blog/  team/
   content.config.ts     collection schemas (zod)
@@ -27,9 +28,10 @@ src/
                         products.ts: getProducts (drafts + order); store-glyphs.ts; tech-logos.ts: simple-icons paths)
   data/products.ts      /products page copy (header, tabs, per-route SEO, empty state, CTA)
   data/services.ts      /services page copy (all sections, FAQ, SEO)
-  pages/                index, products/index, products/[platform], services, about, team,
+  data/about.ts         /about page copy + journey milestones ({ year, title, text }[])
+  pages/                index, products/index, products/[platform], services, about (team = #team section; /team redirects via astro.config `redirects`),
                         blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
-  scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts
+  scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts, timeline.ts (About journey line)
   styles/global.css     Tailwind import + @theme tokens (see DESIGN.md)
 docs/                   project docs (this folder)
 ```
@@ -40,7 +42,8 @@ docs/                   project docs (this folder)
 | `/` | Home | docs/pages/home.md |
 | `/products` + `/products/android` `/ios` `/web` | Products (filtered) | docs/pages/products.md |
 | `/services` | Services | docs/pages/services.md |
-| `/about` | About (team section inside) | docs/pages/about.md |
+| `/about` (+ `/about#team`) | About (team section inside) | docs/pages/about.md |
+| `/team` | Redirect → `/about#team` (astro.config `redirects`, static meta-refresh page) | — |
 | `/blog`, `/blog/[slug]` | Blog | docs/pages/blog.md |
 | `/careers`, `/careers/[slug]` | Careers + job detail | docs/pages/careers.md |
 | `/contact` | Contact | docs/pages/contact.md |
@@ -48,6 +51,6 @@ docs/                   project docs (this folder)
 | `/404` | Not found | — |
 
 ## Global pieces
-- **Navbar** — logo left; Home · Products ▾ (Android, iOS, Web) · Services · About ▾ (Team) · Blog · Careers · Contact · [Schedule a Call] button. Spec in docs/pages/home.md → "Navbar".
+- **Navbar** — logo left; Home · Products ▾ (Android, iOS, Web) · Services · About ▾ (Our Story, Team) · Blog · Careers · Contact · [Schedule a Call] button. Spec in docs/pages/home.md → "Navbar".
 - **Footer** — 3 columns + bottom bar. Spec in docs/pages/home.md → "Footer".
 - **Let's Talk modal** — one instance in BaseLayout; opened by any element with `data-open-lets-talk` (navbar CTA, hero buttons).

@@ -16,6 +16,7 @@ Update this file at the end of every session (what you did, what's next, any dec
 - [ ] 7. Remaining pages (specs to be written in docs/pages/*.md before building)
   - [x] 7a. Products (`/products`, `/products/android|ios|web`) + real app list import
   - [x] 7b. Services (`/services`)
+  - [x] 7c. About (`/about`, team at `/about#team`, `/team` redirect)
 
 ## Open items / waiting on client
 - Current app screenshots, team photos (current ones outdated) → placeholders for now
@@ -34,6 +35,9 @@ Update this file at the end of every session (what you did, what's next, any dec
 - `ratings` / `latestPosts` / `joinTeam` / `contactSection` copy in `src/data/home.ts` is DRAFT; Join Our Team image is a placeholder (`assets/placeholders/team-photo.svg`, 4:3 1200×900).
 - Blog section and the "N open positions" pill are hidden right now (only a draft post / a closed job exist) — both verified with temporary content.
 - Do one real end-to-end Web3Forms submission once the key is tied to the business email (all testing so far used a mocked fetch)
+
+- **About page:** all copy in `src/data/about.ts` is DRAFT. Journey milestones need years confirmed — only 2016 is known; the rest are `year: null` with `// [CONFIRM year]`. The illustration is our own flat SVG placeholder.
+- **Team:** no photos and no socials entered yet → every card shows the initials avatar. Add `photo:` (4:5, JPG/PNG e.g. 800×1000, in `src/assets/team/`) and `socials:` per member file when the company sends them.
 
 ## Product list (imported 2026-12-02 from the App Store lookup API + Google Play developer page)
 Featured on home (★) keep their old order. 14 products, 9 Android / 9 iOS / 0 web; 4 on both stores.
@@ -77,6 +81,13 @@ Display names are short versions of the keyword-heavy store titles. Icons: `src/
 - Type-checking: `astro check` isn't set up (would need `@astrojs/check` + `typescript` as devDeps — ask before adding). `astro build` passes.
 
 ## Decisions
+- **About page:** `pages/about.astro` stacks `components/about/*` + reused `home/StatsBand` and `ui/CtaBand` (new `primaryLetsTalk={false}` → plain link to /careers). Copy in `data/about.ts`.
+  - **Journey timeline:** milestones `{ year: number | 'Today' | null, title, text }[]`. If ANY year is null it renders the undated fallback ("How we've grown", numbered markers 01–08, no dates anywhere, sr-only "Step n"); once every entry has a year it switches by itself to the dated version ("Our journey so far", year in marker + card). Never invent years. Line = per-milestone segments (exact without JS, like How We Work); `scripts/timeline.ts` maps one scrubbed progress value by pixel distance (segments differ in length) to `scaleY` + `data-active` on markers. Cards alternate left/right on lg and slide in from their side (reveal override), single column below. No JS / reduced motion = fully drawn, all lit.
+  - **Team schema:** `photo` optional, `leadership` boolean (default false), `socials` = `{ facebook?, linkedin?, github?, email? }` (default `{}`); only filled fields render an icon (email → `mailto:`, others new tab + `noopener noreferrer`, aria-label "<Name> on LinkedIn (opens in a new tab)" / "Email <Name>"). Placeholder `avatar.svg` references removed from team files. CONTENT.md updated.
+  - **TeamCard:** 4:5 media. Photo → `<Picture>` AVIF/WebP, lazy (SVG sources fall back to `<Image>` since SVG can't be converted). Grayscale → colour on hover = a `mix-blend-mode: saturation` black layer whose opacity animates (no `filter` animation); only applied on `(hover: hover) and (pointer: fine)`, so touch devices see colour. Card media lifts 6px, image scales 1.05. No photo → initials avatar (first + last initial, brand-tinted gradient + dot pattern + ring, 3 variants by index). Leadership = 2 larger cards centred; others 2 / 3 (md) / 4 (lg) with the last row centred (flex-wrap, not grid).
+  - **Navbar:** About ▾ Our Story (`/about`) · Team (`/about#team`). Clicking a same-page hash link in a desktop dropdown closes it and blurs the link (`navbar.ts`). Smooth scroll on /about is turned on only after `load` (`html[data-smooth-scroll]`), so arriving at `/about#team` / via `/team` jumps instantly instead of animating from the top.
+  - **SEO:** `SEO.astro` got `absoluteTitle` (no " | Solution Cat" suffix — About title is "About Solution Cat — App Development Company in Dhaka") and `organization` (Organization JSON-LD; default still home only, /about passes it).
+  - New icon: github.
 - **Services page:** `pages/services.astro` stacks `components/services/*` (ServicesHeader, ServicesOverview, ServiceDetails, ProofBand, TechStack, Engagement, Faq) + reused `home/HowWeWork` and `ui/CtaBand`. All copy in `data/services.ts`. No ratings/review counts anywhere (spec).
   - Overview: 7 cards, 3 cols lg (7th = full-width row with 3 bullet columns), 2 md (7th spans 2), 1 mobile; hover lift + icon rotate, staggered reveal. "Learn more ↓" → `#android|#ios|#web`; smooth scroll is scoped to this page (`html:has([data-services-page])`, motion allowed only) so the products router's programmatic scrolls aren't animated. Offset = existing `scroll-padding-top`.
   - In-depth blocks: each is its own `<section id>` with an h2; proof apps are product **ids** in data, names + icons resolved from the collection.
@@ -119,6 +130,7 @@ Display names are short versions of the keyword-heavy store titles. Icons: `src/
 - `site.stats[].icon` added (Icon names). New icons: arrow-left, grid, users, download, trophy, globe, headset, star, android, apple.
 
 ## Session log
+- 2026-12-02 — Step 7c: About page (`/about`) per docs/pages/about.md, all 8 sections; team schema change; navbar dropdown Our Story · Team; `/team` → `/about#team` redirect; journey uses the undated numbered fallback (only 2016 confirmed). Verified on the production build at 1440×900, 768×1024, 360×740: layouts (headless full-page shots for 1440/768, pane for 360), no horizontal overflow at 360, no duplicate ids, heading order h1→h2→h3, one Organization JSON-LD, no console errors. Timeline line draws and markers light in order while scrolling. Mobile menu About ▸ Team from home lands with the section 88px from the top; `/team` redirect lands the same (after a fix: smooth scroll was animating the load jump); desktop dropdown Team on /about closes the menu and scrolls. Socials + photo path checked with temporary content (4 icons / 2 icons / none, correct labels + hrefs, AVIF/WebP picture, grayscale → colour + lift + zoom on hover) — reverted. Fixed during verify: missing space after "Our vision:", header shapes overlapping the title at 768 (now lg+ only). Lighthouse mobile (/about, built): 100 / 100 / 100 / 100, LCP 1.7s, CLS 0, TBT 0. **Not done:** reduced motion in a real browser, keyboard walk-through, the redirect on Vercel itself (static meta refresh, should be host-agnostic).
 - 2026-11-06 — Project docs created.
 - 2026-11-06 — Steps 1–3: Astro scaffold + deps, tokens/site data/collections, BaseLayout/SEO/Navbar/MobileMenu/Footer. Verified in browser at 1440/768/360 (dropdowns, scrolled state, hide/show on scroll, mobile menu open/expand/Esc, no horizontal overflow).
 - 2026-11-06 — Replaced the temporary logo with the client's logo: geometric SVG mark + traced wordmark; regenerated favicons and OG image.

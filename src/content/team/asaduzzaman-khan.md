@@ -1,6 +1,6 @@
 ---
 name: Asaduzzaman Khan
 role: Managing Director
-photo: ../../assets/placeholders/avatar.svg
+leadership: true
 order: 2
 ---

@@ -92,6 +92,15 @@ function initDropdowns(header: HTMLElement) {
       }
     });
 
+    // Same-page anchor (About ▸ Team on /about): close the menu so it doesn't hang open over the scroll.
+    li.querySelectorAll<HTMLAnchorElement>('ul a[href*="#"]').forEach((a) =>
+      a.addEventListener('click', () => {
+        if (a.pathname !== location.pathname) return;
+        set(li, false);
+        a.blur();
+      }),
+    );
+
     li.addEventListener('focusout', (e) => {
       if (!li.contains(e.relatedTarget as Node | null)) set(li, false);
     });

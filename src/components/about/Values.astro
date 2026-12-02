@@ -1,0 +1,48 @@
+---
+// Values (docs/pages/about.md §5): 4 cards, grid 4 / 2 / 1, staggered reveal, hover lift.
+import { aboutPage } from '../../data/about';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { values } = aboutPage;
+---
+
+<section aria-labelledby="values-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <SectionHeading id="values-title" eyebrow={values.eyebrow} title={values.title} align="center" tinted />
+
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5">
+      {
+        values.items.map((v, i) => (
+          <li class="flex" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <article class="value-card group relative isolate w-full rounded-card border border-line bg-surface p-6 transition-[translate,border-color] duration-300 ease-(--ease-out-expo) hover:-translate-y-1 hover:border-ink/15 sm:p-7">
+              <span class="grid size-14 place-items-center rounded-2xl bg-brand-soft text-brand transition-[rotate,scale] duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-110">
+                <Icon name={v.icon} size={26} />
+              </span>
+              <h3 class="mt-6 text-h3">{v.title}</h3>
+              <p class="mt-2 text-small sm:text-[0.9375rem]">{v.text}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Lift shadow on its own layer so only opacity animates. */
+  .value-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px -24px rgb(17 17 17 / 0.22);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .value-card:hover::after {
+    opacity: 1;
+  }
+</style>

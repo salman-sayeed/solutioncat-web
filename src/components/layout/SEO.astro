@@ -3,17 +3,28 @@ import { site } from '../../data/site';
 
 export interface SEOProps {
   title?: string;
+  /** Use as-is (no " | Solution Cat" suffix). Wins over `title`. */
+  absoluteTitle?: string;
   description?: string;
   /** Absolute or root-relative path to a 1200×630 image. */
   image?: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** Organization JSON-LD (always on the home page). */
+  organization?: boolean;
 }
 
-const { title, description = site.description, image = '/og-default.png', noindex = false, type = 'website' } =
-  Astro.props as SEOProps;
+const {
+  title,
+  absoluteTitle,
+  description = site.description,
+  image = '/og-default.png',
+  noindex = false,
+  type = 'website',
+  organization = Astro.url.pathname === '/',
+} = Astro.props as SEOProps;
 
-const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name} — Android, iOS & web apps`;
+const fullTitle = absoluteTitle ?? (title ? `${title} | ${site.shortName}` : `${site.name} — Android, iOS & web apps`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 
@@ -57,4 +68,4 @@ const orgJsonLd = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
-{Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />}
+{organization && <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />}

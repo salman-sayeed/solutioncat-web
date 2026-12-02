@@ -82,7 +82,10 @@ export const site = {
     {
       label: 'About',
       href: '/about',
-      children: [{ label: 'Team', href: '/about#team' }],
+      children: [
+        { label: 'Our Story', href: '/about' },
+        { label: 'Team', href: '/about#team' },
+      ],
     },
     { label: 'Blog', href: '/blog' },
     { label: 'Careers', href: '/careers' },

@@ -1,0 +1,44 @@
+---
+// /about (docs/pages/about.md). Copy: src/data/about.ts. Team lives here (#team); /team redirects to it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { aboutPage } from '../data/about';
+import AboutHeader from '../components/about/AboutHeader.astro';
+import OurStory from '../components/about/OurStory.astro';
+import StatsBand from '../components/home/StatsBand.astro';
+import Mission from '../components/about/Mission.astro';
+import Values from '../components/about/Values.astro';
+import Journey from '../components/about/Journey.astro';
+import Team from '../components/about/Team.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+---
+
+<BaseLayout {...aboutPage.seo} organization>
+  <div data-about-page>
+    <AboutHeader />
+    <OurStory />
+    <StatsBand />
+    <Mission />
+    <Values />
+    <Journey />
+    <Team />
+    <div class="bg-surface-2">
+      <CtaBand id="about-cta-title" {...aboutPage.cta} primaryLetsTalk={false} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* About ▸ Team from the navbar on this page: smooth scroll (offset = global scroll-padding-top).
+     Enabled only after load, so arriving at /about#team (or via the /team redirect) jumps instantly. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-smooth-scroll] {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  const enableSmooth = () => setTimeout(() => document.documentElement.setAttribute('data-smooth-scroll', ''), 100);
+  if (document.readyState === 'complete') enableSmooth();
+  else addEventListener('load', enableSmooth, { once: true });
+</script>

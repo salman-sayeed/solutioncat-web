@@ -48,14 +48,20 @@ const team = defineCollection({
     z.object({
       name: z.string(),
       role: z.string(),
-      photo: image(),
+      /** Optional (4:5, e.g. 800×1000). Without it the card shows an initials avatar. */
+      photo: image().optional(),
       order: z.number().default(100),
+      /** Shown in the larger leadership row on /about#team. */
+      leadership: z.boolean().default(false),
+      /** Each member picks what to show — only filled fields render an icon. */
       socials: z
         .object({
+          facebook: z.url().optional(),
           linkedin: z.url().optional(),
           github: z.url().optional(),
+          email: z.email().optional(),
         })
-        .optional(),
+        .default({}),
     }),
 });
 

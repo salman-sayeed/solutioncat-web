@@ -1,0 +1,126 @@
+---
+// Our journey (docs/pages/about.md §6). Vertical timeline; line draws on scroll (scripts/timeline.ts).
+// Milestones alternate left/right on lg, single column below. Data: aboutPage.journey.milestones.
+// Undated fallback: while any milestone has `year: null`, markers show step numbers and no dates appear anywhere.
+import { aboutPage } from '../../data/about';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { journey } = aboutPage;
+const { milestones } = journey;
+const dated = milestones.every((m) => m.year !== null);
+const label = (year: (typeof milestones)[number]['year'], i: number) =>
+  dated ? String(year) : String(i + 1).padStart(2, '0');
+---
+
+<section aria-labelledby="journey-title" class="section-y">
+  <div class="container-site">
+    <SectionHeading
+      id="journey-title"
+      eyebrow={journey.eyebrow}
+      title={dated ? journey.titleDated : journey.titleUndated}
+      intro={journey.intro}
+      align="center"
+    />
+
+    <ol class="timeline mx-auto mt-12 max-w-4xl lg:mt-16" data-timeline data-dated={dated ? '' : undefined}>
+      {
+        milestones.map((m, i) => {
+          const last = i === milestones.length - 1;
+          const left = i % 2 === 0;
+          return (
+            <li
+              class:list={[
+                'milestone relative grid grid-cols-[3.5rem_1fr] gap-x-5 lg:grid-cols-[1fr_4rem_1fr] lg:gap-x-10',
+                !last && 'pb-8 lg:pb-6',
+                left ? 'is-left' : 'is-right',
+              ]}
+              data-timeline-step
+            >
+              {!last && (
+                <span aria-hidden="true" class="connector">
+                  <span class="connector__fill" data-timeline-fill />
+                </span>
+              )}
+              <span
+                aria-hidden="true"
+                class="marker relative grid size-14 place-items-center rounded-full border border-line bg-surface text-small font-extrabold text-muted tabular-nums lg:col-start-2 lg:row-start-1 lg:mx-auto"
+              >
+                {label(m.year, i)}
+                <span class="marker__on absolute -inset-px grid place-items-center rounded-full bg-brand text-white shadow-[0_10px_24px_-10px_rgb(227_30_36/0.7)]">
+                  {label(m.year, i)}
+                </span>
+              </span>
+              <div
+                class:list={[
+                  'card rounded-card border border-line bg-surface p-5 sm:p-6 lg:row-start-1',
+                  left ? 'lg:col-start-1 lg:text-right' : 'lg:col-start-3',
+                ]}
+                data-reveal
+              >
+                {dated ? (
+                  <p class="text-small font-semibold text-brand-dark">{m.year}</p>
+                ) : (
+                  <p class="sr-only">Step {i + 1}</p>
+                )}
+                <h3 class:list={['text-h3', dated && 'mt-1']}>{m.title}</h3>
+                <p class="mt-2 text-small sm:text-[0.9375rem]">{m.text}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Each milestone (except the last) owns the line segment down to the next marker: exact without JS. */
+  .connector {
+    position: absolute;
+    left: calc(1.75rem - 1px);
+    top: calc(3.5rem + 8px);
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .connector__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-brand);
+    transform-origin: top;
+  }
+  @media (width >= 64rem) {
+    .connector {
+      left: calc(50% - 1px);
+    }
+  }
+
+  .marker__on {
+    transition:
+      opacity 400ms var(--ease-out-expo),
+      transform 500ms var(--ease-out-expo);
+  }
+  .timeline[data-anim] .milestone:not([data-active]) .marker__on {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  /* Cards slide in from their side on lg (overrides the default 24px rise from global.css). */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    .is-left .card[data-reveal]:not([data-revealed]) {
+      translate: -32px 0;
+    }
+    .is-right .card[data-reveal]:not([data-revealed]) {
+      translate: 32px 0;
+    }
+  }
+</style>
+
+<script>
+  import { initTimeline } from '../../scripts/timeline';
+  import { initReveal } from '../../scripts/reveal';
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach(initTimeline);
+  initReveal();
+</script>
