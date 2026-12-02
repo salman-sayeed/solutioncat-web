@@ -1,0 +1,86 @@
+---
+// Services overview grid (§2): 7 cards — 3 cols lg (7th = full row), 2 md (7th spans 2), 1 mobile.
+import { servicesPage } from '../../data/services';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { overview } = servicesPage;
+const last = overview.cards.length - 1;
+---
+
+<section aria-labelledby="services-overview-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <SectionHeading id="services-overview-title" eyebrow={overview.eyebrow} title={overview.title} intro={overview.intro} tinted />
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+      {
+        overview.cards.map((card, i) => {
+          const wide = i === last;
+          return (
+            <li class:list={['flex', wide && 'md:col-span-2 lg:col-span-3']} data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms`}>
+              <article
+                class:list={[
+                  'card group relative isolate flex w-full flex-col rounded-card border border-line bg-surface p-6 transition-[translate,border-color] duration-300 ease-(--ease-out-expo) hover:-translate-y-1 hover:border-ink/15 sm:p-8',
+                  wide && 'md:grid md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12',
+                ]}
+              >
+                <div>
+                  <span class="grid size-14 place-items-center rounded-2xl bg-brand-soft text-brand transition-[rotate,scale] duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-110">
+                    <Icon name={card.icon} size={26} />
+                  </span>
+                  <h3 class="mt-6 text-h3">{card.title}</h3>
+                  <p class="mt-2">{card.text}</p>
+                </div>
+                <ul class:list={['mt-5 grid gap-2.5 text-small sm:text-[0.9375rem]', wide && 'md:mt-0 lg:grid-cols-3 lg:gap-6']}>
+                  {card.bullets.map((b) => (
+                    <li class="flex gap-2.5">
+                      <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                {card.anchor && (
+                  <a
+                    href={`#${card.anchor}`}
+                    class="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-small font-bold text-brand-dark hover:text-brand"
+                  >
+                    {overview.learnMore}
+                    <span class="sr-only">about {card.title}</span>
+                    <Icon
+                      name="arrow-down"
+                      size={16}
+                      class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover:translate-y-0.5"
+                    />
+                  </a>
+                )}
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Lift shadow: separate layer so only its opacity animates (same as home WhatWeDo tiles). */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px -24px rgb(17 17 17 / 0.22);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .card:hover::after {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

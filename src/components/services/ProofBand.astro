@@ -1,0 +1,91 @@
+---
+// Proof band (§4): site.stats with count-up + a row of own app icons (featured first) linking to their store pages.
+// No ratings / review counts on this page (spec).
+import { Image } from 'astro:assets';
+import { site } from '../../data/site';
+import { servicesPage } from '../../data/services';
+import { getProducts } from '../../lib/products';
+import Counter from '../ui/Counter.astro';
+import Icon from '../ui/Icon.astro';
+
+const { proof } = servicesPage;
+const all = await getProducts();
+const apps = [...all.filter((p) => p.data.featured), ...all.filter((p) => !p.data.featured)]
+  .map((p) => {
+    const url = p.data.appStoreUrl ?? p.data.playStoreUrl ?? p.data.webUrl;
+    const store = p.data.appStoreUrl ? 'the App Store' : p.data.playStoreUrl ? 'Google Play' : 'the web';
+    return { app: p, url, store };
+  })
+  .filter((a) => a.url)
+  .slice(0, proof.appLimit);
+---
+
+<section aria-labelledby="proof-title" class="py-8 sm:py-10 lg:py-14">
+  <div class="container-site">
+    <div class="relative isolate overflow-hidden rounded-[28px] bg-ink px-6 py-12 text-white sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <span class="absolute -top-24 -right-24 size-80 rounded-full bg-brand/25 blur-3xl"></span>
+        <span class="absolute -bottom-32 -left-16 size-72 rounded-full bg-brand/15 blur-3xl"></span>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
+        <div data-reveal>
+          <p class="text-small font-semibold tracking-wider text-white/70 uppercase">{proof.eyebrow}</p>
+          <h2 id="proof-title" class="mt-3 text-h2 text-white">{proof.title}</h2>
+          <p class="mt-4 text-white/80">{proof.intro}</p>
+        </div>
+
+        <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/12" data-reveal style="--reveal-delay: 90ms">
+          {
+            site.stats.map((stat) => (
+              <li class="flex items-center gap-4 bg-ink p-5 sm:p-6">
+                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-white max-sm:hidden">
+                  <Icon name={stat.icon} size={22} />
+                </span>
+                <div>
+                  <p class="text-[1.75rem] leading-none font-extrabold tracking-[-0.02em] text-white sm:text-[2.25rem]">
+                    <Counter value={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p class="mt-1.5 text-small font-medium text-white/70">{stat.label}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-6 border-t border-white/12 pt-8 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
+        <ul class="flex flex-wrap gap-3 sm:gap-4" aria-label="Some of our apps">
+          {
+            apps.map(({ app, url, store }) => (
+              <li>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${app.data.name} on ${store} (opens in a new tab)`}
+                  title={app.data.name}
+                  class="block rounded-[22%] transition-[scale] duration-300 ease-(--ease-out-expo) hover:scale-110 focus-visible:outline-white"
+                >
+                  <Image src={app.data.icon} alt="" width={56} height={56} densities={[1, 2]} class="size-12 rounded-[22%] sm:size-14" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={proof.cta.href}
+          class="group inline-flex items-center gap-1.5 self-start text-small font-bold text-white hover:text-white/80 sm:self-auto sm:text-[0.9375rem]"
+        >
+          {proof.cta.label}
+          <Icon name="arrow-right" size={16} class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

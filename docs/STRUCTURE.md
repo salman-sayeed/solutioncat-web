@@ -10,21 +10,23 @@ src/
     layout/             Navbar.astro, NavLink.astro (text-roll link), MobileMenu.astro, Footer.astro, SEO.astro,
                         LetsTalkModal.astro (global <dialog>, mounted in BaseLayout)
     ui/                 Logo.astro (inlines assets/logo.svg), Icon.astro (inline icon set), Button.astro, SectionHeading.astro,
-                        StoreBadges.astro, SocialLinks.astro, Counter.astro (count-up)
+                        StoreBadges.astro, SocialLinks.astro, Counter.astro (count-up), CtaBand.astro (bottom CTA panel)
     forms/              LeadForm.astro (shared by Let's Talk popup + Contact section/page),
                         PhoneInput.astro (intl-tel-input, lazy)
     home/               Hero.astro, HeroSlide.astro, StatsBand.astro, WhatWeDo.astro,
                         FeaturedApps.astro, AppCard.astro, HowWeWork.astro, WhyUs.astro,
                         Ratings.astro, LatestPosts.astro, JoinTeam.astro, ContactSection.astro
     products/           ProductsPage.astro (shared by all 4 routes), ProductTabs, ProductCard, ProductsEmpty, ProductsCta
+    services/           ServicesHeader, ServicesOverview, ServiceDetails, ProofBand, TechStack, Engagement, Faq
   content/              content collections (see CONTENT.md)
     products/  jobs/  blog/  team/
   content.config.ts     collection schemas (zod)
   data/site.ts          nav, contact, socials, stats, store links, booking url, letsTalk + leadForm copy
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
   lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts;
-                        products.ts: getProducts (drafts + order); store-glyphs.ts)
+                        products.ts: getProducts (drafts + order); store-glyphs.ts; tech-logos.ts: simple-icons paths)
   data/products.ts      /products page copy (header, tabs, per-route SEO, empty state, CTA)
+  data/services.ts      /services page copy (all sections, FAQ, SEO)
   pages/                index, products/index, products/[platform], services, about, team,
                         blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
   scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts

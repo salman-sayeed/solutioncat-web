@@ -1,23 +1,30 @@
 ---
 // How We Work (docs/pages/home.md §5). Copy: src/data/home.ts → howWeWork. Animation: scripts/process.ts.
 // Each step (except the last) owns the connector segment to the next marker, so lines are exact without JS.
-import { howWeWork } from '../../data/home';
+// Extended variant (/services): pass `copy` whose steps carry `youGet` → a "What you get" line under each step.
+import { howWeWork, type ProcessStep } from '../../data/home';
 import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  copy?: Omit<typeof howWeWork, 'steps'> & { steps: (ProcessStep & { youGet?: string })[]; youGetLabel?: string };
+}
+const copy = Astro.props.copy ?? howWeWork;
+const youGetLabel = 'youGetLabel' in copy ? copy.youGetLabel : 'What you get';
 ---
 
 <section aria-labelledby="how-we-work-title" class="section-y bg-surface-2">
   <div class="container-site">
-    <SectionHeading id="how-we-work-title" eyebrow={howWeWork.eyebrow} title={howWeWork.title} intro={howWeWork.intro} align="center" />
+    <SectionHeading id="how-we-work-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} align="center" tinted />
 
     <ol class="process mx-auto mt-12 grid max-w-xl gap-8 lg:mt-16 lg:max-w-none lg:grid-cols-5 lg:gap-6" data-process>
       {
-        howWeWork.steps.map((step, i) => (
+        copy.steps.map((step, i) => (
           <li
             class="step relative grid grid-cols-[3.5rem_1fr] gap-x-5 lg:flex lg:flex-col lg:items-center lg:text-center"
             data-process-step
           >
-            {i < howWeWork.steps.length - 1 && (
+            {i < copy.steps.length - 1 && (
               <span aria-hidden="true" class="connector">
                 <span class="connector__fill" data-process-fill />
               </span>
@@ -32,6 +39,15 @@ import SectionHeading from '../ui/SectionHeading.astro';
               <p class="text-small font-semibold text-brand-dark">Step {String(i + 1).padStart(2, '0')}</p>
               <h3 class="mt-1 text-h3">{step.title}</h3>
               <p class="mt-2 text-small text-body sm:text-[0.9375rem]">{step.text}</p>
+              {step.youGet && (
+                <p class="mt-4 flex gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3 text-left text-small lg:flex-col lg:items-center lg:gap-1.5 lg:px-3 lg:text-center">
+                  <Icon name="check-circle" size={18} class="mt-0.5 shrink-0 text-brand-dark lg:mt-0" />
+                  <span>
+                    <span class="block font-semibold text-ink">{youGetLabel}</span>
+                    <span class="text-body">{step.youGet}</span>
+                  </span>
+                </p>
+              )}
             </div>
           </li>
         ))

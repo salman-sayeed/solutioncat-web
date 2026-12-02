@@ -1,0 +1,56 @@
+---
+// Tech stack (§6): logo grid, monochrome → brand colour on hover (always colour on touch screens).
+// simple-icons paths inlined from lib/tech-logos.ts; no JS. Colour = second SVG layer fading in (opacity only).
+import { servicesPage } from '../../data/services';
+import { techLogos } from '../../lib/tech-logos';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { tech } = servicesPage;
+---
+
+<section aria-labelledby="tech-title" class="section-y">
+  <div class="container-site">
+    <SectionHeading id="tech-title" eyebrow={tech.eyebrow} title={tech.title} intro={tech.intro} align="center" />
+
+    <ul class="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-3 sm:gap-4 lg:mt-14 lg:max-w-none lg:grid-cols-9">
+      {
+        tech.items.map((name, i) => {
+          const logo = techLogos[name];
+          return (
+            <li
+              class="logo group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface px-2 py-5 text-center transition-[border-color] duration-300 hover:border-ink/15 sm:py-6"
+              data-reveal
+              style={`--reveal-delay: ${i * 50}ms`}
+            >
+              <span class="relative size-9 sm:size-10" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="absolute inset-0 size-full text-muted"><path d={logo.path} /></svg>
+                <svg viewBox="0 0 24 24" fill={logo.color} class="logo__color absolute inset-0 size-full"><path d={logo.path} /></svg>
+              </span>
+              <span class="text-small font-semibold text-ink">{name}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logo__color {
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-expo);
+  }
+  .logo:hover .logo__color {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .logo__color {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

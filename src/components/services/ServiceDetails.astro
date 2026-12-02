@@ -1,0 +1,97 @@
+---
+// In-depth Android / iOS / Web blocks (§3). Alternating: image right / left / right on lg, stacked below.
+// Proof apps are resolved from the products collection by id, so names + icons stay in sync with /products.
+import { Image } from 'astro:assets';
+import { servicesPage } from '../../data/services';
+import { getProducts } from '../../lib/products';
+import Icon from '../ui/Icon.astro';
+
+const { details } = servicesPage;
+const products = await getProducts();
+const byId = new Map(products.map((p) => [p.id, p]));
+---
+
+<div class="py-8 sm:py-12 lg:py-16">
+  {
+    details.blocks.map((block, i) => {
+      const proofApps = (block.proof.products ?? []).map((id) => byId.get(id)).filter((p) => p !== undefined);
+      const flip = i % 2 === 1;
+      return (
+        <section id={block.id} aria-labelledby={`${block.id}-title`} class="py-12 sm:py-14 lg:py-16">
+          <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div class:list={['max-w-xl', flip && 'lg:order-last lg:justify-self-end']} data-reveal>
+              <p class="inline-flex items-center gap-2 text-small font-semibold tracking-wider text-brand uppercase">
+                <Icon name={block.icon} size={18} />
+                {block.eyebrow}
+              </p>
+              <h2 id={`${block.id}-title`} class="mt-3 text-h2">{block.title}</h2>
+              <p class="mt-4">{block.text}</p>
+
+              <p class="mt-7 text-small font-bold text-ink">{details.bulletsLabel}</p>
+              <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 sm:gap-x-6">
+                {block.bullets.map((b) => (
+                  <li class="flex gap-2.5 text-small sm:text-[0.9375rem]">
+                    <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${details.techLabel}: ${block.tech.join(', ')}`}>
+                {block.tech.map((t) => (
+                  <li class="rounded-full border border-line bg-surface px-3 py-1 text-small font-semibold text-ink">{t}</li>
+                ))}
+              </ul>
+
+              <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-surface-2 px-4 py-3 text-small">
+                <Icon name="trophy" size={18} class="shrink-0 text-brand-dark" />
+                <span class="font-semibold text-ink">{block.proof.text}</span>
+                {proofApps.length > 0 && (
+                  <ul class="flex flex-wrap gap-x-3 gap-y-2">
+                    {proofApps.map((app) => (
+                      <li class="inline-flex items-center gap-1.5">
+                        <Image src={app.data.icon} alt="" width={24} height={24} densities={[1, 2]} class="size-6 rounded-md" />
+                        <span>{app.data.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <a
+                href={details.cta.href}
+                data-open-lets-talk
+                class="group mt-7 inline-flex items-center gap-1.5 text-small font-bold text-brand-dark hover:text-brand sm:text-[0.9375rem]"
+              >
+                {details.cta.label}
+                <Icon
+                  name="arrow-right"
+                  size={16}
+                  class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover:translate-x-1"
+                />
+              </a>
+            </div>
+
+            <div class="relative" data-reveal style="--reveal-delay: 120ms">
+              <div aria-hidden="true" class="absolute inset-[6%] -z-10 rounded-full bg-brand-soft blur-2xl" />
+              <div class="overflow-hidden rounded-[28px] border border-line bg-surface-2">
+                <Image
+                  src={block.image}
+                  alt={block.imageAlt}
+                  widths={[480, 720, 960, 1200]}
+                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 92vw"
+                  class="aspect-[6/5] w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+</div>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

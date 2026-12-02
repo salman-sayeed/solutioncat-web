@@ -1,0 +1,48 @@
+---
+// Engagement models (§7): 3 cards, no prices; each ends with a Let's Talk link.
+import { servicesPage } from '../../data/services';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { engagement } = servicesPage;
+---
+
+<section aria-labelledby="engagement-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <SectionHeading id="engagement-title" eyebrow={engagement.eyebrow} title={engagement.title} intro={engagement.intro} tinted />
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-3 lg:mt-14 lg:gap-5">
+      {
+        engagement.models.map((m, i) => (
+          <li class="flex" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <article class="group flex w-full flex-col rounded-card border border-line bg-surface p-6 sm:p-8">
+              <span class="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-[rotate,scale] duration-300 ease-(--ease-out-expo) group-hover:-rotate-6 group-hover:scale-110">
+                <Icon name={m.icon} size={24} />
+              </span>
+              <h3 class="mt-5 text-h3">{m.title}</h3>
+              <p class="mt-2 mb-6">{m.text}</p>
+              <a
+                href={engagement.cta.href}
+                data-open-lets-talk
+                class="group/link mt-auto inline-flex items-center gap-1.5 self-start text-small font-bold text-brand-dark hover:text-brand sm:text-[0.9375rem]"
+              >
+                {engagement.cta.label}
+                <span class="sr-only">({m.title.toLowerCase()})</span>
+                <Icon
+                  name="arrow-right"
+                  size={16}
+                  class="transition-[translate] duration-300 ease-(--ease-out-expo) group-hover/link:translate-x-1"
+                />
+              </a>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

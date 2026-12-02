@@ -1,0 +1,70 @@
+---
+// FAQ accordion (§8): native <details>/<summary>, no JS.
+// One open at a time = shared `name` (exclusive accordion; browsers without support just allow several).
+// Smooth open/close = ::details-content block-size transition (Chromium 131+; elsewhere it opens instantly).
+// FAQPage JSON-LD is emitted by pages/services.astro from the same data.
+import { servicesPage } from '../../data/services';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { faq } = servicesPage;
+---
+
+<section aria-labelledby="faq-title" class="section-y">
+  <div class="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} intro={faq.intro} class="lg:sticky lg:top-[calc(var(--nav-h)+3rem)] lg:self-start" />
+
+    <div class="faq divide-y divide-line border-y border-line" data-reveal style="--reveal-delay: 90ms">
+      {
+        faq.items.map((item, i) => (
+          <details name="services-faq" class="group" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 sm:py-6 [&::-webkit-details-marker]:hidden">
+              <h3 class="text-[1.0625rem] leading-snug font-bold text-ink [text-wrap:pretty] sm:text-lg">{item.q}</h3>
+              <span class="grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink transition-[rotate,border-color] duration-300 ease-(--ease-out-expo) group-open:rotate-45 group-open:border-brand group-open:text-brand">
+                <Icon name="plus" size={18} />
+              </span>
+            </summary>
+            <p class="faq__answer max-w-2xl pr-12 pb-6">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq summary {
+    border-radius: 8px;
+  }
+  @supports selector(::details-content) {
+    @media (prefers-reduced-motion: no-preference) {
+      .faq {
+        interpolate-size: allow-keywords;
+      }
+      .faq details::details-content {
+        block-size: 0;
+        overflow-y: clip;
+        transition:
+          block-size 400ms var(--ease-out-expo),
+          content-visibility 400ms allow-discrete;
+      }
+      .faq details[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+  .faq__answer {
+    transition:
+      opacity 400ms var(--ease-out-expo),
+      translate 400ms var(--ease-out-expo);
+  }
+  .faq details:not([open]) .faq__answer {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

@@ -1,0 +1,49 @@
+---
+// /services (docs/pages/services.md). Copy: src/data/services.ts. Sections in spec order.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { servicesPage } from '../data/services';
+import ServicesHeader from '../components/services/ServicesHeader.astro';
+import ServicesOverview from '../components/services/ServicesOverview.astro';
+import ServiceDetails from '../components/services/ServiceDetails.astro';
+import ProofBand from '../components/services/ProofBand.astro';
+import HowWeWork from '../components/home/HowWeWork.astro';
+import TechStack from '../components/services/TechStack.astro';
+import Engagement from '../components/services/Engagement.astro';
+import Faq from '../components/services/Faq.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: servicesPage.faq.items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout {...servicesPage.seo}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <div data-services-page>
+    <ServicesHeader />
+    <ServicesOverview />
+    <ServiceDetails />
+    <ProofBand />
+    <HowWeWork copy={servicesPage.howWeWork} />
+    <TechStack />
+    <Engagement />
+    <Faq />
+    <CtaBand id="services-cta-title" {...servicesPage.cta} />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* "Learn more ↓" anchors: smooth scroll on this page only (products router scrolls programmatically). */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-services-page]) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
