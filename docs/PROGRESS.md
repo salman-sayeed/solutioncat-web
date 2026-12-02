@@ -37,7 +37,7 @@ Update this file at the end of every session (what you did, what's next, any dec
 - Do one real end-to-end Web3Forms submission once the key is tied to the business email (all testing so far used a mocked fetch)
 
 - **About page:** all copy in `src/data/about.ts` is DRAFT. Journey milestones need years confirmed — only 2016 is known; the rest are `year: null` with `// [CONFIRM year]`. The illustration is our own flat SVG placeholder.
-- **Team:** no photos entered yet → every card shows the initials avatar. The CEO (`asif-amin.md`) has EXAMPLE socials (example.com-style URLs + example@solutioncat.com) — replace with the real ones. Add `photo:` (4:5, JPG/PNG e.g. 800×1000, in `src/assets/team/`) and `socials:` per member file when the company sends them.
+- **Team:** no photos entered yet → every card shows the initials avatar. All 7 team files have EXAMPLE socials (all four: `example-<slug>` LinkedIn/GitHub/Facebook URLs + `<firstname>@example.com`), marked with a comment — replace with the real ones or delete the lines a member doesn't want shown. Add `photo:` (4:5, JPG/PNG e.g. 800×1000, in `src/assets/team/`) and `socials:` per member file when the company sends them.
 
 ## Product list (imported 2026-12-02 from the App Store lookup API + Google Play developer page)
 Featured on home (★) keep their old order. 14 products, 9 Android / 9 iOS / 0 web; 4 on both stores.

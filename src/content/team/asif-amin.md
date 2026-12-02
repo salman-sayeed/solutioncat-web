@@ -8,5 +8,5 @@ socials:
   linkedin: https://www.linkedin.com/in/example
   github: https://github.com/example
   facebook: https://www.facebook.com/example
-  email: example@solutioncat.com
+  email: asif@example.com
 ---
