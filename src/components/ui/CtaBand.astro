@@ -1,5 +1,5 @@
 ---
-// Bottom CTA band (brand-soft panel with soft decorative shapes). Used by /products (ProductsCta) and /services.
+// Bottom CTA band (brand-soft panel with soft decorative shapes). Used by /products (ProductsCta), /services and /about.
 import Button from './Button.astro';
 
 type Link = { label: string; href: string };
@@ -7,11 +7,12 @@ interface Props {
   id: string;
   title: string;
   text: string;
-  /** Opens the Let's Talk modal (href = no-JS fallback). */
+  /** Opens the Let's Talk modal (href = no-JS fallback) unless `primaryLetsTalk` is false. */
   primary: Link;
+  primaryLetsTalk?: boolean;
   secondary?: Link;
 }
-const { id, title, text, primary, secondary } = Astro.props;
+const { id, title, text, primary, primaryLetsTalk = true, secondary } = Astro.props;
 ---
 
 <section aria-labelledby={id} class="pb-16 sm:pb-20 lg:pb-28">
@@ -26,7 +27,7 @@ const { id, title, text, primary, secondary } = Astro.props;
       <h2 id={id} class="mx-auto max-w-2xl text-h2">{title}</h2>
       <p class="mx-auto mt-4 max-w-xl">{text}</p>
       <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button href={primary.href} letsTalk icon="arrow-right">{primary.label}</Button>
+        <Button href={primary.href} letsTalk={primaryLetsTalk} icon="arrow-right">{primary.label}</Button>
         {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
       </div>
     </div>

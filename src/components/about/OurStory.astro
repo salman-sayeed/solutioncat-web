@@ -1,0 +1,27 @@
+---
+// Our story (docs/pages/about.md §2): text left, illustration right (below on mobile, smaller).
+import { aboutPage } from '../../data/about';
+import SectionHeading from '../ui/SectionHeading.astro';
+import StoryIllustration from './StoryIllustration.astro';
+
+const { story } = aboutPage;
+---
+
+<section aria-labelledby="story-title" class="pb-14 md:pb-[72px] lg:pb-[104px]">
+  <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <SectionHeading id="story-title" eyebrow={story.eyebrow} title={story.title} />
+      <div class="mt-6 space-y-4" data-reveal style="--reveal-delay: 90ms">
+        {story.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none" data-reveal style="--reveal-delay: 160ms">
+      <StoryIllustration />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

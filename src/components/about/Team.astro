@@ -1,0 +1,54 @@
+---
+// Team (docs/pages/about.md §7), id="team" (navbar About ▸ Team, /team redirect).
+// Leadership row (2 larger cards, centred) + everyone else (4 / 3 / 2, last row centred). Data: team collection by order.
+import { getCollection } from 'astro:content';
+import { aboutPage } from '../../data/about';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TeamCard from './TeamCard.astro';
+
+const { team } = aboutPage;
+const members = (await getCollection('team')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
+const leaders = members.filter((m) => m.data.leadership);
+const others = members.filter((m) => !m.data.leadership);
+---
+
+<section id="team" aria-labelledby="team-title" class="section-y bg-surface-2">
+  <div class="container-site">
+    <SectionHeading id="team-title" eyebrow={team.eyebrow} title={team.title} intro={team.intro} align="center" tinted />
+
+    {
+      leaders.length > 0 && (
+        <ul class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-6 lg:mt-14 lg:gap-x-8">
+          {leaders.map((m, i) => (
+            <li class="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-2rem)/2)]" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+              <TeamCard member={m} large index={i} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      others.length > 0 && (
+        <ul class="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-5 lg:mt-16">
+          {others.map((m, i) => (
+            <li
+              class="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]"
+              data-reveal
+              style={`--reveal-delay: ${(i % 4) * 80}ms`}
+            >
+              <TeamCard member={m} index={i + leaders.length} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  initReveal();
+</script>

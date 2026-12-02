@@ -13,6 +13,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [mdx(), sitemap()],
+  // Old URL → team section (static meta-refresh page, works on any host).
+  redirects: { '/team': '/about#team' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   vite: {
     plugins: [tailwindcss()],
