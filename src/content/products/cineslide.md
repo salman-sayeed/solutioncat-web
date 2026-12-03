@@ -3,7 +3,7 @@ name: "CineSlide"
 platforms: [ios]
 shortDescription: "Turn photos and clips into cinematic slideshows with music."
 icon: ../../assets/products/icons/cineslide.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/cineslide.png
 appStoreUrl: "https://apps.apple.com/us/app/slideshow-maker-photo-video/id6695751493"
 featured: false
 order: 10

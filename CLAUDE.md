@@ -10,6 +10,7 @@ Do NOT scan the whole codebase. Read only what the task needs:
 - `docs/DESIGN.md` — colors, type, spacing, animation rules
 - `docs/CONTENT.md` — data shapes + real company data (contact, stats, apps, socials)
 - `docs/pages/<page>.md` — spec for the page you are building
+- `docs/IMAGES.md` — every replaceable image: path, size, where it is used
 
 ## Stack (decided — don't add more without asking)
 - **Astro** (static output, `output: 'static'`), TypeScript strict

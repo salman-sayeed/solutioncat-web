@@ -3,7 +3,7 @@ name: "Photo Blur"
 platforms: [android, ios]
 shortDescription: "Blur the background behind any subject for a soft, DSLR-style look."
 icon: ../../assets/products/icons/photo-blur.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/photo-blur.png
 appStoreUrl: "https://apps.apple.com/us/app/photo-blur-background-effect/id1532687552"
 playStoreUrl: "https://play.google.com/store/apps/details?id=com.bluefishapp.blureffect"
 featured: true

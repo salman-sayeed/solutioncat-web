@@ -3,7 +3,7 @@ name: "Von VPN"
 platforms: [ios]
 shortDescription: "Hide your IP and browse privately on any network with one tap."
 icon: ../../assets/products/icons/von-vpn.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/von-vpn.png
 appStoreUrl: "https://apps.apple.com/us/app/von-vpn-private-browser-proxy/id1630946186"
 featured: false
 order: 11

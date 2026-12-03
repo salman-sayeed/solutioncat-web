@@ -3,7 +3,7 @@ name: "Photo Collage Maker"
 platforms: [android, ios]
 shortDescription: "Arrange photos into stylish grids, then add text and stickers."
 icon: ../../assets/products/icons/photo-collage.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/photo-collage.png
 appStoreUrl: "https://apps.apple.com/us/app/photo-collage-maker-editing/id998170761"
 playStoreUrl: "https://play.google.com/store/apps/details?id=com.bluefishapp.photocollage"
 featured: false

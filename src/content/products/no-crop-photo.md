@@ -3,7 +3,7 @@ name: "No Crop & Square"
 platforms: [ios]
 shortDescription: "Post whole photos and videos to Instagram, no cropping needed."
 icon: ../../assets/products/icons/no-crop-photo.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/no-crop-photo.png
 appStoreUrl: "https://apps.apple.com/us/app/no-crop-square-for-instagram/id1495623493"
 featured: true
 order: 2

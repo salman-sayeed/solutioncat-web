@@ -3,7 +3,7 @@ title: "AI Is Changing How We Build Software, Not Replacing the People Who Build
 description: "AI tools now write code, generate designs and catch bugs. Here's why that makes good developers more valuable, not less, and how we use AI at Solution Cat."
 date: 2026-12-03
 author: salman-sayeed
-cover: ../../assets/placeholders/blog-cover.svg
+cover: ../../assets/blog/ai-is-changing-development-not-replacing-it.jpg
 tags: [ai, development, industry]
 draft: false
 ---

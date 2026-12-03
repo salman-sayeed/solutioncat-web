@@ -3,7 +3,7 @@ name: "Coloring Book"
 platforms: [ios]
 shortDescription: "Relax with hundreds of mandala and art pages you color with a tap."
 icon: ../../assets/products/icons/coloring-book.png
-cover: ../../assets/placeholders/app-cover.svg
+cover: ../../assets/products/covers/coloring-book.png
 appStoreUrl: "https://apps.apple.com/us/app/coloring-book-recolor-mandala/id1259167189"
 featured: true
 order: 3

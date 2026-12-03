@@ -7,7 +7,7 @@ import heroCompany from '../assets/hero/hero-company.svg';
 import heroAndroid from '../assets/hero/hero-android.svg';
 import heroIos from '../assets/hero/hero-ios.svg';
 import heroWeb from '../assets/hero/hero-web.svg';
-import teamPhoto from '../assets/placeholders/team-photo.svg';
+import teamPhoto from '../assets/home/join-team.jpg';
 
 export type HeroCta = {
   label: string;
