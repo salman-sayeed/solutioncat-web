@@ -222,7 +222,7 @@ function setup(root: HTMLElement) {
     const email = String(data.get('email')).trim();
     lastPayload = {
       access_key: ACCESS_KEY ?? '',
-      subject: `New lead — ${name}`,
+      subject: `${root.dataset.subject || 'New lead'} — ${name}`,
       from_name: 'Solution Cat website',
       replyto: email,
       name,

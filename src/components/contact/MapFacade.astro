@@ -1,0 +1,123 @@
+---
+// Google Maps facade (docs/pages/contact.md §3 Map). The iframe is NOT in the HTML: scripts/contact.ts
+// injects it on "Load map" click (all sizes) or automatically near view on lg+. Crossfades facade → map.
+// No JS: the facade stays, and the "Open in Google Maps" link below still works.
+import { site } from '../../data/site';
+import { contactPage } from '../../data/contact';
+import Icon from '../ui/Icon.astro';
+
+const { info } = contactPage;
+---
+
+<div>
+  <div
+    class="map-card relative isolate aspect-[16/10] overflow-hidden rounded-card border border-line bg-brand-soft"
+    data-map
+    data-src={site.contact.mapEmbedUrl}
+    data-title={info.mapTitle}
+  >
+    <div class="map-facade absolute inset-0 z-10 grid place-items-center" data-map-facade>
+      <!-- Map-like pattern: blocks + roads (decorative). -->
+      <svg
+        aria-hidden="true"
+        class="absolute inset-0 size-full text-brand"
+        viewBox="0 0 400 250"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <g fill="currentColor" opacity="0.06">
+          <rect x="12" y="14" width="86" height="58" rx="8" />
+          <rect x="120" y="14" width="120" height="58" rx="8" />
+          <rect x="262" y="14" width="126" height="40" rx="8" />
+          <rect x="12" y="96" width="60" height="70" rx="8" />
+          <rect x="262" y="78" width="60" height="88" rx="8" />
+          <rect x="344" y="78" width="44" height="88" rx="8" />
+          <rect x="12" y="190" width="150" height="48" rx="8" />
+          <rect x="184" y="190" width="70" height="48" rx="8" />
+          <rect x="276" y="190" width="112" height="48" rx="8" />
+        </g>
+        <g stroke="currentColor" stroke-linecap="round" opacity="0.16">
+          <path d="M0 84h400M0 178h400M110 0v250M252 0v250" stroke-width="10" />
+          <path d="M-20 240 C 90 180, 150 150, 200 120 S 330 40, 420 30" stroke-width="7" />
+        </g>
+        <g stroke="currentColor" opacity="0.1">
+          <path d="M334 84v94M84 84v94M170 178v72" stroke-width="4" />
+        </g>
+      </svg>
+
+      <div class="relative flex flex-col items-center px-4 text-center">
+        <span class="pin grid size-12 place-items-center rounded-full bg-brand text-white shadow-[0_12px_24px_-10px_rgb(227_30_36/0.7)]">
+          <Icon name="map-pin" size={24} />
+        </span>
+        <span class="mt-3 rounded-full bg-surface/90 px-3 py-1 text-small font-semibold text-ink shadow-sm">
+          {info.mapLabel}
+        </span>
+        <button
+          type="button"
+          class="mt-3 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-small font-bold text-white transition-colors hover:bg-brand"
+          data-map-load
+        >
+          {info.mapButton}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <a
+    href={site.contact.mapUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-brand-dark underline-offset-4 hover:underline"
+  >
+    {info.mapLink}
+    <Icon name="external" size={15} />
+    <span class="sr-only"> (opens in a new tab)</span>
+  </a>
+</div>
+
+<style>
+  .map-facade {
+    transition: opacity 500ms ease;
+  }
+  .map-card[data-loaded] .map-facade {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .map-card :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .map-card[data-loaded] :global(iframe) {
+    opacity: 1;
+  }
+  .map-card[data-loading] [data-map-load] {
+    cursor: progress;
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin {
+      animation: bob 2.4s ease-in-out infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-facade,
+    .map-card :global(iframe) {
+      transition: none;
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+</style>
+
+<script>
+  import { initMapFacade } from '../../scripts/contact';
+  initMapFacade();
+</script>
