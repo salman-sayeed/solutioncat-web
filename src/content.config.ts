@@ -53,6 +53,8 @@ const team = defineCollection({
       order: z.number().default(100),
       /** Shown in the larger leadership row on /about#team. */
       leadership: z.boolean().default(false),
+      /** false = not on the About team grid (e.g. a blog author who isn't listed as staff). */
+      showOnTeam: z.boolean().default(true),
       /** Each member picks what to show — only filled fields render an icon. */
       socials: z
         .object({

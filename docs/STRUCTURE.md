@@ -19,19 +19,24 @@ src/
     products/           ProductsPage.astro (shared by all 4 routes), ProductTabs, ProductCard, ProductsEmpty, ProductsCta
     services/           ServicesHeader, ServicesOverview, ServiceDetails, ProofBand, TechStack, Engagement, Faq
     about/              AboutHeader, OurStory + StoryIllustration (inline SVG), Mission, Values, Journey, Team, TeamCard
+    blog/               BlogIndex (shared by /blog, /blog/page/n, tag pages), TagFilter, FeaturedPost, PostCard, PostMeta,
+                        TagChips, AuthorAvatar, Pagination, Toc + TocList, ShareRow, AuthorCard, RelatedPosts
   content/              content collections (see CONTENT.md)
     products/  jobs/  blog/  team/
   content.config.ts     collection schemas (zod)
   data/site.ts          nav, contact, socials, stats, store links, booking url, letsTalk + leadForm copy
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
   lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts;
-                        products.ts: getProducts (drafts + order); store-glyphs.ts; tech-logos.ts: simple-icons paths)
+                        products.ts: getProducts (drafts + order); store-glyphs.ts; tech-logos.ts: simple-icons paths;
+                        blog.ts: getPosts/tags/pagination/related; blog-tag-pages.ts; team.ts: initials + socialLinks)
+  data/blog.ts          /blog copy (headers, labels, tag label overrides, CTA)
+  styles/prose.css      article typography (blog post page only)
   data/products.ts      /products page copy (header, tabs, per-route SEO, empty state, CTA)
   data/services.ts      /services page copy (all sections, FAQ, SEO)
   data/about.ts         /about page copy + journey milestones ({ year, title, text }[])
   pages/                index, products/index, products/[platform], services, about (team = #team section; /team redirects via astro.config `redirects`),
-                        blog/index, blog/[slug], careers, careers/[slug], contact, privacy-policy, 404
-  scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts, timeline.ts (About journey line)
+                        blog/index, blog/page/[page], blog/tag/[tag]/(index|page/[page]), blog/[slug], rss.xml.ts, careers, careers/[slug], contact, privacy-policy, 404
+  scripts/              animations.ts (GSAP setup, lazy), navbar.ts, modal.ts (Let's Talk), lead-form.ts, counter.ts, timeline.ts (About journey line), blog-post.ts (progress bar, ToC highlight, copy link/code), clipboard.ts
   styles/global.css     Tailwind import + @theme tokens (see DESIGN.md)
 docs/                   project docs (this folder)
 ```
@@ -44,7 +49,7 @@ docs/                   project docs (this folder)
 | `/services` | Services | docs/pages/services.md |
 | `/about` (+ `/about#team`) | About (team section inside) | docs/pages/about.md |
 | `/team` | Redirect → `/about#team` (astro.config `redirects`, static meta-refresh page) | — |
-| `/blog`, `/blog/[slug]` | Blog | docs/pages/blog.md |
+| `/blog`, `/blog/page/[n]`, `/blog/tag/[tag]`, `/blog/[slug]`, `/rss.xml` | Blog | docs/pages/blog.md |
 | `/careers`, `/careers/[slug]` | Careers + job detail | docs/pages/careers.md |
 | `/contact` | Contact | docs/pages/contact.md |
 | `/privacy-policy` | Privacy Policy | docs/pages/privacy-policy.md |

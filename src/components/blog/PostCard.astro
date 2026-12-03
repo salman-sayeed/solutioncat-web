@@ -1,0 +1,49 @@
+---
+// Grid card (16:9 cover, tags, title, 2-line excerpt, author + date + reading time). Whole card is a link via the
+// title's stretched ::after; hover = card lift + cover zoom (transform only).
+import { Image } from 'astro:assets';
+import type { Post } from '../../lib/blog';
+import PostMeta from './PostMeta.astro';
+import TagChips from './TagChips.astro';
+
+interface Props {
+  post: Post;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article
+  class="post-card group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-[translate,border-color] duration-500 ease-(--ease-out-expo) hover:border-ink/15 motion-safe:hover:-translate-y-1.5"
+>
+  <div class="aspect-[16/9] overflow-hidden bg-surface-2">
+    <Image
+      src={post.data.cover}
+      alt=""
+      widths={[400, 640, 800]}
+      sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw"
+      loading="lazy"
+      class="size-full object-cover transition-[scale] duration-700 ease-(--ease-out-expo) group-hover:scale-105"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <TagChips tags={post.data.tags} />
+    <H class="mt-3 text-[1.1875rem] leading-snug font-bold tracking-tight sm:text-[1.25rem]">
+      <a href={`/blog/${post.id}`} class="transition-colors after:absolute after:inset-0 group-hover:text-brand focus-visible:outline-none">
+        {post.data.title}
+      </a>
+    </H>
+    <p class="mt-2 line-clamp-2 text-small text-body sm:text-[0.9375rem]">{post.data.description}</p>
+    <PostMeta post={post} class="mt-auto pt-5" />
+  </div>
+</article>
+
+<style>
+  .post-card:focus-within {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .post-card:has(a:focus:not(:focus-visible)) {
+    outline: none;
+  }
+</style>

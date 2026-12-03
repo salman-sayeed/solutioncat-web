@@ -1,0 +1,61 @@
+---
+// "All" + tag pills with counts → static tag pages (no JS filtering). One scrolling row on mobile, wraps + centres on md+.
+import type { TagCount } from '../../lib/blog';
+import { blogPage } from '../../data/blog';
+
+interface Props {
+  tags: TagCount[];
+  total: number;
+  /** Active tag slug; undefined = "All". */
+  active?: string;
+}
+const { tags, total, active } = Astro.props;
+type Item = { slug?: string; label: string; count: number; href: string };
+const items: Item[] = [
+  { label: blogPage.allLabel, count: total, href: '/blog' },
+  ...tags.map((t) => ({ ...t, href: `/blog/tag/${t.slug}` })),
+];
+---
+
+<nav aria-label={blogPage.tagNavLabel} class="-mx-4 md:mx-0">
+  <ul class="no-scrollbar flex snap-x gap-2 overflow-x-auto px-4 pb-1 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+    {
+      items.map((t) => {
+        const current = t.slug === active;
+        return (
+          <li class="shrink-0 snap-start">
+            <a
+              href={t.href}
+              aria-current={current ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-small font-semibold whitespace-nowrap transition-colors duration-300',
+                current
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-line bg-surface text-ink hover:border-ink/40',
+              ]}
+            >
+              {t.label}
+              <span
+                class:list={[
+                  'grid min-w-6 place-items-center rounded-full px-1.5 text-xs leading-5 font-bold',
+                  current ? 'bg-white/15 text-white' : 'bg-surface-2 text-muted',
+                ]}
+              >
+                <span class="sr-only">&nbsp;(</span>{t.count}<span class="sr-only"> {t.count === 1 ? 'post' : 'posts'})</span>
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+</style>

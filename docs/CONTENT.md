@@ -49,7 +49,7 @@ Verify the Google Maps link points at the right pin (old site used an embed for 
 - computed: reading time
 
 **team** — `src/content/team/<slug>.md`
-- name, role, photo? (image, 4:5 — omit → initials avatar), order, leadership (boolean, default false → larger cards row), socials (all optional: facebook, linkedin, github, email — only filled ones render an icon)
+- name, role, photo? (image, 4:5 — omit → initials avatar), order, leadership (boolean, default false → larger cards row), showOnTeam (boolean, default true; false = hidden from the About team grid but still usable as a blog author), socials (all optional: facebook, linkedin, github, email — only filled ones render an icon)
 
 ## Known products (from old site — verify links, get fresh icons/screenshots from store listings)
 | App | Platform | Link |

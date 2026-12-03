@@ -1,0 +1,40 @@
+---
+// Table of contents from h2/h3. `variant="aside"` = sticky list (xl+); `"collapsible"` = <details> above the article.
+// Current section highlight: scripts/blog-post.ts (IntersectionObserver) sets aria-current on the links.
+import type { MarkdownHeading } from 'astro';
+import { blogPage } from '../../data/blog';
+import Icon from '../ui/Icon.astro';
+import TocList from './TocList.astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  variant: 'aside' | 'collapsible';
+}
+const { headings, variant } = Astro.props;
+
+---
+
+{
+  variant === 'aside' ? (
+    <nav aria-labelledby="toc-title-aside" class="sticky top-[calc(var(--nav-h)+2rem)]">
+      <p id="toc-title-aside" class="mb-3 flex items-center gap-2 text-small font-bold tracking-wider text-ink uppercase">
+        <Icon name="text-list" size={16} />
+        {blogPage.post.toc}
+      </p>
+      <TocList headings={headings} />
+    </nav>
+  ) : (
+    <details class="toc-details group rounded-card border border-line bg-surface-2">
+      <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-bold text-ink [&::-webkit-details-marker]:hidden">
+        <span class="flex items-center gap-2">
+          <Icon name="text-list" size={18} />
+          {blogPage.post.toc}
+        </span>
+        <Icon name="chevron-down" size={18} class="transition-transform duration-300 group-open:rotate-180" />
+      </summary>
+      <nav aria-label={blogPage.post.toc} class="px-5 pb-4">
+        <TocList headings={headings} />
+      </nav>
+    </details>
+  )
+}

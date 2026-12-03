@@ -1,0 +1,28 @@
+---
+// Author avatar + name, date · reading time. Used on post cards and the featured card.
+import { getEntry } from 'astro:content';
+import type { Post } from '../../lib/blog';
+import { formatDate, isoDate } from '../../lib/blog';
+import { readingTime } from '../../lib/reading-time';
+import { blogPage } from '../../data/blog';
+import AuthorAvatar from './AuthorAvatar.astro';
+
+interface Props {
+  post: Post;
+  class?: string;
+}
+const { post, class: className } = Astro.props;
+const author = await getEntry(post.data.author);
+---
+
+<div class:list={['flex items-center gap-3', className]}>
+  {author && <AuthorAvatar member={author} size={36} />}
+  <div class="min-w-0 text-small leading-tight">
+    {author && <p class="truncate font-semibold text-ink">{author.data.name}</p>}
+    <p class="mt-0.5 text-muted">
+      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      <span aria-hidden="true"> · </span>
+      {readingTime(post.body)} {blogPage.post.minRead}
+    </p>
+  </div>
+</div>

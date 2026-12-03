@@ -1,0 +1,40 @@
+---
+// Round author avatar: team photo (cropped to the face area) or initials on a brand-soft disc.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { initials } from '../../lib/team';
+
+interface Props {
+  member: CollectionEntry<'team'>;
+  /** Rendered size in px. */
+  size?: number;
+  class?: string;
+}
+const { member, size = 36, class: className } = Astro.props;
+const { name, photo } = member.data;
+---
+
+{
+  photo ? (
+    <Image
+      src={photo}
+      alt=""
+      width={size * 2}
+      height={size * 2}
+      loading="lazy"
+      class:list={['shrink-0 rounded-full object-cover object-top', className]}
+      style={`width:${size}px;height:${size}px`}
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={[
+        'grid shrink-0 place-items-center rounded-full bg-brand-soft font-extrabold tracking-[-0.03em] text-brand-dark ring-1 ring-brand/15',
+        className,
+      ]}
+      style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px`}
+    >
+      {initials(name)}
+    </span>
+  )
+}

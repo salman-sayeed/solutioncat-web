@@ -1,32 +1,6 @@
 // /contact behaviour: copy-to-clipboard buttons + Google Maps facade (docs/pages/contact.md §3).
 import { whenNear } from './animations';
-
-/** Fallback for when the Clipboard API is missing or refused (older browsers, embedded webviews). */
-function legacyCopy(text: string) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-  document.body.append(ta);
-  ta.select();
-  let ok = false;
-  try {
-    ok = document.execCommand('copy');
-  } catch {
-    ok = false;
-  }
-  ta.remove();
-  return ok;
-}
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return legacyCopy(text);
-  }
-}
+import { copyText } from './clipboard';
 
 /** Phone/email copy buttons. Hidden in the HTML (no-JS = just the tel:/mailto: links). */
 export function initCopyButtons() {

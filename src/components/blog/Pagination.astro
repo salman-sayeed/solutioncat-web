@@ -1,0 +1,49 @@
+---
+// Prev / numbers / next. Rendered only when there's more than one page.
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  current: number;
+  total: number;
+  /** URL of page n (1-based). */
+  base: string;
+}
+const { current, total, base } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}/page/${n}`);
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+const btn =
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border text-small font-bold transition-colors duration-300';
+---
+
+{
+  total > 1 && (
+    <nav aria-label="Pagination" class="mt-12 flex items-center justify-center gap-2 lg:mt-16">
+      {current > 1 ? (
+        <a href={href(current - 1)} rel="prev" class:list={[btn, 'border-line px-4 text-ink hover:border-ink/40']}>
+          <Icon name="arrow-left" size={16} />
+          <span class="max-sm:sr-only">Previous</span>
+        </a>
+      ) : null}
+      <ul class="flex items-center gap-1.5">
+        {pages.map((n) => (
+          <li>
+            <a
+              href={href(n)}
+              aria-current={n === current ? 'page' : undefined}
+              aria-label={`Page ${n}`}
+              class:list={[btn, n === current ? 'border-ink bg-ink text-white' : 'border-line text-ink hover:border-ink/40']}
+            >
+              {n}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {current < total ? (
+        <a href={href(current + 1)} rel="next" class:list={[btn, 'border-line px-4 text-ink hover:border-ink/40']}>
+          <span class="max-sm:sr-only">Next</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ) : null}
+    </nav>
+  )
+}

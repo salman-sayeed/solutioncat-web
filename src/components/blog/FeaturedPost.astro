@@ -1,0 +1,59 @@
+---
+// Featured (newest) post: large horizontal card — cover left, text right on lg; stacked below. Cover is the LCP on
+// /blog, so it can be loaded eagerly with high priority.
+import { Image } from 'astro:assets';
+import type { Post } from '../../lib/blog';
+import { blogPage } from '../../data/blog';
+import Icon from '../ui/Icon.astro';
+import PostMeta from './PostMeta.astro';
+import TagChips from './TagChips.astro';
+
+interface Props {
+  post: Post;
+  eager?: boolean;
+}
+const { post, eager = false } = Astro.props;
+---
+
+<article
+  class="post-card group relative grid overflow-hidden rounded-[24px] border border-line bg-surface shadow-[0_24px_60px_-44px_rgb(17_17_17/0.45)] transition-[translate,border-color] duration-500 ease-(--ease-out-expo) hover:border-ink/15 motion-safe:hover:-translate-y-1.5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+>
+  <div class="aspect-[16/9] overflow-hidden bg-surface-2 lg:aspect-auto lg:min-h-[400px]">
+    <Image
+      src={post.data.cover}
+      alt=""
+      widths={[480, 720, 960, 1200]}
+      sizes="(min-width: 1280px) 710px, (min-width: 1024px) 56vw, 94vw"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      class="size-full object-cover transition-[scale] duration-700 ease-(--ease-out-expo) group-hover:scale-105"
+    />
+  </div>
+  <div class="flex flex-col p-6 sm:p-8 lg:p-10">
+    <p class="text-small font-semibold tracking-wider text-brand uppercase">{blogPage.featuredLabel}</p>
+    <TagChips tags={post.data.tags} class="mt-4" />
+    <h2 class="mt-4 text-[1.5rem] leading-tight font-extrabold tracking-[-0.02em] sm:text-[1.875rem] lg:text-[2rem]">
+      <a href={`/blog/${post.id}`} class="transition-colors after:absolute after:inset-0 group-hover:text-brand focus-visible:outline-none">
+        {post.data.title}
+      </a>
+    </h2>
+    <p class="mt-4 line-clamp-3">{post.data.description}</p>
+    <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+      <PostMeta post={post} />
+      <span class="inline-flex items-center gap-1.5 text-small font-bold text-brand" aria-hidden="true">
+        Read article
+        <Icon name="arrow-right" size={16} class="transition-[translate] duration-300 group-hover:translate-x-1" />
+      </span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .post-card:focus-within {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .post-card:has(a:focus:not(:focus-visible)) {
+    outline: none;
+  }
+</style>

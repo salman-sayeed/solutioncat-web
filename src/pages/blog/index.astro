@@ -1,0 +1,22 @@
+---
+// /blog — page 1 (featured newest post + up to 9 in the grid). Later pages: blog/page/[page].astro.
+import BlogIndex from '../../components/blog/BlogIndex.astro';
+import { blogPage } from '../../data/blog';
+import { getPosts, paginatePosts, tagCounts } from '../../lib/blog';
+
+const posts = await getPosts();
+const pages = paginatePosts(posts);
+---
+
+<BlogIndex
+  seo={blogPage.seo}
+  header={blogPage.header}
+  tags={tagCounts(posts)}
+  total={posts.length}
+  featured={pages[0].featured}
+  grid={pages[0].grid}
+  page={1}
+  pages={pages.length}
+  base="/blog"
+  comingSoon={posts.length === 1}
+/>

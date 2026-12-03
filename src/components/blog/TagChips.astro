@@ -1,0 +1,30 @@
+---
+// Small tag chips. `links` = each chip links to its tag page (post header); off inside whole-card links.
+import { tagLabel, tagSlug } from '../../lib/blog';
+
+interface Props {
+  tags: string[];
+  links?: boolean;
+  class?: string;
+}
+const { tags, links = false, class: className } = Astro.props;
+const chip = 'inline-flex items-center rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark';
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={['flex flex-wrap gap-1.5', className]} aria-label="Tags">
+      {tags.map((t) => (
+        <li>
+          {links ? (
+            <a href={`/blog/tag/${tagSlug(t)}`} class:list={[chip, 'transition-colors hover:bg-brand hover:text-white']}>
+              {tagLabel(t)}
+            </a>
+          ) : (
+            <span class={chip}>{tagLabel(t)}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
