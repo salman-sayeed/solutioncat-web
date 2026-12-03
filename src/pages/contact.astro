@@ -1,0 +1,56 @@
+---
+// /contact (docs/pages/contact.md). Copy: src/data/contact.ts; details: src/data/site.ts → contact/socials.
+// Page ends at the footer (no CTA band).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { contactPage } from '../data/contact';
+import ContactHeader from '../components/contact/ContactHeader.astro';
+import ContactMain from '../components/contact/ContactMain.astro';
+
+const c = site.contact;
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  url: Astro.site?.toString(),
+  image: new URL('/og-default.png', Astro.site).toString(),
+  logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
+  telephone: c.phone,
+  email: c.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: c.address.replace(/,?\s*Dhaka 1215$/, ''),
+    addressLocality: 'Dhaka',
+    postalCode: '1215',
+    addressCountry: 'BD',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: c.geo.lat, longitude: c.geo.lng },
+  // [CONFIRM] placeholder hours from site.contact.hours
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: c.hours.days,
+    opens: c.hours.opens,
+    closes: c.hours.closes,
+  },
+  hasMap: c.mapUrl,
+  sameAs: site.socials.map((s) => s.url),
+};
+---
+
+<BaseLayout {...contactPage.seo}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+
+  <div data-contact-page>
+    <ContactHeader />
+    <ContactMain />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* "Start a project" → #contact-form: smooth scroll on this page only (offset = global scroll-padding-top). */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-contact-page]) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

@@ -23,6 +23,20 @@ export const site = {
       '51/a/8, Civil Shelter, Flat B1, 1st Floor, Testuri Bazar Chalk, West Raja Bazar, Panthapath, Dhaka 1215',
     // TODO: verify this points at the right pin (old site embedded "Solution Cat Limited").
     mapUrl: 'https://maps.google.com/?q=Solution+Cat+Limited+Dhaka',
+    // Google Maps embed of the "Solution Cat Limited" place (from the old site). Loaded behind a facade on /contact.
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.8331644087843!2d90.38058031498143!3d23.753328084587963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8afa4809b83%3A0x206c1f35f6b7d21e!2sSolution%20Cat%20Limited!5e0!3m2!1sen!2sbd!4v1629816698561!5m2!1sen!2sbd',
+    geo: { lat: 23.753328, lng: 90.38058 },
+    // App support (questions about the published apps) — kept out of the business lead form.
+    supportEmail: 'thesolutioncat@gmail.com',
+    // [CONFIRM days/hours] — placeholder from docs/pages/contact.md.
+    hours: {
+      label: 'Sunday – Thursday, 10:00 AM – 7:00 PM (GMT+6)',
+      // schema.org openingHoursSpecification (same placeholder)
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '10:00',
+      closes: '19:00',
+    },
   },
   socials: [
     // `color` = brand hover color for the icon
@@ -57,7 +71,7 @@ export const site = {
     ],
   },
   leadForm: {
-    needs: ['Android app', 'iOS app', 'Web app', 'Other'],
+    needs: ['Android app', 'iOS app', 'Web app', 'Other / general question'],
     defaultCountry: 'bd',
     submitLabel: 'Submit & schedule a meeting',
     successTitle: 'Thanks — message received!',
