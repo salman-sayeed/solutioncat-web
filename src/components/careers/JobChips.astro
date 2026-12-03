@@ -1,0 +1,47 @@
+---
+// Type / department / location / experience chips for a job (cards, job header, summary card).
+import { jobChips, type Job } from '../../lib/jobs';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  job: Job;
+  /** 'list' = stacked rows with labels (summary card). */
+  variant?: 'chips' | 'list';
+  class?: string;
+}
+const { job, variant = 'chips', class: className } = Astro.props;
+const chips = jobChips(job);
+---
+
+{
+  variant === 'chips' ? (
+    <ul class:list={['flex flex-wrap gap-2', className]}>
+      {chips.map((c, i) => (
+        <li
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-semibold',
+            i === 0 ? 'bg-brand-soft text-brand-dark' : 'bg-surface-2 text-body',
+          ]}
+        >
+          <Icon name={c.icon} size={15} class="shrink-0" />
+          <span class="sr-only">{c.name}: </span>
+          {c.label}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <dl class:list={['grid gap-4', className]}>
+      {chips.map((c) => (
+        <div class="flex items-start gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-dark">
+            <Icon name={c.icon} size={18} />
+          </span>
+          <div class="min-w-0 text-small">
+            <dt class="text-muted">{c.name}</dt>
+            <dd class="font-semibold text-ink">{c.label}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  )
+}

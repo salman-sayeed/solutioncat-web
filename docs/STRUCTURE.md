@@ -12,7 +12,9 @@ src/
     ui/                 Logo.astro (inlines assets/logo.svg), Icon.astro (inline icon set), Button.astro, SectionHeading.astro,
                         StoreBadges.astro, SocialLinks.astro, Counter.astro (count-up), CtaBand.astro (bottom CTA panel)
     forms/              LeadForm.astro (shared by Let's Talk popup + Contact section/page),
+                        ApplyForm.astro (job detail #apply + general application; same script, data-kind="apply"),
                         PhoneInput.astro (intl-tel-input, lazy)
+    careers/            CareersHeader + CareersIllustration (inline SVG), WhyJoin, OpenPositions, JobChips, GeneralApplication
     home/               Hero.astro, HeroSlide.astro, StatsBand.astro, WhatWeDo.astro,
                         FeaturedApps.astro, AppCard.astro, HowWeWork.astro, WhyUs.astro,
                         Ratings.astro, LatestPosts.astro, JoinTeam.astro, ContactSection.astro
@@ -28,7 +30,9 @@ src/
   layouts/BaseLayout.astro   <head>, Navbar, Footer, LetsTalk modal mounted once
   lib/                  small helpers (nav.ts: isActive; app-ratings.ts: build-time App Store lookup; reading-time.ts;
                         products.ts: getProducts (drafts + order); store-glyphs.ts; tech-logos.ts: simple-icons paths;
-                        blog.ts: getPosts/tags/pagination/related; blog-tag-pages.ts; team.ts: initials + socialLinks)
+                        blog.ts: getPosts/tags/pagination/related; blog-tag-pages.ts; team.ts: initials + socialLinks;
+                        jobs.ts: getOpenJobs, jobChips, employmentType)
+  data/careers.ts       /careers + job page + ApplyForm copy
   data/blog.ts          /blog copy (headers, labels, tag label overrides, CTA)
   styles/prose.css      article typography (blog post page only)
   data/products.ts      /products page copy (header, tabs, per-route SEO, empty state, CTA)
@@ -50,7 +54,8 @@ docs/                   project docs (this folder)
 | `/about` (+ `/about#team`) | About (team section inside) | docs/pages/about.md |
 | `/team` | Redirect → `/about#team` (astro.config `redirects`, static meta-refresh page) | — |
 | `/blog`, `/blog/page/[n]`, `/blog/tag/[tag]`, `/blog/[slug]`, `/rss.xml` | Blog | docs/pages/blog.md |
-| `/careers`, `/careers/[slug]` | Careers + job detail | docs/pages/careers.md |
+| `/careers`, `/careers/[slug]` | Careers + job detail (open jobs only) | docs/pages/careers.md |
+| `/career`, `/jobs` | Redirect → `/careers` (old site URLs) | — |
 | `/contact` | Contact | docs/pages/contact.md |
 | `/privacy-policy` | Privacy Policy | docs/pages/privacy-policy.md |
 | `/404` | Not found | — |

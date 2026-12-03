@@ -13,8 +13,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [mdx(), sitemap()],
-  // Old URL → team section (static meta-refresh page, works on any host).
-  redirects: { '/team': '/about#team' },
+  // Old site URLs (static meta-refresh pages, work on any host).
+  redirects: { '/team': '/about#team', '/career': '/careers', '/jobs': '/careers' },
   // Blog code blocks: light Shiki theme (copy button added by scripts/blog-post.ts).
   markdown: { shikiConfig: { theme: 'github-light' } },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

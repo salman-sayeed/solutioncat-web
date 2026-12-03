@@ -36,6 +36,8 @@ const jobs = defineCollection({
     type: z.enum(['Full-time', 'Part-time', 'Internship', 'Contract']),
     location: z.string(),
     experience: z.string(),
+    /** Date posted (sorting + JobPosting datePosted; build date if omitted). */
+    date: z.coerce.date().optional(),
     deadline: z.coerce.date().optional(),
     open: z.boolean().default(true),
     applyEmail: z.email().optional(),

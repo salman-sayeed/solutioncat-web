@@ -1,0 +1,28 @@
+---
+// /careers header (docs/pages/careers.md §1): text left, illustration right (stacked below lg).
+import { careersPage } from '../../data/careers';
+import Button from '../ui/Button.astro';
+import CareersIllustration from './CareersIllustration.astro';
+
+const { header } = careersPage;
+---
+
+<header class="relative isolate overflow-hidden pt-[calc(var(--nav-h)+2.5rem)] pb-14 sm:pb-16 lg:pt-[calc(var(--nav-h)+4rem)] lg:pb-20">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-40 -left-40 h-96 w-[48rem] max-w-[160%] rounded-full bg-brand-soft opacity-70 blur-3xl"></div>
+  </div>
+
+  <div class="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
+    <div class="max-lg:text-center">
+      <p class="text-small font-semibold tracking-wider text-brand-dark uppercase">{header.eyebrow}</p>
+      <h1 class="mt-3 text-display">{header.title}</h1>
+      <p class="mt-5 max-w-xl text-[1.0625rem] max-lg:mx-auto sm:text-[1.125rem]">{header.text}</p>
+      <div class="mt-8">
+        <Button href={header.cta.href} icon="arrow-down">{header.cta.label}</Button>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-md lg:max-w-none">
+      <CareersIllustration />
+    </div>
+  </div>
+</header>

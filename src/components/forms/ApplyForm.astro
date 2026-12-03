@@ -1,0 +1,178 @@
+---
+// Job application form (docs/pages/careers.md): job detail page (#apply) + general application on /careers.
+// Same behaviour as LeadForm (scripts/lead-form.ts, data-kind="apply"): lazy intl-tel-input, validation, honeypot,
+// Turnstile, Web3Forms submit, success/error states. Field styles (.lead-input etc.) are LeadForm's global CSS
+// (always on the page via the Let's Talk modal). Web3Forms free plan has no file uploads → CV is a shared link.
+import { site } from '../../data/site';
+import { careersPage } from '../../data/careers';
+import Icon from '../ui/Icon.astro';
+import PhoneInput from './PhoneInput.astro';
+
+interface Props {
+  /** Unique per page — prefixes every id in the form. */
+  id: string;
+  position: string;
+  /** Where "Prefer email?" points (job's applyEmail, else the main contact email). */
+  applyEmail?: string;
+  source: string;
+  class?: string;
+}
+
+const { id, position, applyEmail = site.contact.email, source, class: className } = Astro.props;
+const copy = careersPage.form;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const f = (name: string) => `${id}-${name}`;
+const err = (name: string) => `${id}-${name}-error`;
+const mailSubject = `${position} — Your Name`;
+const mailto = `mailto:${applyEmail}?subject=${encodeURIComponent(mailSubject)}`;
+const optional = '<span class="font-normal text-muted">(optional)</span>';
+const req = '<span class="text-brand" aria-hidden="true">*</span>';
+---
+
+<div
+  class:list={['lead-form', className]}
+  data-lead-form
+  data-kind="apply"
+  data-source={source}
+  data-position={position}
+  data-country={site.leadForm.defaultCountry}
+>
+  <form novalidate class="grid gap-x-4 gap-y-5 sm:grid-cols-2" data-lead-fields>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    <div>
+      <label for={f('name')} class="lead-label">Full name <Fragment set:html={req} /></label>
+      <input id={f('name')} name="name" type="text" autocomplete="name" required aria-required="true"
+        aria-describedby={err('name')} placeholder="Your full name" data-field class="lead-input" />
+      <p id={err('name')} class="lead-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div>
+      <label for={f('email')} class="lead-label">Email <Fragment set:html={req} /></label>
+      <input id={f('email')} name="email" type="email" inputmode="email" autocomplete="email" required
+        aria-required="true" aria-describedby={err('email')} placeholder="you@example.com" data-field class="lead-input" />
+      <p id={err('email')} class="lead-error" data-error-for="email" hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={f('phone')} class="lead-label">Phone <Fragment set:html={req} /></label>
+      <PhoneInput id={f('phone')} describedBy={err('phone')} />
+      <p id={err('phone')} class="lead-error" data-error-for="phone" hidden></p>
+    </div>
+
+    <div>
+      <label for={f('university')} class="lead-label">University <Fragment set:html={req} /></label>
+      <input id={f('university')} name="university" type="text" autocomplete="organization" required
+        aria-required="true" aria-describedby={err('university')} placeholder="Your university" data-field class="lead-input" />
+      <p id={err('university')} class="lead-error" data-error-for="university" hidden></p>
+    </div>
+
+    <div>
+      <label for={f('cgpa')} class="lead-label">CGPA <Fragment set:html={req} /></label>
+      <input id={f('cgpa')} name="cgpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" required
+        aria-required="true" aria-describedby={err('cgpa')} placeholder="e.g. 3.45 (out of 4.00)" data-field class="lead-input" />
+      <p id={err('cgpa')} class="lead-error" data-error-for="cgpa" hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={f('position')} class="lead-label">Position</label>
+      <input id={f('position')} name="position" type="text" value={position} readonly
+        class="lead-input apply-readonly" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={f('portfolio')} class="lead-label">GitHub / portfolio link <Fragment set:html={optional} /></label>
+      <input id={f('portfolio')} name="portfolio" type="text" inputmode="url" autocomplete="url" autocapitalize="off"
+        spellcheck="false" aria-describedby={err('portfolio')} placeholder="github.com/your-name" data-field class="lead-input" />
+      <p id={err('portfolio')} class="lead-error" data-error-for="portfolio" hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={f('cv')} class="lead-label">CV link <Fragment set:html={req} /></label>
+      <input id={f('cv')} name="cv" type="text" inputmode="url" autocapitalize="off" spellcheck="false" required
+        aria-required="true" aria-describedby={`${f('cv-help')} ${err('cv')}`} placeholder="https://drive.google.com/…"
+        data-field class="lead-input" />
+      <p id={f('cv-help')} class="mt-1.5 text-small text-muted">{copy.cvHelp}</p>
+      <p id={err('cv')} class="lead-error" data-error-for="cv" hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={f('why')} class="lead-label">Why do you want to join? <Fragment set:html={optional} /></label>
+      <textarea id={f('why')} name="why" rows="4" maxlength="1000" aria-describedby={`${f('why-count')} ${err('why')}`}
+        placeholder="A few lines about you and what you'd like to work on." data-field data-count
+        class="lead-input min-h-28 resize-y"></textarea>
+      <p id={f('why-count')} class="mt-1.5 text-right text-small text-muted" data-count-for="why">0 / 1000</p>
+      <p id={err('why')} class="lead-error" data-error-for="why" hidden></p>
+    </div>
+
+    {turnstileKey && <div class="sm:col-span-2 empty:hidden" data-turnstile data-sitekey={turnstileKey} />}
+
+    <p class="lead-error sm:col-span-2" data-form-error role="alert" hidden></p>
+
+    <div class="sm:col-span-2">
+      <button
+        type="submit"
+        class="group/submit inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 font-bold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+        data-submit
+      >
+        <span class="hidden size-[18px] animate-spin rounded-full border-2 border-white/40 border-t-white group-data-loading/submit:block" aria-hidden="true"></span>
+        <Icon name="briefcase" size={18} class="group-data-loading/submit:hidden" />
+        <span>{copy.submitLabel}</span>
+      </button>
+      <p class="mt-3 flex flex-wrap items-center gap-x-1.5 text-small text-muted">
+        <span>By proceeding, you agree to our</span>
+        <a href="/privacy-policy" class="inline-flex items-center gap-1 font-semibold text-brand underline-offset-4 hover:underline">
+          <Icon name="shield" size={16} class="shrink-0" />
+          <span>Privacy Policy</span>
+        </a>
+      </p>
+    </div>
+  </form>
+
+  <div class="flex min-h-80 flex-col items-center justify-center py-6 text-center sm:py-10 [&[hidden]]:hidden" data-lead-success hidden>
+    <span class="mb-5 grid size-16 place-items-center rounded-full bg-brand-soft text-brand">
+      <Icon name="check-circle" size={34} />
+    </span>
+    <h3 class="text-h3" tabindex="-1" data-state-heading>{copy.successTitle}</h3>
+    <p class="mt-2 max-w-md text-body">{copy.successText}</p>
+  </div>
+
+  <div class="flex min-h-80 flex-col items-center justify-center py-6 text-center sm:py-10 [&[hidden]]:hidden" data-lead-failure hidden>
+    <span class="mb-5 grid size-16 place-items-center rounded-full bg-brand-soft text-brand">
+      <Icon name="alert-circle" size={34} />
+    </span>
+    <h3 class="text-h3" tabindex="-1" data-state-heading>{copy.errorTitle}</h3>
+    <p class="mt-2 text-body">
+      {copy.errorText} <a href={mailto} class="font-semibold text-brand hover:underline">{applyEmail}</a>.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <button type="button" class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-dark" data-retry>
+        <Icon name="refresh" size={18} />
+        Try again
+      </button>
+      <button type="button" class="rounded-full px-5 py-3 font-semibold text-ink transition-colors hover:bg-surface-2" data-edit>
+        Edit details
+      </button>
+    </div>
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-live></p>
+
+  <p class="mt-6 border-t border-line pt-5 text-small text-muted">
+    {copy.emailPrefix} <a href={mailto} class="font-semibold break-all text-brand underline-offset-4 hover:underline">{applyEmail}</a>{' '}
+    {copy.emailSuffix} <span class="font-semibold text-ink">“{mailSubject}”</span>.
+  </p>
+</div>
+
+<style is:global>
+  @reference '../../styles/global.css';
+  .lead-input.apply-readonly {
+    @apply cursor-default border-line bg-surface-2 font-semibold;
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  import { initLeadForms } from '../../scripts/lead-form';
+  initLeadForms();
+</script>

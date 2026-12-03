@@ -1,0 +1,32 @@
+---
+// /careers (docs/pages/careers.md). Copy: src/data/careers.ts. Jobs: src/content/jobs (open: true only).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { careersPage } from '../../data/careers';
+import { getOpenJobs } from '../../lib/jobs';
+import CareersHeader from '../../components/careers/CareersHeader.astro';
+import WhyJoin from '../../components/careers/WhyJoin.astro';
+import HowWeWork from '../../components/home/HowWeWork.astro';
+import OpenPositions from '../../components/careers/OpenPositions.astro';
+import GeneralApplication from '../../components/careers/GeneralApplication.astro';
+
+const jobs = await getOpenJobs();
+---
+
+<BaseLayout {...careersPage.seo}>
+  <div data-careers-page>
+    <CareersHeader />
+    <WhyJoin />
+    <HowWeWork copy={careersPage.process} titleId="hiring-process-title" />
+    <OpenPositions jobs={jobs} />
+    <GeneralApplication />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* "View open positions" → smooth scroll on this page only (offset = global scroll-padding-top). */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-careers-page]) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

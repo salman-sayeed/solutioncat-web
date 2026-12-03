@@ -41,7 +41,7 @@ Verify the Google Maps link points at the right pin (old site used an embed for 
 - body = long description (detail page)
 
 **jobs** — `src/content/jobs/<slug>.md`
-- title, department, type ('Full-time'|'Part-time'|'Internship'|'Contract'), location, experience, deadline?, open: boolean, applyEmail?
+- title, department, type ('Full-time'|'Part-time'|'Internship'|'Contract'), location, experience, date? (posting date — sorting + JobPosting datePosted; build date if omitted), deadline?, open: boolean (false = not built), applyEmail? ("Prefer email?" line; default site.contact.email)
 - body = description, responsibilities, requirements
 
 **blog** — `src/content/blog/<slug>.md|mdx`
