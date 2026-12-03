@@ -1,0 +1,33 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const { headings } = Astro.props;
+---
+
+<ol class="toc-list space-y-1 border-l border-line">
+  {headings.map((h) => (
+    <li>
+      <a
+        href={`#${h.slug}`}
+        data-toc-link={h.slug}
+        class:list={[
+          'toc-link -ml-px block border-l-2 border-transparent py-1.5 pr-2 text-small leading-snug text-muted transition-colors hover:text-ink',
+          h.depth === 3 ? 'pl-7' : 'pl-4',
+        ]}
+      >
+        {h.text}
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .toc-link[aria-current='true'] {
+    color: var(--color-brand-dark);
+    border-left-color: var(--color-brand);
+    font-weight: 600;
+  }
+</style>

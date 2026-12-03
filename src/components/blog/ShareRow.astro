@@ -1,0 +1,51 @@
+---
+// Share row after the article: copy link + LinkedIn / Facebook / X share URLs (no third-party scripts).
+import { blogPage } from '../../data/blog';
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const shares: { name: string; icon: IconName; href: string; color: string }[] = [
+  { name: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, color: '#0A66C2' },
+  { name: 'Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}`, color: '#1877F2' },
+  { name: 'X', icon: 'x', href: `https://x.com/intent/post?url=${u}&text=${encodeURIComponent(title)}`, color: '#111111' },
+];
+const btn =
+  'grid size-11 place-items-center rounded-full border border-line bg-surface text-ink transition-colors duration-300 hover:border-(--c) hover:bg-(--c) hover:text-white focus-visible:border-(--c) focus-visible:bg-(--c) focus-visible:text-white';
+---
+
+<div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+  <p class="font-bold text-ink">{blogPage.post.share}</p>
+  <ul class="flex items-center gap-2">
+    <li class="relative" hidden data-share-copy-wrap>
+      <button type="button" data-share-copy={url} class={btn} style="--c: var(--color-brand)" aria-label={blogPage.post.copyLink}>
+        <Icon name="link" size={18} />
+      </button>
+      <span
+        data-share-tip
+        role="status"
+        class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition-opacity duration-200 data-shown:opacity-100"
+      ></span>
+    </li>
+    {
+      shares.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Share on ${s.name} (opens in a new tab)`}
+            class={btn}
+            style={`--c: ${s.color}`}
+          >
+            <Icon name={s.icon} size={18} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

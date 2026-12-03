@@ -1,0 +1,29 @@
+---
+// /blog/page/2… (9 posts per page). Page 1 is /blog.
+import type { GetStaticPaths } from 'astro';
+import BlogIndex from '../../../components/blog/BlogIndex.astro';
+import { blogPage } from '../../../data/blog';
+import { getPosts, paginatePosts, tagCounts } from '../../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const pages = paginatePosts(posts);
+  return pages.slice(1).map((p, i) => ({
+    params: { page: String(i + 2) },
+    props: { grid: p.grid, page: i + 2, pages: pages.length, tags: tagCounts(posts), total: posts.length },
+  }));
+}) satisfies GetStaticPaths;
+
+const { grid, page, pages, tags, total } = Astro.props;
+---
+
+<BlogIndex
+  seo={{ ...blogPage.seo, title: `${blogPage.seo.title} — Page ${page}` }}
+  header={blogPage.header}
+  tags={tags}
+  total={total}
+  grid={grid}
+  page={page}
+  pages={pages}
+  base="/blog"
+/>

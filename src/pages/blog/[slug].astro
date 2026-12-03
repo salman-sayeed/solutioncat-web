@@ -1,0 +1,197 @@
+---
+// /blog/[slug] (docs/pages/blog.md → post). Header, cover (LCP), article + ToC (sticky aside ≥1280px, collapsible
+// above the article below), share row, author card, related posts, reading progress bar, CTA band.
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import '../../styles/prose.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { blogPage } from '../../data/blog';
+import { formatDate, getPosts, isoDate, relatedPosts, tagLabel, type Post } from '../../lib/blog';
+import { readingTime } from '../../lib/reading-time';
+import AuthorAvatar from '../../components/blog/AuthorAvatar.astro';
+import TagChips from '../../components/blog/TagChips.astro';
+import Toc from '../../components/blog/Toc.astro';
+import ShareRow from '../../components/blog/ShareRow.astro';
+import AuthorCard from '../../components/blog/AuthorCard.astro';
+import RelatedPosts from '../../components/blog/RelatedPosts.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, posts) } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+const { post, related } = Astro.props;
+const { title, description, date, updated, cover, tags } = post.data;
+const author = await getEntry(post.data.author);
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = tocHeadings.length >= 3;
+const minutes = readingTime(post.body);
+const url = new URL(`/blog/${post.id}`, Astro.site).toString();
+
+// OG image: cover cropped to 1200×630. SVG covers (placeholders) can't be rasterised → site default.
+let ogImage: { src: string; width: number; height: number } | undefined;
+if (cover.format !== 'svg') {
+  const img = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+  ogImage = { src: img.src, width: 1200, height: 630 };
+}
+const ogUrl = new URL(ogImage?.src ?? '/og-default.png', Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image: [ogUrl],
+  datePublished: date.toISOString(),
+  ...(updated && { dateModified: updated.toISOString() }),
+  author: author ? { '@type': 'Person', name: author.data.name, jobTitle: author.data.role } : undefined,
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', Astro.site).toString() },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  keywords: tags.map(tagLabel).join(', ') || undefined,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={ogUrl}
+  imageWidth={ogImage?.width}
+  imageHeight={ogImage?.height}
+  article={{
+    publishedTime: date.toISOString(),
+    modifiedTime: updated?.toISOString(),
+    author: author?.data.name,
+    tags: tags.map(tagLabel),
+  }}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div
+    aria-hidden="true"
+    class="reading-progress pointer-events-none fixed inset-x-0 top-(--nav-h) z-40 h-[3px] origin-left bg-brand"
+    style="transform: scaleX(0)"
+    data-reading-progress
+  >
+  </div>
+
+  <div class="container-site pt-[calc(var(--nav-h)+2rem)] lg:pt-[calc(var(--nav-h)+3.5rem)]">
+    <div class="mx-auto max-w-[720px] xl:max-w-[1024px]">
+      <header class="max-w-[720px]">
+        <a href="/blog" class="inline-flex items-center gap-1.5 text-small font-semibold text-muted transition-colors hover:text-ink">
+          <Icon name="arrow-left" size={16} />
+          {blogPage.post.backToBlog}
+        </a>
+        <TagChips tags={tags} links class="mt-6" />
+        <h1 class="mt-4 text-[clamp(2rem,1.55rem+2vw,3.25rem)] leading-[1.1] font-extrabold tracking-[-0.03em]">{title}</h1>
+        <p class="mt-5 text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{description}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-y border-line py-4">
+          {
+            author && (
+              <div class="flex items-center gap-3">
+                <AuthorAvatar member={author} size={44} />
+                <div class="text-small leading-tight">
+                  <p class="font-bold text-ink">{author.data.name}</p>
+                  <p class="mt-0.5 text-muted">{author.data.role}</p>
+                </div>
+              </div>
+            )
+          }
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted sm:ml-auto">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="calendar" size={15} />
+              <time datetime={isoDate(date)}>{formatDate(date)}</time>
+            </span>
+            {
+              updated && (
+                <span>
+                  {blogPage.post.updated} <time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+                </span>
+              )
+            }
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="clock" size={15} />
+              {minutes} {blogPage.post.minRead}
+            </span>
+          </p>
+        </div>
+      </header>
+
+      <div class="mt-8 aspect-[16/9] overflow-hidden rounded-[24px] bg-surface-2 lg:mt-10">
+        <Image
+          src={cover}
+          alt=""
+          widths={[480, 720, 960, 1280, 1600]}
+          sizes="(min-width: 1280px) 1024px, (min-width: 768px) 720px, 94vw"
+          loading="eager"
+          fetchpriority="high"
+          class="size-full object-cover"
+        />
+      </div>
+
+      <div class:list={['mt-10 lg:mt-14', showToc && 'xl:grid xl:grid-cols-[minmax(0,720px)_232px] xl:justify-between']}>
+        <div class="min-w-0">
+          {
+            showToc && (
+              <div class="mb-10 xl:hidden">
+                <Toc headings={tocHeadings} variant="collapsible" />
+              </div>
+            )
+          }
+          <article class="prose" data-article>
+            <Content />
+          </article>
+
+          <div class="mt-12 space-y-8 border-t border-line pt-8 lg:mt-16">
+            <ShareRow url={url} title={title} />
+            {author && <AuthorCard member={author} />}
+          </div>
+        </div>
+        {
+          showToc && (
+            <div class="max-xl:hidden">
+              <Toc headings={tocHeadings} variant="aside" />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-16 lg:mt-24">
+    <RelatedPosts posts={related} />
+  </div>
+  <div class:list={[related.length > 0 ? 'bg-surface-2' : 'pt-0']}>
+    <CtaBand id="blog-cta-title" {...blogPage.cta} />
+  </div>
+</BaseLayout>
+
+<style>
+  /* Follow the navbar when it hides on scroll (lg+). */
+  .reading-progress {
+    transition: translate 300ms var(--ease-out-expo);
+  }
+  :global(html:has(header[data-hidden])) .reading-progress {
+    translate: 0 calc(-1 * var(--nav-h));
+  }
+</style>
+
+<script>
+  import { initBlogPost } from '../../scripts/blog-post';
+  import { initReveal } from '../../scripts/reveal';
+  initBlogPost();
+  initReveal();
+</script>

@@ -1,0 +1,43 @@
+---
+// "Written by" card: avatar, name, role, social icons from the team entry.
+import type { CollectionEntry } from 'astro:content';
+import { blogPage } from '../../data/blog';
+import { socialLinks } from '../../lib/team';
+import Icon from '../ui/Icon.astro';
+import AuthorAvatar from './AuthorAvatar.astro';
+
+interface Props {
+  member: CollectionEntry<'team'>;
+}
+const { member } = Astro.props;
+const links = socialLinks(member);
+---
+
+<aside aria-label={`${blogPage.post.writtenBy} ${member.data.name}`} class="flex flex-col gap-5 rounded-card border border-line bg-surface-2 p-6 sm:flex-row sm:items-center sm:p-7">
+  <AuthorAvatar member={member} size={72} />
+  <div class="min-w-0 flex-1">
+    <p class="text-xs font-semibold tracking-wider text-brand-dark uppercase">{blogPage.post.writtenBy}</p>
+    <p class="mt-1 text-h3 text-ink">{member.data.name}</p>
+    <p class="text-small text-muted">{member.data.role}</p>
+  </div>
+  {
+    links.length > 0 && (
+      <ul class="flex gap-2">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener noreferrer' : undefined}
+              aria-label={l.label}
+              style={`--c: ${l.color}`}
+              class="grid size-11 place-items-center rounded-full border border-line bg-surface text-ink transition-colors duration-300 hover:border-(--c) hover:bg-(--c) hover:text-white focus-visible:border-(--c) focus-visible:bg-(--c) focus-visible:text-white"
+            >
+              <Icon name={l.icon} size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</aside>

@@ -15,6 +15,8 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   // Old URL → team section (static meta-refresh page, works on any host).
   redirects: { '/team': '/about#team' },
+  // Blog code blocks: light Shiki theme (copy button added by scripts/blog-post.ts).
+  markdown: { shikiConfig: { theme: 'github-light' } },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   vite: {
     plugins: [tailwindcss()],

@@ -1,0 +1,12 @@
+---
+// /blog/tag/[tag] — posts with this tag; newest is featured. Later pages: ./page/[page].astro.
+import type { GetStaticPaths } from 'astro';
+import BlogIndex from '../../../../components/blog/BlogIndex.astro';
+import { tagPageProps } from '../../../../lib/blog-tag-pages';
+
+export const getStaticPaths = (async () => (await tagPageProps()).filter((p) => p.props.page === 1)) satisfies GetStaticPaths;
+
+const props = Astro.props;
+---
+
+<BlogIndex {...props} />

@@ -4,7 +4,8 @@
 // + zooms, and the social links slide up from the bottom of the photo. Touch devices: colour + links always shown.
 import type { CollectionEntry } from 'astro:content';
 import { Image, Picture } from 'astro:assets';
-import Icon, { type IconName } from '../ui/Icon.astro';
+import Icon from '../ui/Icon.astro';
+import { initials as initialsOf, socialLinks } from '../../lib/team';
 
 interface Props {
   member: CollectionEntry<'team'>;
@@ -14,36 +15,10 @@ interface Props {
   index?: number;
 }
 const { member, large = false, index = 0 } = Astro.props;
-const { name, role, photo, socials } = member.data;
+const { name, role, photo } = member.data;
 
-const initials = name
-  .split(/\s+/)
-  .filter(Boolean)
-  .map((w) => w[0])
-  .filter((_, i, a) => i === 0 || i === a.length - 1)
-  .join('')
-  .toUpperCase();
-
-const links: { key: string; href: string; label: string; icon: IconName; color: string; external: boolean }[] = [
-  { key: 'linkedin', icon: 'linkedin' as const, color: '#0A66C2', name: 'LinkedIn' },
-  { key: 'github', icon: 'github' as const, color: '#181717', name: 'GitHub' },
-  { key: 'facebook', icon: 'facebook' as const, color: '#1877F2', name: 'Facebook' },
-  { key: 'email', icon: 'mail' as const, color: '#E31E24', name: 'Email' },
-].flatMap((s) => {
-  const value = socials[s.key as keyof typeof socials];
-  if (!value) return [];
-  const email = s.key === 'email';
-  return [
-    {
-      key: s.key,
-      icon: s.icon,
-      color: s.color,
-      external: !email,
-      href: email ? `mailto:${value}` : value,
-      label: email ? `Email ${name}` : `${name} on ${s.name} (opens in a new tab)`,
-    },
-  ];
-});
+const initials = initialsOf(name);
+const links = socialLinks(member);
 
 const sizes = large ? '(min-width: 64rem) 370px, (min-width: 40rem) 45vw, 48vw' : '(min-width: 64rem) 290px, (min-width: 48rem) 31vw, 48vw';
 ---

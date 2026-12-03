@@ -1,13 +1,13 @@
 ---
 // Team (docs/pages/about.md §7), id="team" (navbar About ▸ Team, /team redirect).
-// Leadership row (2 larger cards, centred) + everyone else (4 / 3 / 2, last row centred). Data: team collection by order.
+// Leadership row (2 larger cards, centred) + everyone else (4 / 3 / 2, last row centred). Data: team collection by order (showOnTeam: false entries are skipped).
 import { getCollection } from 'astro:content';
 import { aboutPage } from '../../data/about';
 import SectionHeading from '../ui/SectionHeading.astro';
 import TeamCard from './TeamCard.astro';
 
 const { team } = aboutPage;
-const members = (await getCollection('team')).sort(
+const members = (await getCollection('team', ({ data }) => data.showOnTeam)).sort(
   (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
 );
 const leaders = members.filter((m) => m.data.leadership);
