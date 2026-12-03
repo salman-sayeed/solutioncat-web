@@ -21,3 +21,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Claude Code personal settings (shared project config like launch.json stays tracked)
+.claude/settings.local.json
+
+# secrets / keys
+*.pem
+*.key

@@ -1,1 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none"><defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#111" flood-opacity=".12"/></filter></defs><g transform="rotate(-6 415.0 510.0)" filter="url(#s)"><rect x="250" y="170" width="330" height="680" rx="44" fill="#1C1C1E"/><rect x="262" y="182" width="306" height="656" rx="32" fill="#fff"/><circle cx="415.0" cy="210" r="10" fill="#1C1C1E"/><rect x="290" y="270" width="64" height="64" rx="16" fill="#DCEFDF"/><rect x="374" y="282" width="166" height="14" rx="7.0" fill="#D4D4D8"/><rect x="374" y="308" width="91.30000000000001" height="12" rx="6.0" fill="#E4E4E7"/><rect x="290" y="362" width="64" height="64" rx="16" fill="#F4F4F5"/><rect x="374" y="374" width="144" height="14" rx="7.0" fill="#D4D4D8"/><rect x="374" y="400" width="91.30000000000001" height="12" rx="6.0" fill="#E4E4E7"/><rect x="290" y="454" width="64" height="64" rx="16" fill="#DCEFDF"/><rect x="374" y="466" width="122" height="14" rx="7.0" fill="#D4D4D8"/><rect x="374" y="492" width="91.30000000000001" height="12" rx="6.0" fill="#E4E4E7"/><rect x="290" y="546" width="64" height="64" rx="16" fill="#F4F4F5"/><rect x="374" y="558" width="100" height="14" rx="7.0" fill="#D4D4D8"/><rect x="374" y="584" width="91.30000000000001" height="12" rx="6.0" fill="#E4E4E7"/></g><g transform="rotate(5 770.0 460.0)" filter="url(#s)"><rect x="600" y="110" width="340" height="700" rx="44" fill="#1C1C1E"/><rect x="612" y="122" width="316" height="676" rx="32" fill="#fff"/><circle cx="770.0" cy="150" r="10" fill="#1C1C1E"/><rect x="640" y="200" width="260" height="187" rx="22" fill="#E8F5EA"/><circle cx="770.0" cy="293.6" r="44" fill="#2E9E5B" opacity=".9"/><rect x="749" y="273" width="42" height="42" rx="10" fill="#fff" opacity=".9"/><rect x="640" y="419.2" width="195.0" height="18" rx="9.0" fill="#C4C4CC"/><rect x="640" y="453.2" width="130.0" height="14" rx="7.0" fill="#E4E4E7"/><rect x="640" y="499" width="260" height="56" rx="28" fill="#2E9E5B"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#111" flood-opacity=".12"/></filter>
+    <filter id="menuShadow" x="-30%" y="-20%" width="160%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <!-- left phone (screen-local units) -->
+    <clipPath id="aScreen"><rect x="8" y="8" width="234" height="504" rx="24.5"/></clipPath>
+    <clipPath id="mediaClip"><rect x="26" y="132" width="198" height="116" rx="14"/></clipPath>
+    <linearGradient id="media" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14473c"/><stop offset=".55" stop-color="#1f8a6c"/><stop offset="1" stop-color="#48e0b0"/>
+    </linearGradient>
+    <!-- right phone -->
+    <clipPath id="bScreen"><rect x="612" y="122" width="316" height="676" rx="32"/></clipPath>
+    <clipPath id="photoClip"><rect x="630" y="222" width="280" height="176" rx="14"/></clipPath>
+    <linearGradient id="crowd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a48"/><stop offset=".5" stop-color="#7a3b45"/><stop offset="1" stop-color="#c46a3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ========== LEFT PHONE: Denoise app ========== -->
+  <g transform="rotate(-6 415.0 510.0)" filter="url(#s)">
+    <rect x="250" y="170" width="330" height="680" rx="44" fill="#1C1C1E"/>
+    <rect x="262" y="182" width="306" height="656" rx="32" fill="#141414"/>
+    <g transform="translate(251.56 171.56) scale(1.305)">
+      <g clip-path="url(#aScreen)">
+        <text x="26" y="31" font-size="10" font-weight="600" fill="#e8e8e8">9:41</text>
+        <rect x="196" y="23" width="18" height="9" rx="2.5" fill="none" stroke="#e8e8e8" stroke-width="1.2"/>
+        <rect x="198" y="25" width="12" height="5" rx="1" fill="#e8e8e8"/>
+        <path d="M180 32l8-9v9z" fill="#e8e8e8"/>
+        <path d="M32 66h-12m5-5l-5 5 5 5" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="44" y="71" font-size="13.5" fill="#f2f2f2">Import from Video</text>
+        <rect x="45" y="90" width="160" height="30" rx="15" fill="#2a2a2a"/>
+        <rect x="48" y="93" width="80" height="24" rx="12" fill="#8fae8f"/>
+        <text x="88" y="109" font-size="10.5" font-weight="600" fill="#1c2a1c" text-anchor="middle">Original</text>
+        <text x="166" y="109" font-size="10.5" fill="#9a9a9a" text-anchor="middle">Denoised</text>
+        <g clip-path="url(#mediaClip)">
+          <rect x="26" y="132" width="198" height="116" fill="url(#media)"/>
+          <g fill="none" stroke="#c8ffe9" stroke-linecap="round">
+            <path d="M26 190 C56 150, 76 230, 106 190 S156 150, 186 190 S216 230, 236 190" stroke-width="1.6" opacity=".85"/>
+            <path d="M26 192 C60 170, 80 214, 112 192 S160 166, 190 192 S220 214, 236 192" stroke-width="1.1" opacity=".6"/>
+            <path d="M26 188 C52 130, 82 248, 108 188 S152 128, 182 188 S212 248, 236 188" stroke-width=".9" opacity=".4"/>
+            <path d="M26 194 C66 176, 86 206, 118 194 S168 178, 196 194 S222 206, 236 194" stroke-width="2.2" opacity=".3"/>
+          </g>
+        </g>
+        <circle cx="125" cy="190" r="17" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6"/>
+        <path d="M120 182v16l13-8z" fill="#fff"/>
+        <rect x="16" y="266" width="218" height="140" rx="18" fill="#252525"/>
+        <text x="32" y="294" font-size="13.5" font-weight="600" fill="#fff">Audio Timeline</text>
+        <text x="32" y="312" font-size="9" fill="#8d8d8d">00:00:59</text>
+        <text x="218" y="312" font-size="9" fill="#8d8d8d" text-anchor="end">00:01:32</text>
+        <rect x="32" y="326" width="114" height="12" rx="6" fill="#fff"/>
+        <rect x="150" y="320" width="3" height="24" rx="1.5" fill="#fff"/>
+        <rect x="157" y="326" width="61" height="12" rx="6" fill="#4a4458"/>
+        <circle cx="212" cy="332" r="2" fill="#fff"/>
+        <path d="M70 372l-9 6 9 6zM61 372l-9 6 9 6zM180 372l9 6-9 6zM189 372l9 6-9 6z" fill="#fff"/>
+        <circle cx="125" cy="378" r="18" fill="#3a3a3a"/>
+        <rect x="118" y="370" width="4.5" height="16" rx="1.2" fill="#fff"/>
+        <rect x="127.5" y="370" width="4.5" height="16" rx="1.2" fill="#fff"/>
+        <text x="22" y="428" font-size="9" fill="#8d8d8d">Noise reduction</text>
+        <text x="228" y="428" font-size="9" font-weight="600" fill="#8fae8f" text-anchor="end">87%</text>
+        <g fill="#8fae8f">
+          <rect x="22" y="436" width="3" height="6" rx="1.5"/><rect x="29" y="433" width="3" height="12" rx="1.5"/>
+          <rect x="36" y="430" width="3" height="18" rx="1.5"/><rect x="43" y="434" width="3" height="10" rx="1.5"/>
+          <rect x="50" y="431" width="3" height="16" rx="1.5"/><rect x="57" y="435" width="3" height="8" rx="1.5"/>
+          <rect x="64" y="432" width="3" height="14" rx="1.5"/><rect x="71" y="434" width="3" height="10" rx="1.5"/>
+          <rect x="78" y="430" width="3" height="18" rx="1.5"/><rect x="85" y="433" width="3" height="12" rx="1.5"/>
+          <rect x="92" y="435" width="3" height="8" rx="1.5"/><rect x="99" y="432" width="3" height="14" rx="1.5"/>
+          <rect x="106" y="434" width="3" height="10" rx="1.5"/><rect x="113" y="431" width="3" height="16" rx="1.5"/>
+          <rect x="120" y="436" width="3" height="6" rx="1.5"/>
+        </g>
+        <g fill="#4a4a4a">
+          <rect x="127" y="436" width="3" height="6" rx="1.5"/><rect x="134" y="434" width="3" height="10" rx="1.5"/>
+          <rect x="141" y="432" width="3" height="14" rx="1.5"/><rect x="148" y="435" width="3" height="8" rx="1.5"/>
+          <rect x="155" y="433" width="3" height="12" rx="1.5"/><rect x="162" y="436" width="3" height="6" rx="1.5"/>
+          <rect x="169" y="434" width="3" height="10" rx="1.5"/><rect x="176" y="431" width="3" height="16" rx="1.5"/>
+          <rect x="183" y="435" width="3" height="8" rx="1.5"/><rect x="190" y="433" width="3" height="12" rx="1.5"/>
+          <rect x="197" y="436" width="3" height="6" rx="1.5"/><rect x="204" y="434" width="3" height="10" rx="1.5"/>
+          <rect x="211" y="435" width="3" height="8" rx="1.5"/><rect x="218" y="436" width="3" height="6" rx="1.5"/>
+          <rect x="225" y="437" width="3" height="4" rx="1.5"/>
+        </g>
+        <rect x="20" y="458" width="210" height="40" rx="11" fill="#8fae8f"/>
+        <text x="125" y="482" font-size="12" font-weight="600" fill="#1c2a1c" text-anchor="middle">Denoise Audio</text>
+      </g>
+    </g>
+    <circle cx="415.0" cy="210" r="9" fill="#050505" stroke="#3a3a3e" stroke-width="2"/>
+  </g>
+
+  <!-- ========== RIGHT PHONE: Audio converter / bitrate app ========== -->
+  <g transform="rotate(5 770.0 460.0)" filter="url(#s)">
+    <rect x="600" y="110" width="340" height="700" rx="44" fill="#1C1C1E"/>
+    <rect x="612" y="122" width="316" height="676" rx="32" fill="#1b1b20"/>
+    <g clip-path="url(#bScreen)">
+      <!-- status bar -->
+      <text x="640" y="156" font-size="12" font-weight="600" fill="#e8e8e8">9:41</text>
+      <rect x="878" y="146" width="22" height="11" rx="3" fill="none" stroke="#e8e8e8" stroke-width="1.3"/>
+      <rect x="880.5" y="148.5" width="15" height="6" rx="1.2" fill="#e8e8e8"/>
+      <path d="M858 157l10-11v11z" fill="#e8e8e8"/>
+      <!-- app bar -->
+      <path d="M654 190h-14m6-6l-6 6 6 6" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="666" y="196" font-size="16" fill="#f2f2f2">Video to Audio</text>
+      <!-- content panel -->
+      <rect x="612" y="210" width="316" height="588" fill="#212127"/>
+      <!-- media preview (abstract crowd bokeh) -->
+      <g clip-path="url(#photoClip)">
+        <rect x="630" y="222" width="280" height="176" fill="url(#crowd)"/>
+        <g filter="url(#blur6)">
+          <circle cx="660" cy="250" r="16" fill="#ffd6a0" opacity=".45"/>
+          <circle cx="720" cy="236" r="10" fill="#ff8f8f" opacity=".5"/>
+          <circle cx="800" cy="252" r="18" fill="#ffe3b8" opacity=".35"/>
+          <circle cx="880" cy="240" r="14" fill="#ffb27a" opacity=".5"/>
+          <circle cx="690" cy="330" r="22" fill="#d04b55" opacity=".45"/>
+          <circle cx="860" cy="340" r="26" fill="#f0a060" opacity=".4"/>
+          <circle cx="770" cy="372" r="20" fill="#6b3f8f" opacity=".5"/>
+        </g>
+        <rect x="630" y="350" width="280" height="48" fill="#000" opacity=".25"/>
+      </g>
+      <circle cx="770" cy="310" r="22" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="2"/>
+      <path d="M764 300v20l16-10z" fill="#fff"/>
+      <!-- trim row -->
+      <circle cx="650" cy="428" r="12" stroke="#f5c400" stroke-width="2"/>
+      <path d="M647 422v12l9-6z" fill="#f5c400"/>
+      <text x="670" y="433" font-size="13" font-weight="600" fill="#ffffff">00:00</text>
+      <g stroke="#f5c400" stroke-width="2" stroke-linecap="round">
+        <circle cx="719" cy="422" r="4"/><circle cx="719" cy="435" r="4"/>
+        <path d="M722 424l14 9M722 433l14-9"/>
+      </g>
+      <path d="M744 428h120" stroke="#f5c400" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <text x="910" y="433" font-size="13" font-weight="600" fill="#ffffff" text-anchor="end">03:00</text>
+      <!-- settings card -->
+      <rect x="630" y="458" width="280" height="132" rx="14" fill="#2a2a31"/>
+      <text x="650" y="496" font-size="14" font-weight="500" fill="#ffffff">Format</text>
+      <rect x="766" y="478" width="126" height="30" rx="15" stroke="#f5c400" stroke-width="1.6"/>
+      <rect x="766" y="478" width="63" height="30" rx="15" fill="#f5c400"/>
+      <text x="797.5" y="498" font-size="11.5" font-weight="700" fill="#1b1b20" text-anchor="middle">MP3</text>
+      <text x="860.5" y="498" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">AAC</text>
+      <line x1="650" y1="524" x2="890" y2="524" stroke="#34343c"/>
+      <text x="650" y="562" font-size="14" font-weight="500" fill="#ffffff">Bitrate</text>
+      <rect x="766" y="542" width="126" height="32" rx="16" fill="#1b1b20"/>
+      <text x="782" y="563" font-size="12.5" font-weight="600" fill="#ffffff">128 kbps</text>
+      <path d="M866 564l7-11 7 11z" fill="#f5c400"/>
+      <!-- file info -->
+      <rect x="630" y="608" width="280" height="56" rx="14" fill="#2a2a31"/>
+      <rect x="646" y="620" width="32" height="32" rx="9" fill="#f5c400" fill-opacity=".15"/>
+      <path d="M658 643v-14l10-2v13" stroke="#f5c400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="656" cy="643" r="3" fill="#f5c400"/><circle cx="666" cy="641" r="3" fill="#f5c400"/>
+      <text x="690" y="633" font-size="12.5" font-weight="600" fill="#ffffff">concert_clip.mp3</text>
+      <text x="690" y="650" font-size="10.5" fill="#8e8e98">3:00 · 2.8 MB</text>
+      <!-- buttons -->
+      <rect x="631" y="700" width="132" height="48" rx="24" stroke="#f5c400" stroke-width="2"/>
+      <text x="697" y="729" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Save As</text>
+      <rect x="777" y="700" width="132" height="48" rx="24" fill="#f5c400"/>
+      <text x="843" y="729" font-size="14" font-weight="700" fill="#1b1b20" text-anchor="middle">Convert</text>
+      <rect x="730" y="778" width="80" height="4" rx="2" fill="#fff" opacity=".5"/>
+      <!-- open bitrate dropdown -->
+      <g filter="url(#menuShadow)">
+        <rect x="766" y="290" width="126" height="160" rx="12" fill="#2f2f37"/>
+      </g>
+      <g font-size="12" fill="#e6e6ea">
+        <text x="782" y="318">copy</text>
+        <text x="782" y="352">320 kbps</text>
+        <text x="782" y="386">192 kbps</text>
+      </g>
+      <rect x="772" y="408" width="114" height="30" rx="8" fill="#f5c400" fill-opacity=".14"/>
+      <text x="782" y="428" font-size="12" font-weight="700" fill="#f5c400">128 kbps</text>
+      <path d="M866 419l4 4 8-8" stroke="#f5c400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="770.0" cy="150" r="9" fill="#050505" stroke="#3a3a3e" stroke-width="2"/>
+  </g>
+</svg>

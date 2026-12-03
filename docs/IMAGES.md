@@ -97,3 +97,4 @@ New posts: save the cover as `src/assets/blog/<post-file-name>.jpg` and set `cov
 
 ## Illustrations that are code, not files
 The About "Our story" illustration (`src/components/about/StoryIllustration.astro`) and the Careers header illustration (`src/components/careers/CareersIllustration.astro`) are inline SVG components. To use an image instead, ask a Claude Code session to swap the component for an `<Image>` with a file in `src/assets/`.
+  
