@@ -6,18 +6,24 @@ import { howWeWork, type ProcessStep } from '../../data/home';
 import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
+// /careers passes its own 4-step `copy` + `titleId`; columns on lg follow the step count.
 interface Props {
   copy?: Omit<typeof howWeWork, 'steps'> & { steps: (ProcessStep & { youGet?: string })[]; youGetLabel?: string };
+  titleId?: string;
 }
 const copy = Astro.props.copy ?? howWeWork;
+const titleId = Astro.props.titleId ?? 'how-we-work-title';
 const youGetLabel = 'youGetLabel' in copy ? copy.youGetLabel : 'What you get';
 ---
 
-<section aria-labelledby="how-we-work-title" class="section-y bg-surface-2">
+<section aria-labelledby={titleId} class="section-y bg-surface-2">
   <div class="container-site">
-    <SectionHeading id="how-we-work-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} align="center" tinted />
+    <SectionHeading id={titleId} eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} align="center" tinted />
 
-    <ol class="process mx-auto mt-12 grid max-w-xl gap-8 lg:mt-16 lg:max-w-none lg:grid-cols-5 lg:gap-6" data-process>
+    <ol class="process mx-auto mt-12 grid max-w-xl gap-8 lg:mt-16 lg:max-w-none lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-6"
+      style={`--steps: ${copy.steps.length}`}
+      data-process
+    >
       {
         copy.steps.map((step, i) => (
           <li

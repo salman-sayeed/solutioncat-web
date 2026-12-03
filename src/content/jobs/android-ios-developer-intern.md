@@ -5,6 +5,7 @@ type: Internship
 location: Dhaka (on-site)
 experience: Fresh graduates & final-year students
 open: true
+date: 2026-12-03
 applyEmail: info@solutioncat.com
 ---
 

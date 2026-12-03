@@ -1,0 +1,248 @@
+---
+// /careers/[slug] (docs/pages/careers.md → job detail). Open jobs only. Description (markdown, .prose) left, sticky
+// summary card right on lg; below lg the card sits above the description and a fixed "Apply now" bar shows while
+// neither the card's button nor the form is in view. Apply → #apply (ApplyForm). JobPosting JSON-LD.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import '../../styles/prose.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { careersPage } from '../../data/careers';
+import { employmentType, formatDeadline, getOpenJobs, type Job } from '../../lib/jobs';
+import JobChips from '../../components/careers/JobChips.astro';
+import ApplyForm from '../../components/forms/ApplyForm.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+export const getStaticPaths = (async () => {
+  const jobs = await getOpenJobs();
+  return jobs.map((job) => ({ params: { slug: job.id }, props: { job } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props;
+const { title, deadline, date, applyEmail, department, location } = job.data;
+const { Content } = await render(job);
+const copy = careersPage.job;
+const url = new URL(`/careers/${job.id}`, Astro.site).toString();
+
+// Plain-text intro for the meta description (first paragraph of the body).
+const firstPara = (job.body ?? '').split(/\n\s*\n/).find((p) => p.trim() && !p.trim().startsWith('#')) ?? '';
+const plain = firstPara.replace(/[*_`>#\[\]]/g, '').replace(/\(([^)]*)\)/g, '').replace(/\s+/g, ' ').trim();
+const description = plain.length > 158 ? `${plain.slice(0, 155).replace(/\s+\S*$/, '')}…` : plain;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title,
+  description: job.rendered?.html ?? plain,
+  datePosted: (date ?? new Date()).toISOString().slice(0, 10),
+  ...(deadline && { validThrough: deadline.toISOString() }),
+  employmentType: employmentType[job.data.type],
+  occupationalCategory: department,
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: site.name,
+    sameAs: Astro.site?.toString(),
+    logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
+  },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Dhaka',
+      addressCountry: 'BD',
+      streetAddress: site.contact.address,
+    },
+  },
+  directApply: true,
+  url,
+};
+
+const share = [
+  { name: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, color: '#0A66C2' },
+  { name: 'Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, color: '#1877F2' },
+] as const;
+const shareBtn =
+  'grid size-10 place-items-center rounded-full border border-line bg-surface text-ink transition-colors duration-300 hover:border-(--c) hover:bg-(--c) hover:text-white focus-visible:border-(--c) focus-visible:bg-(--c) focus-visible:text-white';
+---
+
+<BaseLayout absoluteTitle={`${title} — Careers at Solution Cat`} description={description || `${title} at ${site.name}, ${location}.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container-site pt-[calc(var(--nav-h)+2rem)] pb-16 sm:pb-20 lg:pt-[calc(var(--nav-h)+3rem)] lg:pb-28" data-job-page>
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-1.5 text-small text-muted">
+        <li><a href="/careers" class="font-semibold transition-colors hover:text-ink">{copy.breadcrumb}</a></li>
+        <li aria-hidden="true"><Icon name="chevron-down" size={14} class="-rotate-90" /></li>
+        <li><span aria-current="page" class="text-ink">{title}</span></li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 max-w-3xl">
+      <h1 class="text-[clamp(2rem,1.55rem+2vw,3.25rem)] leading-[1.1] font-extrabold tracking-[-0.03em]">{title}</h1>
+      <JobChips job={job} class="mt-5" />
+      {
+        deadline && (
+          <p class="mt-4 inline-flex items-center gap-1.5 text-small font-semibold text-ink">
+            <Icon name="calendar" size={16} class="text-brand-dark" />
+            {copy.deadline} <time datetime={deadline.toISOString().slice(0, 10)}>{formatDeadline(deadline)}</time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <!-- Summary card: first in the DOM (= above the description below lg), right column + sticky on lg. -->
+      <aside aria-labelledby="job-summary-title" class="lg:col-start-2 lg:row-start-1">
+        <div class="rounded-card border border-line bg-surface p-6 shadow-[0_24px_48px_-36px_rgb(17_17_17/0.4)] lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
+          <h2 id="job-summary-title" class="text-lg font-bold text-ink">{copy.summaryTitle}</h2>
+          <JobChips job={job} variant="list" class="mt-5" />
+          {
+            deadline && (
+              <p class="mt-4 flex items-center gap-1.5 text-small text-muted">
+                <Icon name="calendar" size={16} />
+                {copy.deadline} {formatDeadline(deadline)}
+              </p>
+            )
+          }
+          <a
+            href="#apply"
+            data-summary-apply
+            class="group/btn mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-dark"
+          >
+            {copy.apply}
+            <Icon name="arrow-down" size={18} class="transition-[translate] duration-300 group-hover/btn:translate-y-0.5" />
+          </a>
+          <div class="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
+            <p class="text-small font-semibold text-ink">{copy.share}</p>
+            <ul class="flex items-center gap-2">
+              <li class="relative" hidden data-copy-wrap>
+                <button type="button" data-copy-link={url} class={shareBtn} style="--c: var(--color-brand)" aria-label={copy.copyLink}>
+                  <Icon name="link" size={17} />
+                </button>
+                <span
+                  data-copy-tip
+                  role="status"
+                  class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition-opacity duration-200 data-shown:opacity-100"
+                ></span>
+              </li>
+              {
+                share.map((s) => (
+                  <li>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Share on ${s.name} (opens in a new tab)`}
+                      class={shareBtn}
+                      style={`--c: ${s.color}`}
+                    >
+                      <Icon name={s.icon} size={17} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <article class="prose min-w-0 lg:col-start-1 lg:row-start-1">
+        <Content />
+      </article>
+    </div>
+
+    <section id="apply" aria-labelledby="apply-title" class="mt-16 lg:mt-24" data-apply-section>
+      <div class="mx-auto max-w-3xl rounded-card border border-line bg-surface p-5 shadow-[0_24px_48px_-32px_rgb(17_17_17/0.35)] sm:p-8 lg:p-10">
+        <p class="text-small font-semibold tracking-wider text-brand uppercase">{copy.formEyebrow}</p>
+        <h2 id="apply-title" class="mt-2 text-h2">{copy.formTitle}</h2>
+        <p class="mt-3">{copy.formText}</p>
+        <ApplyForm id="apply-form" position={title} applyEmail={applyEmail} source={`Careers — ${title}`} class="mt-8" />
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile / tablet: fixed Apply bar (shown by script while the card's button and the form are both out of view). -->
+  <div
+    class="apply-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
+    data-apply-bar
+    inert
+  >
+    <div class="mx-auto flex max-w-xl items-center gap-4">
+      <p class="min-w-0 flex-1 truncate text-small font-bold text-ink">{title}</p>
+      <a href="#apply" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-small font-bold text-white transition-colors hover:bg-brand-dark">
+        {copy.apply}
+        <Icon name="arrow-down" size={16} />
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-job-page]) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<style>
+  .apply-bar {
+    transform: translateY(110%);
+    opacity: 0;
+    transition:
+      transform 350ms var(--ease-out-expo),
+      opacity 250ms;
+  }
+  .apply-bar[data-shown] {
+    transform: none;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .apply-bar {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { copyText } from '../../scripts/clipboard';
+
+  // Fixed Apply bar (< lg): visible only while neither the summary card's button nor the form section is on screen.
+  const bar = document.querySelector<HTMLElement>('[data-apply-bar]');
+  const summaryBtn = document.querySelector<HTMLElement>('[data-summary-apply]');
+  const applySection = document.querySelector<HTMLElement>('[data-apply-section]');
+  if (bar && summaryBtn && applySection && 'IntersectionObserver' in window) {
+    const seen = new Map<Element, boolean>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        // The form counts as "in view" once its top is on screen or already scrolled past.
+        seen.set(e.target, e.isIntersecting || (e.target === applySection && e.boundingClientRect.top < 0));
+      }
+      const show = !seen.get(summaryBtn) && !seen.get(applySection);
+      bar.toggleAttribute('data-shown', show);
+      bar.toggleAttribute('inert', !show);
+    });
+    io.observe(summaryBtn);
+    io.observe(applySection);
+  }
+
+  // Copy link (hidden without JS).
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  const wrap = document.querySelector<HTMLElement>('[data-copy-wrap]');
+  const tip = document.querySelector<HTMLElement>('[data-copy-tip]');
+  if (btn && wrap && tip) {
+    wrap.hidden = false;
+    let t: number | undefined;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.dataset.copyLink ?? location.href);
+      btn.focus({ preventScroll: true });
+      tip.textContent = ok ? 'Copied!' : 'Couldn’t copy';
+      tip.setAttribute('data-shown', '');
+      window.clearTimeout(t);
+      t = window.setTimeout(() => tip.removeAttribute('data-shown'), 1800);
+    });
+  }
+</script>

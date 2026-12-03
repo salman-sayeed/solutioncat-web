@@ -1,0 +1,78 @@
+---
+// Decorative flat illustration for the /careers header, same style as about/StoryIllustration: a code editor, a phone
+// with an app, two teammates, floating chips (briefcase, code review ✓, "Welcome aboard" chat). Brand red + neutrals.
+// Floating parts drift gently (transform only, off under reduced motion).
+---
+
+<svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="careers-art h-auto w-full">
+  <circle cx="290" cy="250" r="205" fill="#FDECEC" />
+  <rect x="60" y="408" width="440" height="4" rx="2" fill="#E4E4E7" />
+
+  <!-- Code editor window -->
+  <rect x="96" y="104" width="300" height="214" rx="16" fill="#fff" stroke="#E4E4E7" stroke-width="2" />
+  <path d="M112 104h268a16 16 0 0 1 16 16v12H96v-12a16 16 0 0 1 16-16Z" fill="#111" />
+  <circle cx="116" cy="118" r="4" fill="#E31E24" /><circle cx="130" cy="118" r="4" fill="#71717A" /><circle cx="144" cy="118" r="4" fill="#71717A" />
+  <g stroke-linecap="round" stroke-width="8">
+    <path d="M122 160h44" stroke="#E31E24" /><path d="M178 160h80" stroke="#E4E4E7" />
+    <path d="M142 184h60" stroke="#E4E4E7" /><path d="M214 184h48" stroke="#FBD5D6" /><path d="M274 184h40" stroke="#E4E4E7" />
+    <path d="M142 208h36" stroke="#FBD5D6" /><path d="M190 208h96" stroke="#E4E4E7" />
+    <path d="M162 232h70" stroke="#E4E4E7" /><path d="M244 232h30" stroke="#E31E24" />
+    <path d="M142 256h52" stroke="#E4E4E7" /><path d="M206 256h64" stroke="#FBD5D6" />
+    <path d="M122 280h24" stroke="#E31E24" />
+  </g>
+  <path d="m330 214 -14 14 14 14M354 214l14 14-14 14" fill="none" stroke="#E4E4E7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Desk + teammates -->
+  <rect x="150" y="352" width="290" height="10" rx="5" fill="#D4D4D8" />
+  <rect x="170" y="362" width="8" height="46" rx="3" fill="#D4D4D8" /><rect x="412" y="362" width="8" height="46" rx="3" fill="#D4D4D8" />
+  <path d="M84 408v-56a28 28 0 0 1 56 0v56Z" fill="#E31E24" />
+  <circle cx="112" cy="302" r="18" fill="#3F3F46" />
+  <path d="M460 408v-48a24 24 0 0 1 48 0v48Z" fill="#111" />
+  <circle cx="484" cy="318" r="16" fill="#3F3F46" />
+  <rect x="236" y="326" width="76" height="26" rx="5" fill="#111" /><rect x="242" y="331" width="64" height="16" rx="3" fill="#fff" />
+
+  <!-- Phone (floats) -->
+  <g class="float" style="animation-delay: -1s">
+    <rect x="378" y="150" width="92" height="176" rx="16" fill="#111" />
+    <rect x="385" y="160" width="78" height="156" rx="10" fill="#fff" />
+    <rect x="395" y="174" width="58" height="42" rx="8" fill="#E31E24" />
+    <path d="m403 206 12-12 9 8 12-12 9 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="395" y="226" width="58" height="10" rx="5" fill="#F4F4F5" /><rect x="395" y="244" width="40" height="10" rx="5" fill="#F4F4F5" />
+    <rect x="395" y="270" width="58" height="24" rx="12" fill="#FDECEC" />
+  </g>
+
+  <!-- Briefcase chip -->
+  <g class="float" style="animation-delay: -3s">
+    <rect x="30" y="160" width="64" height="64" rx="18" fill="#fff" stroke="#E4E4E7" stroke-width="2" />
+    <rect x="44" y="181" width="36" height="28" rx="5" fill="#E31E24" />
+    <path d="M55 181v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5" fill="none" stroke="#E31E24" stroke-width="4" />
+    <path d="M44 193h36" stroke="#fff" stroke-width="3" />
+  </g>
+
+  <!-- "Welcome aboard" chat bubble -->
+  <g class="float" style="animation-delay: -5s">
+    <path d="M300 50h120a16 16 0 0 1 16 16v24a16 16 0 0 1-16 16h-92l-16 14v-14h-12a16 16 0 0 1-16-16V66a16 16 0 0 1 16-16Z" fill="#fff" stroke="#E4E4E7" stroke-width="2" />
+    <circle cx="308" cy="78" r="12" fill="#FDECEC" />
+    <path d="m302 78 4.5 4.5 8-8.5" fill="none" stroke="#E31E24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="330" y="68" width="86" height="8" rx="4" fill="#E4E4E7" /><rect x="330" y="84" width="56" height="8" rx="4" fill="#FBD5D6" />
+  </g>
+
+  <!-- Check badge -->
+  <g class="float" style="animation-delay: -2s">
+    <circle cx="214" cy="66" r="22" fill="#E31E24" />
+    <path d="m204 66 7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .careers-art .float {
+      animation: float 7s ease-in-out infinite;
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
-// LeadForm behaviour: lazy intl-tel-input + Turnstile, inline validation, Web3Forms submit, states.
+// LeadForm + ApplyForm behaviour: lazy intl-tel-input + Turnstile, inline validation, Web3Forms submit, states.
+// `data-kind="apply"` on the root switches the payload/subject to a job application.
 import type { Iti } from 'intl-tel-input';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
@@ -135,6 +136,26 @@ function setup(root: HTMLElement) {
     },
     message: (el) =>
       el.value.trim().length < 10 ? 'Please tell us a little about your project (a sentence or two).' : '',
+    // ApplyForm fields
+    university: (el) => (el.value.trim().length < 2 ? 'Please enter your university.' : ''),
+    cgpa: (el) => {
+      const v = el.value.trim();
+      if (!v) return (el as HTMLInputElement).validity?.badInput ? 'Please enter a number, e.g. 3.45.' : 'Please enter your CGPA.';
+      const n = Number(v);
+      if (!Number.isFinite(n) || n < 0 || n > 4) return 'CGPA must be between 0.00 and 4.00.';
+      return /^\d(\.\d{1,2})?$/.test(v) ? '' : 'Use up to two decimals, e.g. 3.45.';
+    },
+    portfolio: (el) => {
+      const v = el.value.trim();
+      if (!v) return '';
+      return normalizeUrl(v) ? '' : 'Please enter a valid link, e.g. github.com/your-name.';
+    },
+    cv: (el) => {
+      const v = el.value.trim();
+      if (!v) return 'Please paste a link to your CV.';
+      return normalizeUrl(v) ? '' : 'Please paste a valid link, e.g. https://drive.google.com/…';
+    },
+    why: (el) => (el.value.length > 1000 ? 'Please keep this under 1000 characters.' : ''),
   };
 
   const fieldEls = () =>
@@ -163,6 +184,15 @@ function setup(root: HTMLElement) {
       if (el.getAttribute('aria-invalid') === 'true') validate(el);
     });
   }
+  // Character counters (textarea[data-count] → [data-count-for=name]).
+  form.querySelectorAll<HTMLTextAreaElement>('textarea[data-count]').forEach((ta) => {
+    const out = form.querySelector<HTMLElement>(`[data-count-for="${ta.name}"]`);
+    const max = ta.maxLength > 0 ? ta.maxLength : 1000;
+    const update = () => out && (out.textContent = `${ta.value.length} / ${max}`);
+    ta.addEventListener('input', update);
+    form.addEventListener('reset', () => setTimeout(update));
+  });
+
   phoneEl.addEventListener('countrychange', () => {
     if (phoneEl.value.trim()) validate(phoneEl);
   });
@@ -218,26 +248,51 @@ function setup(root: HTMLElement) {
       return;
     }
 
-    const name = String(data.get('name')).trim();
-    const email = String(data.get('email')).trim();
-    lastPayload = {
+    lastPayload = buildPayload(data);
+    await send();
+  });
+
+  function buildPayload(data: FormData): Record<string, string> {
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const name = get('name');
+    const email = get('email');
+    const common = {
       access_key: ACCESS_KEY ?? '',
-      subject: `${root.dataset.subject || 'New lead'} — ${name}`,
       from_name: 'Solution Cat website',
       replyto: email,
       name,
       email,
-      phone: iti?.getNumber() || String(data.get('phone')).trim(),
-      company: String(data.get('company') ?? '').trim() || '—',
-      website: normalizeUrl(String(data.get('website') ?? '').trim()) || '—',
-      needs: data.getAll('needs').join(', ') || '—',
-      message: String(data.get('message')).trim(),
+      phone: iti?.getNumber() || get('phone'),
+    };
+    const tail = {
       source: root.dataset.source ?? '',
       page: window.location.href,
       ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
     };
-    await send();
-  });
+    if (root.dataset.kind === 'apply') {
+      const position = root.dataset.position || get('position') || 'General application';
+      return {
+        ...common,
+        subject: `Job application — ${position} — ${name}`,
+        position,
+        university: get('university'),
+        cgpa: Number(get('cgpa')).toFixed(2),
+        portfolio: normalizeUrl(get('portfolio')) || '—',
+        cv: normalizeUrl(get('cv')),
+        why: get('why') || '—',
+        ...tail,
+      };
+    }
+    return {
+      ...common,
+      subject: `${root.dataset.subject || 'New lead'} — ${name}`,
+      company: get('company') || '—',
+      website: normalizeUrl(get('website')) || '—',
+      needs: data.getAll('needs').join(', ') || '—',
+      message: get('message'),
+      ...tail,
+    };
+  }
 
   async function send() {
     if (!lastPayload) return;

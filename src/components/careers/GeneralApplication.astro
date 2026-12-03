@@ -1,0 +1,92 @@
+---
+// General application band (docs/pages/careers.md §5). The button opens an ApplyForm (position "General application")
+// in a panel below the band. Without JS the panel is simply shown (and the toggle hidden).
+import { careersPage, GENERAL_POSITION } from '../../data/careers';
+import ApplyForm from '../forms/ApplyForm.astro';
+import Icon from '../ui/Icon.astro';
+
+const copy = careersPage.general;
+---
+
+<section id="general-application" aria-labelledby="general-application-title" class="pb-16 sm:pb-20 lg:pb-28" data-general-apply>
+  <div class="container-site">
+    <div class="relative isolate overflow-hidden rounded-[28px] bg-brand-soft px-6 py-12 text-center sm:px-12 sm:py-16">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <span class="absolute -top-16 -left-16 size-56 rounded-full bg-brand/8"></span>
+        <span class="absolute -right-10 -bottom-20 size-64 rounded-full bg-brand/10"></span>
+        <span class="absolute top-10 right-[12%] size-14 rotate-12 rounded-2xl bg-brand/12 max-sm:hidden"></span>
+        <span class="absolute bottom-10 left-[10%] size-9 -rotate-12 rounded-xl bg-brand/12 max-sm:hidden"></span>
+      </div>
+      <h2 id="general-application-title" class="mx-auto max-w-2xl text-h2">{copy.title}</h2>
+      <p class="mx-auto mt-4 max-w-xl">{copy.text}</p>
+      <button
+        type="button"
+        aria-expanded="false"
+        aria-controls="general-apply-panel"
+        data-general-toggle
+        class="general-toggle group/btn mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-small font-bold text-white transition-colors duration-300 hover:bg-brand-dark sm:text-[0.9375rem]"
+      >
+        {copy.button}
+        <Icon name="chevron-down" size={18} class="transition-transform duration-300 group-aria-expanded/btn:rotate-180" />
+      </button>
+    </div>
+
+    <div id="general-apply-panel" class="general-panel" data-general-panel>
+      <div class="general-panel__inner mx-auto mt-6 max-w-3xl rounded-card border border-line bg-surface p-5 shadow-[0_24px_48px_-32px_rgb(17_17_17/0.35)] sm:p-8 lg:mt-8 lg:p-10">
+        <h3 class="text-h3" tabindex="-1" data-general-heading>{copy.formTitle}</h3>
+        <ApplyForm id="general-apply" position={GENERAL_POSITION} source="Careers — general application" class="mt-6" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (scripting: none) {
+    .general-toggle {
+      display: none;
+    }
+  }
+  @media (scripting: enabled) {
+    .general-panel:not([data-open]) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .general-panel[data-open] .general-panel__inner {
+      animation: panel-in 450ms var(--ease-out-expo) both;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-general-apply]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-general-toggle]');
+  const panel = root?.querySelector<HTMLElement>('[data-general-panel]');
+  if (root && toggle && panel) {
+    const setOpen = (open: boolean, focus = false) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('data-open', open);
+      if (!open) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => {
+        panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        if (focus) panel.querySelector<HTMLElement>('[data-general-heading]')?.focus({ preventScroll: true });
+      });
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    // Empty-state CTA ("Send a general application") and any other opener on the page.
+    document.querySelectorAll<HTMLAnchorElement>('[data-open-general-apply]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        setOpen(true, true);
+      }),
+    );
+    if (location.hash === '#general-application' || location.hash === '#general-apply-panel') setOpen(true);
+  }
+</script>
