@@ -22,20 +22,12 @@ A fast, animated, fully static website for a Dhaka-based software company that b
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/home.png" alt="Home page" /></td>
-    <td width="50%"><img src="docs/screenshots/products.png" alt="Products page" /></td>
+    <td colspan="2"><img src="docs/screenshots/home.png" alt="Home page" /></td>
+    <td rowspan="2" width="24%"><img src="docs/screenshots/mobile.png" alt="Home page on mobile" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Home</sub></td>
-    <td align="center"><sub>Products</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/services.png" alt="Services page" /></td>
-    <td width="50%"><img src="docs/screenshots/mobile.png" alt="Mobile view" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Services</sub></td>
-    <td align="center"><sub>Mobile</sub></td>
+    <td width="38%"><img src="docs/screenshots/products.png" alt="Products page" /></td>
+    <td width="38%"><img src="docs/screenshots/services.png" alt="Services page" /></td>
   </tr>
 </table>
 
